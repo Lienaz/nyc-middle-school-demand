@@ -51,6 +51,7 @@ h3{font:800 var(--fs-h3)/1.2 var(--sans);letter-spacing:-.01em;margin:0 0 6px}
 .sec-dek{margin:0 0 14px;max-width:38em}
 .note{font:var(--fs-small)/1.45 var(--sans);color:var(--muted)}
 .note a{font-weight:700}
+.sc .sum{font:var(--fs-body)/1.5 var(--serif);margin:.6em 0 1em;max-width:62ch}
 .note.new26{margin:.4em 0 .8em;padding:.45em .7em;border-left:3px solid var(--rule);background:var(--panel,transparent)}
 
 /* key numbers */

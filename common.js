@@ -48,6 +48,8 @@ function card(s){
   const H = window.HEAD || {};
   let dem = `<p class="lead">${f2(s.aps)} <small>applicants per general-education seat</small></p>
 <p>${f0(s.apps)} applicants for ${f0(s.ge)} general-ed seats. Rank ${s.rk} of ${H.schools} (median school: ${f2(H.median_aps)}).</p>`;
+  if(s.g6 > s.apps) dem += `<p class="note">More 6th graders enrolled than applied. The applicant count covers only general-education applicants in DOE’s main round, and only children for whom this school was the best match they got. Children in special-education programs or placed after the main round are not in it.</p>`;
+  if(s.rgrp === 'lo') dem += `<p class="note">Fewer applicants than seats doesn’t mean families turned the school down: a child who listed it as a backup and got a school they ranked higher isn’t counted here (<a href="about.html#n2">note 2</a>).</p>`;
   dem += `<p class="note new26"><b>Newer round (Sept. 2026 entry):</b> ` + (has(s.a26) ? `${f0(s.a26)} applicants for ${f0(s.ge26)} general-ed seats, ${f2(s.aps26)} per seat, per MySchools.` :
     s.m26x === 'nocount' ? 'MySchools lists this school’s programs but no applicant counts.' : 'This school is not listed on MySchools.') + ` <a href="about.html#covered">Why two rounds</a></p>`;
   if(has(s.cont)){
@@ -63,9 +65,14 @@ ${tr('6th graders enrolled, Oct. 2025', f0(s.g6))}${tr('Empty 6th-grade seats', 
   if(has(s.incE) || has(s.incM)) inc = tr('Incoming 5th-grade proficiency (DOE scale 1.00–4.50; 3 = proficient)', 'ELA ' + f2(s.incE) + ' · math ' + f2(s.incM), 'School Quality Report 2024-25');
   else inc = tr('Incoming proficiency: DOE reports none. Own 5th graders proficient, spring 2025', 'ELA ' + pct(s.g5E) + ' · math ' + pct(s.g5M), 'fallback; see About, note 4', !has(s.g5E) && !has(s.g5M));
   const alg = has(s.m8t) && s.m8t < 50 ? (s.m8t === 0 ? 'no 8th graders took the state math test (Algebra I Regents instead)' : 'only ' + pct(s.m8t) + ' of 8th graders took the state math test; most took Algebra I Regents') : 'excludes 8th graders who took Algebra I Regents';
+  const algRow = s.algHS ? tr('Algebra I Regents, 2025-26', 'n/a', 'school also has high school grades, whose students take the same exam', true)
+    : !has(s.g8) ? '' : s.algT === 0 ? tr('Algebra I Regents, 2025-26', 'none took it', `none of its ${f0(s.g8)} 8th graders`)
+    : tr('Algebra I Regents, 2025-26', (s.algT >= s.g8 ? 'about all took it' : Math.round(100 * s.algT / s.g8) + '% took it') + (has(s.algP) ? ' · ' + pct(s.algP) + ' passed' : ''),
+         `${f0(s.algT)} test takers, ${f0(s.g8)} 8th graders${has(s.algP) ? '; passed = 65 or higher' : '; DOE hides the pass rate for small groups'}`);
   const scores = `<table class="kv">${inc}
 ${tr('Grade 6 % proficient, spring 2026', 'ELA ' + pct(s.g6E) + ' · math ' + pct(s.g6M), 'the class that entered Sept. 2025')}
-${tr('Grade 8 % proficient, spring 2026', 'ELA ' + pct(s.g8E) + ' · math ' + pct(s.g8M), alg)}</table>`;
+${tr('Grade 8 % proficient, spring 2026', 'ELA ' + pct(s.g8E) + ' · math ' + pct(s.g8M), alg)}
+${algRow}</table>`;
   const doe = `<table class="kv">${tr('Impact score', f2(s.imp), 'results vs. similar students; city median 0.50')}${tr('Performance score', f2(s.perf), 'raw results vs. city; median 0.50')}
 ${tr('Instruction and Performance', s.rI || 'n/a', '', !s.rI)}${tr('Safety and School Climate', s.rS || 'n/a', '', !s.rS)}${tr('Relationships with Families', s.rF || 'n/a', '', !s.rF)}</table>`;
   const shv = s.sh === '0-5' ? '0–5' : has(s.sh) ? f0(s.sh) : 'not listed';
@@ -76,14 +83,33 @@ ${tr('Asian · Black · Hispanic · White', [s.asian, s.black, s.hisp, s.white].
 ${tr('Low-income (DOE poverty measure)', s.pov95 ? 'Above 95%' : pct(s.pov))}${tr('Students with disabilities', pct(s.swd))}${tr('English learners', pct(s.ell))}
 ${tr('Economic Need Index', s.eni95 ? 'Above 0.95' : f2(s.eni), '0–1; higher = more need')}</table>` : '<p class="note">Not in DOE’s Demographic Snapshot.</p>';
   return `<div class="sc" id="c-${s.dbn}"><button class="btn close" data-close="${s.dbn}" aria-label="Close">Close</button>
-<h3>${esc(s.name)}</h3><p class="meta">${s.dbn} · District ${s.dist}, ${s.boro} · Admission: ${esc(methodShort(s.method))} · <span class="dot g-${s.grp}"></span>${GROUP[s.grp]}</p>${chips(s)}
+<h3>${esc(s.name)}</h3><p class="meta">${s.dbn} · District ${s.dist}, ${s.boro} · Admission: ${esc(methodShort(s.method))} · <span class="dot g-${s.grp}"></span>${GROUP[s.grp]} · <a href="https://www.schools.nyc.gov/schools/${s.dbn.slice(2)}" target="_blank" rel="noopener">DOE school page ↗</a></p>${chips(s)}
+${summary(s) ? `<p class="sum">${summary(s)}</p>` : ''}
 <div class="grid"><div class="blk"><h4>Demand, Sept. 2025 entry</h4>${dem}</div>
 <div class="blk"><h4>Seats vs. 6th graders</h4>${seats}</div>
 <div class="blk"><h4>Test scores</h4>${scores}</div>
 <div class="blk"><h4>DOE School Quality Report 2024-25</h4>${doe}</div>
 <div class="blk"><h4>Specialized high schools (SHSAT)</h4>${sh}</div>
 <div class="blk"><h4>Who attends</h4>${dm}</div></div>
-<p class="links"><a href="map.html#${s.dbn}">See it on the map</a> · <a href="about.html">How to read these numbers</a></p></div>`;
+<p class="links"><a href="map.html#${s.dbn}">See it on the map</a> · <a href="https://www.schools.nyc.gov/schools/${s.dbn.slice(2)}" target="_blank" rel="noopener">Official DOE school page ↗</a> · <a href="about.html">How to read these numbers</a></p></div>`;
+}
+
+/* Two or three plain sentences about a school, from the data only (no adjectives the numbers don't support). */
+function summary(s){
+  const out = [], yr = y => y.replace('-', '–');
+  if(s.k6){ /* grade 6 only: the 6th-grade sentence carries the trend */ }
+  else if(has(s.mg) && has(s.mgB) && s.mgY === '2017-18'){
+    const c = Math.round(100 * (s.mg - s.mgB) / s.mgB);
+    out.push(`It has ${f0(s.mg)} students in grades 6–8, ` + (Math.abs(c) < 5 ? `about the same as the ${f0(s.mgB)} it had in 2017–18.` : `${c < 0 ? 'down' : 'up'} ${Math.abs(c)}% from ${f0(s.mgB)} in 2017–18.`));
+  } else if(has(s.mg) && has(s.mgB)) out.push(`It has ${f0(s.mg)} students in grades 6–8. DOE’s counts show middle-grade students here starting in ${yr(s.mgY)}.`);
+  else if(has(s.mg)) out.push('It enrolled its first middle-grade students in fall 2025.');
+  if(has(s.g6s)){
+    const back = s.mgY === '2017-18' && has(s.g6B) && s.g6B > 0 && Math.abs(s.g6s - s.g6B) / s.g6B >= .25 ? `, ${s.g6s < s.g6B ? 'down' : 'up'} from ${f0(s.g6B)} in 2017–18` : '';
+    out.push(`Its 6th grade had ${f0(s.g6s)} students in Oct. 2025${back}, in ${f0(s.seats)} seats offered (${s.pfill > 100 ? 'more students than seats' : pct(s.pfill) + ' full'}).`);
+  }
+  if(s.newg) out.push('It is new and still adding grades.');
+  if(s.k6) out.push('It ends after 6th grade.');
+  return out.join(' ');
 }
 
 /* Searchable table: el = container; rows = data; cols = [{h, f(row), n:numeric, cls}]; opts.limit rows shown until "Show all". */
@@ -102,5 +128,5 @@ function searchTable(el, rows, cols, opts){
   inp.addEventListener('input', draw); more.addEventListener('click', () => { all = true; draw(); }); draw();
 }
 
-window.LZ = {S, BY, has, f0, f2, pct, esc, GROUP, norm, match, methodShort, row, card, chips, searchTable, demandLine};
+window.LZ = {S, BY, has, f0, f2, pct, esc, GROUP, norm, match, methodShort, row, card, chips, searchTable, demandLine, summary};
 })();
