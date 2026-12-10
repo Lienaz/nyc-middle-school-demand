@@ -46,7 +46,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <svg id="g15b" viewBox="0 0 900 330" role="img" aria-label="Bar chart of 420 schools by outside applicants per open seat"></svg></div>
 <div class="info" id="i15b">Tap or hover a bar to see the school.</div>
 <p class="src">“Outside applicants” = applicants minus the school’s continuing students; “open seats” = general-education seats minus continuing students. Continuing counts are DOE’s, rounded to tens. Source: NYC Public Schools, Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
-<h3 style="margin-top:24px">The <span id="nOwn"></span> schools left out: mostly filled by their own students</h3>
+<h3 style="margin-top:24px">The <span id="nOwn"></span> schools left out: their own 5th graders fill 75% or more of seats</h3>
 <p class="note">Continuing students (the school’s own 5th graders, who get first priority) take 75% or more of general-education seats, so outsiders compete for few or no seats.</p>
 <div id="tOwn"></div>
 </section>
@@ -56,7 +56,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <p class="fig-sub" id="s11"></p>
 <div class="fig"><div class="legend" id="l11"></div><svg id="g11" viewBox="0 0 900 300" role="img" aria-label="Dot plot: share of Asian, white, Hispanic, Black, low-income, disabled and English-learner students by demand group"></svg></div>
 <div class="info" id="i11">Tap or hover a row for the numbers.</div>
-<p class="src">Whole-school enrollment, all grades, Oct. 2025, weighted by students. Groups as on the map, by outside applicants per open seat, Sept. 2025 entry; the <span id="n11own"></span> schools mostly filled by their own students are in the info box, not the dots. Low-income: at <span id="n11m"></span> very poor schools DOE shows “Above 95%” instead of a count; they count as 95% here, so low-income shares are minimums. The mix is not caused by demand alone: screened schools pick their students, and enrollment follows neighborhoods. Source: NYC Public Schools, Demographic Snapshot 2025-26; Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
+<p class="src">Whole-school enrollment, all grades, Oct. 2025, weighted by students. Groups as on the map, by outside applicants per open seat, Sept. 2025 entry; the <span id="n11own"></span> schools whose own 5th graders fill 75%+ of seats are in the info box, not the dots. Low-income: at <span id="n11m"></span> very poor schools DOE shows “Above 95%” instead of a count; they count as 95% here, so low-income shares are minimums. The mix is not caused by demand alone: screened schools pick their students, and enrollment follows neighborhoods. Source: NYC Public Schools, Demographic Snapshot 2025-26; Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
 </section>
 
 <section class="sec" id="c19b">
@@ -64,7 +64,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <p class="fig-sub" id="s19b"></p>
 <div class="fig"><svg id="g19b" viewBox="0 0 900 300" role="img" aria-label="Two column charts: share of schools oversubscribed by tenth of test scores and by tenth of DOE Impact"></svg></div>
 <div class="info" id="i19b">Tap or hover a column for the range of scores in that tenth.</div>
-<p class="src">Test score = grade 6 ELA and math % proficient, averaged, spring 2026. Impact = DOE School Quality Report 2024-25 Impact score (results compared with similar students). Schools with both measures, mostly-own schools left out. The pattern holds on spring 2024 scores, what families saw when they applied (see <a href="about.html#n5">note 5</a>). Source: NYC Public Schools. Chart: Liena Zagare.</p>
+<p class="src">Test score = grade 6 ELA and math % proficient, averaged, spring 2026. Impact = DOE School Quality Report 2024-25 Impact score (results compared with similar students). Schools with both measures; the 31 schools whose own 5th graders fill most seats are left out. The pattern holds on spring 2024 scores, what families saw when they applied (see <a href="about.html#n5">note 5</a>). Source: NYC Public Schools. Chart: Liena Zagare.</p>
 </section>
 
 <section class="sec" id="c12">
@@ -72,7 +72,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <p class="fig-sub" id="s12"></p>
 <div class="fig"><svg id="g12" viewBox="0 0 900 300" role="img" aria-label="Column charts: share of schools oversubscribed by each DOE rating"></svg></div>
 <div class="info" id="i12">Tap or hover a column for the count.</div>
-<p class="src">Ratings from DOE’s School Quality Report 2024-25 (Excellent, Good, Fair, Needs Improvement). Columns show the share of rated schools with more outside applicants than open seats, Sept. 2025 entry; the mostly-own schools are left out. Grade 6 math = % proficient, spring 2026, median school. Source: NYC Public Schools, School Quality Reports 2024-25; Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
+<p class="src">Ratings from DOE’s School Quality Report 2024-25 (Excellent, Good, Fair, Needs Improvement). Columns show the share of rated schools with more outside applicants than open seats, Sept. 2025 entry; the 31 schools whose own 5th graders fill most seats are left out. Grade 6 math = % proficient, spring 2026, median school. Source: NYC Public Schools, School Quality Reports 2024-25; Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
 </section>
 
 <section class="sec" id="c16">
@@ -156,7 +156,7 @@ function draw15(){
     $('i15b').innerHTML = `<b>#${s.ork} ${esc(s.name)}</b> (${s.dbn}, D${s.dist}, ${esc(methodShort(s.method))}): <b>${f2(s.oaps)}</b> outside applicants per open seat, ${f0(s.oapps)} for ${f0(s.oseats)}.${s.cont != null ? ` About ${f0(s.cont)} continuing students.` : ''} <a href="index.html#${s.dbn}">Profile →</a>`; };
   hover(g, n, x0, bw, i => show15(i));
 }
-$('q15').addEventListener('input', () => { const q = $('q15').value; if(!q) return; const i = R.findIndex(s => match(s, q)); if(i >= 0) show15(i); else $('i15b').textContent = 'No ranked school matches. It may be one of the mostly-own schools listed below, or check the spelling.'; });
+$('q15').addEventListener('input', () => { const q = $('q15').value; if(!q) return; const i = R.findIndex(s => match(s, q)); if(i >= 0) show15(i); else $('i15b').textContent = 'No ranked school matches. It may be one of the schools listed below, whose own 5th graders fill most seats, or check the spelling.'; });
 const OWN = S.filter(s => s.own).sort((a, b) => b.oapps - a.oapps);
 $('nOwn').textContent = OWN.length;
 searchTable($('tOwn'), OWN, [
@@ -255,7 +255,7 @@ function draw11(){
     h += '</g>'; });
   g.innerHTML = h;
   const f = e => { const r = e.target.closest('g.row'); if(!r) return; g.querySelectorAll('g.row').forEach(z => z.classList.toggle('on', z === r)); const [k, lab] = M11[+r.dataset.i], ge = k === 'pov' ? 'at least ' : '';
-    $('i11').innerHTML = `<b>${lab}</b>: ` + T11.map(([t, tl]) => `${tl} ${ge}<b>${p0(D11[t][k])}</b>`).join('; ') + `; all ${D11.all.n} schools ${ge}${p0(D11.all[k])}. Mostly own students (${D11.own.n}): ${ge}${p0(D11.own[k])}.`; };
+    $('i11').innerHTML = `<b>${lab}</b>: ` + T11.map(([t, tl]) => `${tl} ${ge}<b>${p0(D11[t][k])}</b>`).join('; ') + `; all ${D11.all.n} schools ${ge}${p0(D11.all[k])}. Schools whose own 5th graders fill 75%+ of seats (${D11.own.n}): ${ge}${p0(D11.own[k])}.`; };
   g.addEventListener('pointermove', f); g.addEventListener('click', f);
 }
 

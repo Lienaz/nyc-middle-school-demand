@@ -7,7 +7,7 @@ const f0 = v => has(v) ? Math.round(v).toLocaleString('en-US') : 'n/a';
 const f2 = v => has(v) ? v.toFixed(2) : 'n/a';
 const pct = v => has(v) ? Math.round(v) + '%' : 'n/a';
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const GROUP = {hi:'More applicants than seats', lo:'Fewer applicants than seats', own:'Mostly own students'};
+const GROUP = {hi:'More applicants than seats', lo:'Fewer applicants than seats', own:'Own 5th graders fill 75%+ of seats'};
 const norm = t => String(t).toLowerCase().replace(/[.,'’\-\/()&]/g,' ').replace(/\b0+(\d)/g,'$1').replace(/\s+/g,' ').trim();
 S.forEach(s => s._q = norm(s.name + ' ' + s.dbn + ' ' + s.boro + ' ' + s.method));
 
@@ -22,14 +22,14 @@ function match(s, q){
 function methodShort(m){ return m.replace(/ \(any label\)/g,'').replace('Open (lottery)','Lottery'); }
 
 function demandLine(s){
-  if(s.own) return {v:'Own students', i:'75%+ of seats go to its own 5th graders'};
+  if(s.own) return {v:'Own 5th graders', i:'fill 75%+ of seats'};
   return {v: f2(s.aps) + ' per seat', i: has(s.cont) ? f2(s.oaps) + ' outside per open seat' : f0(s.apps) + ' for ' + f0(s.ge) + ' seats'};
 }
 
 function chips(s){
   let c = '';
   if(s.feed) c += '<span class="chip feed">SHSAT feeder</span>';
-  if(s.own) c += '<span class="chip own">Mostly own students</span>';
+  if(s.own) c += '<span class="chip own">Own 5th graders fill 75%+ of seats</span>';
   if(s.newg) c += '<span class="chip">New, adding grades</span>';
   if(s.k6) c += '<span class="chip">Ends after 6th grade (K-6)</span>';
   return c;
