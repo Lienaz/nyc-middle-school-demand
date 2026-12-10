@@ -9,12 +9,12 @@
 <meta property="og:description" content="Nine charts and tables on NYC middle school demand: the long tail, who attends, test scores vs. DOE Impact, DOE ratings, seats vs. 6th graders, empty seats, screens, citywide choice and SHSAT feeders. By Liena Zagare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lienaz.github.io/nyc-middle-school-demand/charts.html">
-<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=ad7e68b9">
+<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=8fdf90fd">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NYC Middle Schools, Ranked by Demand: 281 of 451 schools had fewer applicants than seats for 6th grade in fall 2025; 33% of outside applicants went to the top 42 schools.">
+<meta property="og:image:alt" content="NYC Middle Schools, Ranked by Demand: 281 of 451 schools had fewer applicants than seats for 6th grade in fall 2025; 36% of outside applicants went to the top 42 schools.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/charts.html">
-<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png"><link rel="apple-touch-icon" href="brand/apple-touch-icon-180.png">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
@@ -31,7 +31,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <body>
 <div class="wrap">
 <header>
-<div class="brandbar"><a class="wm" href="index.html" aria-label="Liena Zagare"><img class="on-light" src="brand/wordmark-stacked.svg" alt="Liena Zagare."><img class="on-dark" src="brand/wordmark-stacked-reverse.svg" alt="" aria-hidden="true"></a><p class="kicker">NYC middle schools</p></div>
+<div class="brandbar"><p class="kicker">NYC middle schools</p></div>
 <nav class="tabs"><a href="index.html">Look up a school</a><a href="map.html">Map</a><a href="charts.html" aria-current="page">Charts</a><a href="about.html">About the data</a></nav>
 </header>
 <h1>What the demand numbers show</h1>
@@ -95,7 +95,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <h2 id="t5"></h2>
 <p class="fig-sub" id="s5"></p>
 <div class="fig"><svg id="g5" viewBox="0 0 900 260" role="img" aria-label="Columns: middle schools with an academic screen by entry year, 2020 to 2026"></svg></div>
-<p class="src">Academic screen = DOE admissions method “Screened” or “Composite” (talent tests, auditions and language screens not counted). Screens were paused for Sept. 2021 and Sept. 2022 entry; since then each district superintendent decides whether its middle schools may screen. Source: NYC Public Schools middle school directories (oldest year: NYC Open Data fdpt-nzk4). Chart: Liena Zagare.</p>
+<p class="src">Academic screen = DOE admissions method “Screened”, “Screened With Assessment” or “Composite” (talent tests, auditions and language screens not counted). Screens were paused for Sept. 2021 and Sept. 2022 entry (the fall 2021 directory still listed screens; it was published before the pause); since then each district superintendent decides whether its middle schools may screen. Source: NYC Public Schools middle school directories (oldest year: NYC Open Data fdpt-nzk4). Chart: Liena Zagare.</p>
 <h3 style="margin-top:24px">By district</h3>
 <div id="t5l"></div>
 </section>
@@ -105,7 +105,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <p class="fig-sub" id="s7"></p>
 <div class="fig"><div class="legend"><span><span class="dot ood"></span>Out-of-district applications</span><span><span class="dot g-hi"></span>Offers to out-of-district children</span></div><svg id="g7" viewBox="0 0 900 640" role="img" aria-label="Bars by district: out-of-district applications and offers"></svg></div>
 <div class="info" id="i7">Tap or hover a district.</div>
-<p class="src">District = where the school is. Counts come from DOE’s rounded text for each program’s out-of-district priority group (“about 20 applicants”; “less than 10” counted as 5; “almost all received offers” as 90%), summed over programs. DOE counts a child as an applicant at every program ranked up to the one they were matched to, so one child can count at several programs: these are applications, not children. DOE has published no count of children. Source: NYC Public Schools, Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
+<p class="src">District = where the school is. Counts come from DOE’s rounded text for each program’s out-of-district priority group (“about 20 applicants”; “less than 10” counted as 5; “almost all received offers” as 90%), summed over programs. DOE counts a child as an applicant at every program ranked up to the one they were matched to, so one child can count at several programs: these are applications, not children. DOE has published no count of children. Left out: <span id="n7left"></span> Source: NYC Public Schools, Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
 <h3 style="margin-top:24px">By program</h3>
 <div id="t7l"></div>
 </section>
@@ -117,7 +117,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <p class="src">Feeder = 25 or more specialized high school offers, fall 2026 admissions (students tested in fall 2025). DOE suppresses counts of 0–5. Three feeders are not in this ranking: Shuang Wen (01M184), a K-8, and two charter schools. Source: NYC Public Schools, Fall 2026 SHSAT and Discovery Summary, “Public Sending Offers” sheet.</p>
 </section>
 
-<footer><p><img class="lz on-light" src="brand/lz-mark.svg" alt=""><img class="lz on-dark" src="brand/lz-mark-reverse.svg" alt="">Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
+<footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
 <script src="data/schools.js"></script><script src="data/head.js"></script><script src="data/charts.js"></script><script src="common.js"></script>
 <script>
@@ -178,7 +178,7 @@ function draw19(){
   h += `<line class="ax" x1="0" x2="${VW}" y1="${bot}" y2="${bot}"/>`;
   g.innerHTML = h;
   const f = e => { const r = e.target.closest('rect[data-i]'); if(!r) return; const d = D19[+r.dataset.i];
-    $('i19b').innerHTML = `<b>${d.lab} of 6th graders proficient:</b> ${d.n} schools. The median school had ${d.med.toFixed(2)} applicants per general-education seat; ${d.nhi} of ${d.n} (${Math.round(100 * d.nhi / d.n)}%) had more applicants than seats.`; };
+    $('i19b').innerHTML = `<b>${d.lab} of 6th graders proficient:</b> ${d.n} schools. The median school had ${d.med.toFixed(2)} applicants per general-education seat; ${d.nhi} of ${d.n} (${Math.round(100 * d.nhi / d.n)}%) had at least as many applicants as seats.`; };
   g.addEventListener('pointermove', f); g.addEventListener('click', f);
 }
 
@@ -302,7 +302,8 @@ const C7 = C.c7, r100 = v => f0(Math.round(v / 100) * 100), DD = {};
 C7.prog.forEach(p => { const d = DD[p.d] || (DD[p.d] = {d: p.d, a: 0, o: 0, np: 0}); d.a += p.a; d.o += p.o; d.np++; });
 const R7 = Object.values(DD).sort((a, b) => b.a - a.a);
 $('t7').textContent = `About ${r100(C7.apps)} out-of-district applications, about ${r100(C7.offers)} offers`;
-$('s7').textContent = `Sept. 2025 entry, the first year families could apply to middle schools outside their district. District children still come first, so most popular schools had few or no seats left for outsiders. ${C7.progs_offering} of ${C7.programs_open} programs open to out-of-district children made them any offer.`;
+$('n7left').textContent = `${C7.left_n} programs with no district or borough priority (only continuing students, siblings and all city residents), where DOE’s counts can’t separate children from the school’s own district (${f0(C7.left_apps)} applications, ${f0(C7.left_offers)} offers; among them Mark Twain, NEST+m and Anderson).`;
+$('s7').textContent = `Sept. 2025 entry, the first year most middle schools were open to children from other districts. District children still come first, so most popular schools had few or no seats left for outsiders. ${C7.progs_offering} of ${C7.programs_open} programs open to out-of-district children made them any offer.`;
 function draw7(){
   const g = fresh('g7'), VW = vw(g), sm = VW < 600, x0 = 44, W = VW - x0 - (sm ? 104 : 130), top = 8, rh = 19, mx = R7[0].a, x = v => x0 + W * v / mx;
   g.setAttribute('viewBox', `0 0 ${VW} ${top + R7.length * rh + 4}`);

@@ -1,13 +1,14 @@
 /* NYC Middle Schools, Ranked by Demand: shared styles.
-   Liena Zagare brand (LZ): ink on white, oxblood #9E2A2F is the one accent and stays in the data; everything else gray.
-   Tokens copied from nyc-rolloff/site/v3-base.css (validated there, light and dark). Fonts bundled in fonts/ (no Google calls).
-   Demand colors: more applicants than seats = oxblood (--hi); fewer = gray (--lo); mostly own students = blue (--own, categorical c2). */
+   MI colors, no logo or brand marks (her call, Dec. 10, 2026): MI Blue #2c48dc accent, Slate Black #20222e text,
+   Sky Blue panels, MI Grey #aeb0b7; MI Aqua #0ba39a (data color) for the third group. Fonts bundled in fonts/.
+   Demand colors: more applicants than seats = MI Blue (--hi); fewer = MI Grey (--lo); own 5th graders fill 75%+ = Aqua (--own).
+   Map/tier ramp q0..q4 = pale -> dark blue (dark mode: dim -> bright). */
 :root{
-  --paper:#FFFFFF; --panel:#F3F4F5; --panel-2:#F8F8F9;
-  --ink:#17181A; --muted:#5F6368; --line:#D5D7DA; --rule:#E2E3E5; --track:#E6E7E9;
-  --sig:#9E2A2F; --sig-dark:#7A1F23;
-  --hi:#A8343A; --hi-soft:#D8A5A8; --lo:#9AA0A6; --lo-dark:#3D4045; --own:#3466B3;
-  --q0:#D8A5A8; --q1:#C4767B; --q2:#AC4A50; --q3:#8A2A2F; --q4:#5E171B;
+  --paper:#FFFFFF; --panel:#F0F3FF; --panel-2:#F7F9FF;
+  --ink:#20222E; --muted:#5C5F6E; --line:#D3D7E6; --rule:#E1E6FA; --track:#E8ECFC;
+  --sig:#2C48DC; --sig-dark:#1F38BC;
+  --hi:#2C48DC; --hi-soft:#AAB6F2; --lo:#AEB0B7; --lo-dark:#3D404E; --own:#0BA39A;
+  --q0:#7F93F2; --q1:#5A72E6; --q2:#2C48DC; --q3:#1F38BC; --q4:#14256F;
   --serif:"Newsreader",Georgia,serif;
   --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --fs-micro:12px; --fs-small:13px; --fs-meta:14px; --fs-ui:15px; --fs-body:17px; --fs-lead:18px; --fs-h3:18px; --fs-h2:24px; --fs-h1:32px; --fs-num:30px;
@@ -15,11 +16,11 @@
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --paper:#121315; --panel:#1B1D20; --panel-2:#16181B;
-    --ink:#ECECED; --muted:#A3A7AC; --line:#3A3D42; --rule:#2A2D31; --track:#2A2D31;
-    --sig:#E0777C; --sig-dark:#F0A3A6;
-    --hi:#D0646A; --hi-soft:#6A3A3E; --lo:#6B7077; --lo-dark:#B8BCC2; --own:#6A8BE0;
-    --q0:#A84A54; --q1:#9A434A; --q2:#DC7F87; --q3:#DA8A91; --q4:#F3BCBF;
+    --paper:#16171F; --panel:#20222E; --panel-2:#1B1D27;
+    --ink:#ECEDF3; --muted:#A7AAB8; --line:#3A3D4C; --rule:#2B2E3B; --track:#2B2E3B;
+    --sig:#8EA0FF; --sig-dark:#B5C1FF;
+    --hi:#7189FF; --hi-soft:#2F3B78; --lo:#6C6F7B; --lo-dark:#BCBFCA; --own:#35C7BC;
+    --q0:#3F55BE; --q1:#5A70DA; --q2:#8C9EFF; --q3:#AAB8FF; --q4:#D0D8FF;
   }
   .on-light{display:none!important}
 }
@@ -152,3 +153,6 @@ footer .lz{height:16px;width:auto;vertical-align:-3px;margin-right:6px}
 .prose li{margin-bottom:6px}
 .notes{font:var(--fs-small)/1.5 var(--sans);color:var(--muted);max-width:46em}
 .notes li{margin-bottom:6px}
+
+.sc .sub2{font:var(--fs-meta)/1.4 var(--sans);margin:10px 0 2px}
+.kv.progs{margin-bottom:8px}

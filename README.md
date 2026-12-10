@@ -14,7 +14,7 @@ Claude).
 ## Files
 - `index.html` look up a school, `map.html` map, `charts.html` charts, `about.html` sources and notes
 - `data/` prebuilt data (schools.js, head.js, charts.js, geo.js); no live queries from readers' browsers
-- `common.js`, `site.css`, `fonts/` (bundled, no Google calls), `brand/` (LZ marks, favicons, share image)
+- `common.js`, `site.css`, `fonts/` (bundled, no Google calls), `brand/share.png` (link-preview image; no logos or favicons)
 
 ## Updating
 The working folder (not published) is `admissions-lottery/demand-site/`: `build/build_data.py` writes `site/data/`,
