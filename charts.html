@@ -60,11 +60,11 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 </section>
 
 <section class="sec" id="c19b">
-<h2>Parents follow test scores, not DOE’s measure of what a school adds</h2>
+<h2>The higher a school’s test scores, the more families apply</h2>
 <p class="fig-sub" id="s19b"></p>
-<div class="fig"><svg id="g19b" viewBox="0 0 900 300" role="img" aria-label="Two column charts: share of schools oversubscribed by tenth of test scores and by tenth of DOE Impact"></svg></div>
-<div class="info" id="i19b">Tap or hover a column for the range of scores in that tenth.</div>
-<p class="src">Test score = grade 6 ELA and math % proficient, averaged, spring 2026. Impact = DOE School Quality Report 2024-25 Impact score (results compared with similar students). Schools with both measures; the 31 schools whose own 5th graders fill most seats are left out. The pattern holds on spring 2024 scores, what families saw when they applied (see <a href="about.html#n5">note 5</a>). Source: NYC Public Schools. Chart: Liena Zagare.</p>
+<div class="fig"><svg id="g19b" viewBox="0 0 900 300" role="img" aria-label="Column chart: applicants per general-education seat at the median school, by share of 6th graders proficient on state tests"></svg></div>
+<div class="info" id="i19b">Tap or hover a column for the number of schools.</div>
+<p class="src">Applicants per general-education seat, Sept. 2025 entry, at the median school in each group. Proficient = grade 6 ELA and math % proficient, averaged, spring 2026; <span id="n19x"></span> school without both scores is left out. The pattern holds on spring 2024 scores, what families saw when they applied (see <a href="about.html#n5">note 5</a>). Source: NYC Public Schools. Chart: Liena Zagare.</p>
 </section>
 
 <section class="sec" id="c12">
@@ -163,24 +163,22 @@ searchTable($('tOwn'), OWN, [
   {h: 'School', f: s => `<a href="index.html#${s.dbn}">${esc(s.name)}</a><br><small class="note">${s.dbn} · ${s.boro}, D${s.dist}</small>`},
   {h: 'Continuing (≈)', f: s => f0(s.cont), n: 1}, {h: 'Gen-ed seats', f: s => f0(s.ge), n: 1}, {h: 'Outside applicants', f: s => f0(s.oapps), n: 1}], {limit: 10});
 
-/* 19b: test scores vs Impact (side by side on wide screens, stacked on phones) */
-const D19 = C.c19;
-$('s19b').textContent = `Share of middle schools with more outside applicants than open seats, by tenth of schools (1 = lowest, 10 = highest), Sept. 2025 entry. Top tenth by test scores: ${D19[9].score}%. Top tenth by Impact: ${D19[9].impact}%.`;
+/* 19b: demand by test-score group (applicants per general-education seat, median school) */
+const D19 = C.c19g, n19 = D19.reduce((a, d) => a + d.n, 0);
+$('n19x').textContent = S.length - n19 === 1 ? 'one' : S.length - n19;
+$('s19b').textContent = `Applicants per general-education seat at the typical school, Sept. 2025 entry, by the share of its 6th graders proficient on state tests. ${D19[0].lab} proficient: ${D19[0].med.toFixed(1)}. ${D19[3].lab}: ${D19[3].med.toFixed(1)}. ${n19} schools.`;
 function draw19(){
-  const g = fresh('g19b'), VW = vw(g), stack = VW < 600, x0 = 34, gap = 50, pw = stack ? VW - x0 - 4 : (VW - x0 - gap - 4) / 2, ph = 270, ht = 180, top = 34, cw = pw / 10;
-  g.setAttribute('viewBox', `0 0 ${VW} ${stack ? 2 * ph : ph}`);
-  let h = '';
-  [['score', 'Ranked by test scores', 'var(--hi)'], ['impact', 'Ranked by DOE Impact score', 'var(--lo-dark)']].forEach(([k, lab, col], pi) => {
-    const px = stack ? x0 : x0 + pi * (pw + gap), oy = stack ? pi * ph : 0, y = v => oy + top + ht - ht * v / 100;
-    h += `<text class="lab-b" x="${px}" y="${oy + 14}">${lab}</text>`;
-    [0, 50, 100].forEach(t => h += `<line class="ax" x1="${px}" x2="${px + pw}" y1="${y(t)}" y2="${y(t)}"/><text class="lab" x="${px - 4}" y="${y(t) + 4}" text-anchor="end">${t}%</text>`);
-    D19.forEach((d, i) => { h += `<rect data-k="${k}" data-i="${i}" x="${px + i * cw + 2}" y="${y(d[k])}" width="${cw - 4}" height="${y(0) - y(d[k])}" fill="${col}"/>
-<text class="lab" x="${px + i * cw + cw / 2}" y="${y(d[k]) - 4}" text-anchor="middle">${d[k]}</text><text class="lab" x="${px + i * cw + cw / 2}" y="${y(0) + 16}" text-anchor="middle">${d.t}</text>`; });
-    h += `<text class="lab" x="${px + pw / 2}" y="${y(0) + 34}" text-anchor="middle">Tenth of schools, lowest → highest</text>`;
-  });
+  const g = fresh('g19b'), VW = vw(g), sm = VW < 600, ph = 300, top = 34, bot = ph - 50, mx = Math.max(...D19.map(d => d.med)) * 1.08, cw = VW / 4, y = v => bot - (bot - top) * v / mx;
+  g.setAttribute('viewBox', `0 0 ${VW} ${ph}`);
+  let h = `<line class="ax" x1="0" x2="${VW}" y1="${y(1)}" y2="${y(1)}" stroke-dasharray="5 4"/><text class="lab" x="0" y="${y(1) - 5}">1 applicant per seat</text>`;
+  D19.forEach((d, i) => { const x = i * cw + (sm ? 6 : 14), w = cw - (sm ? 12 : 28), hi = d.med >= 1;
+    h += `<rect data-i="${i}" x="${x}" y="${y(d.med)}" width="${w}" height="${bot - y(d.med)}" fill="${hi ? 'var(--hi)' : 'var(--lo)'}"/>
+<text class="lab-b" x="${x + w / 2}" y="${y(d.med) - 6}" text-anchor="middle" style="font-size:${sm ? 15 : 20}px">${d.med.toFixed(1)}</text>
+<text class="lab-b" x="${x + w / 2}" y="${bot + 18}" text-anchor="middle">${d.lab}</text><text class="lab" x="${x + w / 2}" y="${bot + 34}" text-anchor="middle">proficient · ${d.n}</text>`; });
+  h += `<line class="ax" x1="0" x2="${VW}" y1="${bot}" y2="${bot}"/>`;
   g.innerHTML = h;
-  const f = e => { const r = e.target.closest('rect[data-k]'); if(!r) return; const d = D19[+r.dataset.i], k = r.dataset.k;
-    $('i19b').innerHTML = k === 'score' ? `<b>Test-score tenth ${d.t}</b> (grade 6 proficiency ${d.srange}): ${d.score}% of schools had more outside applicants than open seats.` : `<b>Impact tenth ${d.t}</b> (Impact ${d.irange}): ${d.impact}% of schools had more outside applicants than open seats.`; };
+  const f = e => { const r = e.target.closest('rect[data-i]'); if(!r) return; const d = D19[+r.dataset.i];
+    $('i19b').innerHTML = `<b>${d.lab} of 6th graders proficient:</b> ${d.n} schools. The median school had ${d.med.toFixed(2)} applicants per general-education seat; ${d.nhi} of ${d.n} (${Math.round(100 * d.nhi / d.n)}%) had more applicants than seats.`; };
   g.addEventListener('pointermove', f); g.addEventListener('click', f);
 }
 
