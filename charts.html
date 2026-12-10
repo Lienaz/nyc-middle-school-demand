@@ -166,7 +166,7 @@ searchTable($('tOwn'), OWN, [
 /* 19b: demand by test-score group (applicants per general-education seat, median school) */
 const D19 = C.c19g, n19 = D19.reduce((a, d) => a + d.n, 0);
 $('n19x').textContent = n19;
-$('s19b').textContent = `Applicants per general-education seat at the typical school, Sept. 2025 entry, by the share of its 6th graders proficient on state tests. ${D19[0].lab} proficient: ${D19[0].med.toFixed(1)}. ${D19[3].lab}: ${D19[3].med.toFixed(1)}. ${n19} schools.`;
+$('s19b').textContent = `Schools grouped by the share of their 6th graders proficient on state tests. Each column is the group’s median school: half the schools in the group had more applicants per general-education seat (Sept. 2025 entry), half had fewer. ${D19[0].lab} proficient: ${D19[0].med.toFixed(1)}. ${D19[3].lab}: ${D19[3].med.toFixed(1)}. ${n19} schools.`;
 function draw19(){
   const g = fresh('g19b'), VW = vw(g), sm = VW < 600, ph = 300, top = 34, bot = ph - 50, mx = Math.max(...D19.map(d => d.med)) * 1.08, cw = VW / 4, y = v => bot - (bot - top) * v / mx;
   g.setAttribute('viewBox', `0 0 ${VW} ${ph}`);
