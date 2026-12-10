@@ -47,7 +47,7 @@
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=c47fba1f"></script><script src="data/head.js?v=77607d83"></script><script src="data/geo.js?v=9bd55d45"></script><script src="common.js?v=983add79"></script>
+<script src="data/schools.js?v=a23244a3"></script><script src="data/head.js?v=13f9d535"></script><script src="data/geo.js?v=9bd55d45"></script><script src="common.js?v=c9044c6b"></script>
 <script>
 (function(){
 const {S, BY, f0, f2, esc, match, methodShort, searchTable} = LZ, H = HEAD, G = GEO, $ = id => document.getElementById(id);
@@ -90,7 +90,7 @@ function show(s){
   svg.querySelectorAll('circle.sel').forEach(c => c.classList.remove('sel'));
   if(!s){ $('info').textContent = 'Tap a dot, or search, to see a school.'; return; }
   const c = svg.querySelector(`circle[data-dbn="${s.dbn}"]`); if(c){ c.classList.add('sel'); c.parentNode.appendChild(c); }
-  const dem = s.own ? `Its own 5th graders fill most seats: about ${f0(s.cont)} continuing students for ${f0(s.ge)} seats; ${f0(s.oapps)} outside applicants.`
+  const dem = s.own ? `Its own 5th graders fill most seats: about ${f0(s.cont)} continuing students for ${f0(s.ge)} general-ed seats${s.cont > s.ge ? ' (some fill its special-education seats)' : ''}. ${s.ext ? LZ.extLine(s.ext) : ''}`
     : `<b>${f2(s.oaps)}</b> outside applicants per open seat (rank ${s.ork} of ${H.ranked_outside}): ${f0(s.oapps)} for ${f0(s.oseats)} open seats.` + (s.cont != null ? ` About ${f0(s.cont)} continuing students took the rest.` : '');
   $('info').innerHTML = `<a href="index.html#${s.dbn}"><b>${esc(s.name)}</b></a> · ${s.dbn} · District ${s.dist} · ${esc(methodShort(s.method))}${s.feed ? ' · SHSAT feeder' : ''}<br>${dem} Grade 6 proficient, 2026: ELA ${LZ.pct(s.g6E)}, math ${LZ.pct(s.g6M)}. <a href="index.html#${s.dbn}">Full profile →</a>`;
 }

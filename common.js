@@ -44,10 +44,15 @@ function row(s, maxv){
 
 const tr = (k, v, sm, na) => `<tr${na ? ' class="na"' : ''}><td>${k}${sm ? `<small>${sm}</small>` : ''}</td><td>${v}</td></tr>`;
 
+const r10 = n => n < 10 ? 'fewer than 10' : 'about ' + f0(n);
+const extLine = e => e.a === 0 ? 'No children from outside the school applied.' :
+  `From outside the school, ${e.alt && e.a < 10 ? 'fewer than 10' : r10(e.a)} children applied; ${e.o === 0 ? 'none' : e.o >= e.a ? 'all' : e.olt && e.o < 10 ? 'fewer than 10' : r10(e.o)} got offers.`;
+
 function card(s){
   const H = window.HEAD || {};
   let dem = `<p class="lead">${f2(s.aps)} <small>applicants per general-education seat</small></p>
-<p>${f0(s.apps)} applicants for ${f0(s.ge)} general-ed seats. Rank ${s.rk} of ${H.schools} (median school: ${f2(H.median_aps)}).</p>`;
+<p>${f0(s.apps)} applicants for ${f0(s.ge)} general-ed seats${s.own ? ` (median school: ${f2(H.median_aps)}). Not ranked: its own 5th graders get first priority and took ${s.csh >= .95 ? 'nearly all' : 'about ' + pct(100 * s.csh) + ' of'} the seats.` : `. Rank ${s.rk2} of ${H.ranked_aps} (median school: ${f2(H.median_aps)}).`}</p>`;
+  if(s.own && s.ext) dem += `<p class="sub2"><b>${extLine(s.ext)}</b> These are DOE’s rounded counts for every group except the school’s own students${s.ext.alt || s.ext.olt ? ', added up (“less than 10” counted as 5)' : ''}.</p>`;
   if(s.progs) dem += `<p class="sub2"><b>${s.progs.length} programs.</b> Each is a separate choice on the application, so one child can count at more than one. Applicants for general-ed seats, Sept. 2025 entry:</p><table class="kv progs">${s.progs.map(p_ => tr(esc(p_.n), f2(p_.a / p_.s) + ' per seat', esc(p_.m) + ' · ' + f0(p_.a) + ' applicants for ' + f0(p_.s) + ' seats')).join('')}</table>`;
   if(s.g6 > s.apps) dem += `<p class="note">More 6th graders enrolled than applied. The applicant count covers only general-education applicants in DOE’s main round, and only children for whom this school was the best match they got. Children in special-education programs or placed after the main round are not in it.</p>`;
   if(s.rgrp === 'lo') dem += `<p class="note">Fewer applicants than seats doesn’t mean families turned the school down: a child who listed it as a backup and got a school they ranked higher isn’t counted here (<a href="about.html#n2">note 2</a>).</p>`;
@@ -55,7 +60,7 @@ function card(s){
     s.m26x === 'nocount' ? 'MySchools lists this school’s programs but no applicant counts.' : 'This school is not listed on MySchools.') + ` <a href="about.html#covered">Why two rounds</a></p>`;
   if(has(s.cont)){
     dem += `<table class="kv">${tr('Continuing students (own 5th graders who stayed)', '~' + f0(s.cont), 'DOE rounds to tens')}
-${tr('Outside applicants', f0(s.oapps))}${tr('Open seats left after continuing students', f0(s.oseats))}
+${s.own ? '' : tr('Outside applicants', f0(s.oapps)) + tr('Open seats left after continuing students', f0(s.oseats))}
 ${s.own ? tr('Outside applicants per open seat', 'not ranked', 'continuing students take ' + pct(100 * s.csh) + ' of seats') :
   tr('Outside applicants per open seat', f2(s.oaps), 'rank ' + s.ork + ' of ' + H.ranked_outside + ' (median ' + f2(H.median_oaps) + ')')}
 ${has(s.stay) ? tr('Share of its own 5th graders who stayed', s.stay >= 1 ? 'about all' : pct(100 * s.stay), 'continuing students ÷ 5th graders, 2024-25') : ''}</table>`;
@@ -129,5 +134,5 @@ function searchTable(el, rows, cols, opts){
   inp.addEventListener('input', draw); more.addEventListener('click', () => { all = true; draw(); }); draw();
 }
 
-window.LZ = {S, BY, has, f0, f2, pct, esc, GROUP, norm, match, methodShort, row, card, chips, searchTable, demandLine, summary};
+window.LZ = {S, BY, has, f0, f2, pct, esc, GROUP, norm, match, methodShort, row, card, chips, searchTable, demandLine, summary, extLine};
 })();
