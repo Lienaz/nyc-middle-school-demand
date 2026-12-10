@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map · NYC Middle Schools, Ranked by Demand</title>
+<meta name="description" content="Map of 451 NYC public middle schools by outside applicants per open seat, Sept. 2025 entry. By Liena Zagare.">
+<meta property="og:title" content="Map · NYC Middle Schools, Ranked by Demand">
+<meta property="og:description" content="Map of 451 NYC public middle schools by outside applicants per open seat, Sept. 2025 entry. By Liena Zagare.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lienaz.github.io/nyc-middle-school-demand/map.html">
+<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NYC Middle Schools, Ranked by Demand: 281 of 451 schools had fewer applicants than seats; 33% of outside applicants went to the top 42 schools.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/map.html">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png"><link rel="apple-touch-icon" href="brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brandbar"><a class="wm" href="index.html" aria-label="Liena Zagare"><img class="on-light" src="brand/wordmark-stacked.svg" alt="Liena Zagare."><img class="on-dark" src="brand/wordmark-stacked-reverse.svg" alt="" aria-hidden="true"></a><p class="kicker">NYC middle schools</p></div>
+<nav class="tabs"><a href="index.html">Look up a school</a><a href="map.html" aria-current="page">Map</a><a href="charts.html">Charts</a><a href="about.html">About the data</a></nav>
+</header>
+
+<h1>Where the most-wanted middle schools are</h1>
+<p class="dek" id="dek"></p>
+<p class="stamp">Demand = applicants from outside the school per general-education seat left after its own continuing 5th graders, Sept. 2025 entry. Grey district numbers are school districts.</p>
+
+<div class="ctl">
+<label class="wide">Find a school<input id="q" type="search" placeholder="School name, DBN or district" autocomplete="off"></label>
+<label>Zoom to<select id="zoom"><option value="">All five boroughs</option></select></label>
+<label>Show<select id="grp"><option value="">All schools</option><option value="hi">More outside applicants than open seats</option><option value="lo">Fewer</option><option value="own">Mostly own students</option><option value="feed">SHSAT feeders</option></select></label>
+</div>
+<div class="legend" id="legend"></div>
+<div class="mapwrap"><svg class="map" id="map" role="img" aria-label="Map of NYC middle schools by demand"></svg></div>
+<div class="info" id="info" aria-live="polite">Tap a dot, or search, to see a school.</div>
+<p class="src">Source: NYC Public Schools, Fall 2026 Middle School Data (directory; Sept. 2025 round) and “Who Got Offers” continuing-student counts. Locations: directory addresses geocoded with NYC Planning GeoSearch. District lines: NYC Open Data school districts. <span id="nomap"></span> Map: Liena Zagare.</p>
+
+<section class="sec" id="ranking">
+<h2>The ranking</h2>
+<p class="sec-dek">All 420 ranked schools by outside applicants per open seat, then the 31 mostly filled by their own students. Search to find any school.</p>
+<div id="tbl"></div>
+</section>
+
+<footer><p><img class="lz on-light" src="brand/lz-mark.svg" alt=""><img class="lz on-dark" src="brand/lz-mark-reverse.svg" alt="">Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
+</div>
+<script src="data/schools.js"></script><script src="data/head.js"></script><script src="data/geo.js"></script><script src="common.js"></script>
+<script>
+(function(){
+const {S, BY, f0, f2, esc, match, methodShort, searchTable} = LZ, H = HEAD, G = GEO, $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const TIER = [
+  ['t25', 'Top 25', 'var(--q4)', 6.5], ['t10', `Next ${H.top10_n - 25} (top 10%)`, 'var(--q2)', 4.5],
+  ['hi', 'More outside applicants than open seats', 'var(--q0)', 3.2], ['lo', 'Fewer', 'var(--lo)', 2.6], ['own', 'Mostly own students', 'var(--own)', 3]];
+const tier = s => s.own ? 'own' : s.ork <= 25 ? 't25' : s.ork <= H.top10_n ? 't10' : s.grp;
+const T = Object.fromEntries(TIER.map(t => [t[0], t]));
+const M = S.filter(s => s.x != null);
+{ const un = S.filter(s => s.x == null); $('nomap').innerHTML = (un.length ? `Not placed: ${un.map(s => esc(s.name) + ' (' + s.dbn + ')').join(', ')}. ` : '') + 'DOE’s directory misprints Lenox Academy’s address; the map uses the address on DOE’s school page (<a href="about.html#n11">note 11</a>).'; }
+const byB = L => { const c = {}; L.forEach(s => c[s.boro] = (c[s.boro] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([b, n]) => `${n} in ${b === 'Bronx' ? 'the Bronx' : b}`).join(', '); };
+const top = S.filter(s => s.ork && s.ork <= H.top10_n), lows = S.filter(s => s.grp === 'lo');
+$('dek').textContent = `Of the ${H.top10_n} middle schools with the most outside applicants per open seat (the top 10%), ${byB(top)}. Of the ${lows.length} with fewer outside applicants than open seats, ${byB(lows)}.`;
+const cnt = k => M.filter(s => tier(s) === k).length;
+$('legend').innerHTML = TIER.map(t => `<span><svg width="16" height="16"><circle cx="8" cy="8" r="${t[3]}" fill="${t[2]}"/></svg>${t[1]} (${cnt(t[0])})</span>`).join('')
+  + '<span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Ring = SHSAT feeder</span>';
+const svg = $('map');
+svg.setAttribute('viewBox', `0 0 ${G.w} ${G.h}`);
+let h = '';
+G.districts.forEach(d => h += `<path d="${d.p}"/>`);
+G.districts.forEach(d => h += `<text class="dl" x="${d.lx}" y="${d.ly}">${d.d}</text>`);
+const order = M.slice().sort((a, b) => (b.own ? 999 : b.ork) - (a.own ? 999 : a.ork));
+order.forEach(s => { const t = T[tier(s)];
+  h += `<circle class="s" data-dbn="${s.dbn}" cx="${s.x}" cy="${s.y}" r="${t[3]}" fill="${t[2]}"/>`;
+  if(s.feed) h += `<circle cx="${s.x}" cy="${s.y}" r="${t[3] + 2.4}" fill="none" stroke="var(--ink)" stroke-width="1.4" pointer-events="none"/>`;
+  if(tier(s) === 't25') h += `<text class="rk" x="${s.x + 7}" y="${s.y + 4}">${s.ork}</text>`; });
+svg.innerHTML = h;
+// zoom by borough: bounding box of that borough's schools
+const boros = [...new Set(M.map(s => s.boro))].sort();
+boros.forEach(b => $('zoom').insertAdjacentHTML('beforeend', `<option>${b}</option>`));
+$('zoom').addEventListener('input', () => {
+  const b = $('zoom').value; if(!b) return svg.setAttribute('viewBox', `0 0 ${G.w} ${G.h}`);
+  const P = M.filter(s => s.boro === b), xs = P.map(s => s.x), ys = P.map(s => s.y), pad = 20;
+  let x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+  const ar = G.w / G.h; if((x1 - x0) / (y1 - y0) < ar){ const w = (y1 - y0) * ar, c = (x0 + x1) / 2; x0 = c - w / 2; x1 = c + w / 2; } else { const hh = (x1 - x0) / ar, c = (y0 + y1) / 2; y0 = c - hh / 2; y1 = c + hh / 2; }
+  svg.setAttribute('viewBox', `${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}`);
+});
+function show(s){
+  svg.querySelectorAll('circle.sel').forEach(c => c.classList.remove('sel'));
+  if(!s){ $('info').textContent = 'Tap a dot, or search, to see a school.'; return; }
+  const c = svg.querySelector(`circle[data-dbn="${s.dbn}"]`); if(c){ c.classList.add('sel'); c.parentNode.appendChild(c); }
+  const dem = s.own ? `Mostly filled by its own students: about ${f0(s.cont)} continuing students for ${f0(s.ge)} seats; ${f0(s.oapps)} outside applicants.`
+    : `<b>${f2(s.oaps)}</b> outside applicants per open seat (rank ${s.ork} of ${H.ranked_outside}): ${f0(s.oapps)} for ${f0(s.oseats)} open seats.` + (s.cont != null ? ` About ${f0(s.cont)} continuing students took the rest.` : '');
+  $('info').innerHTML = `<b>${esc(s.name)}</b> · ${s.dbn} · District ${s.dist} · ${esc(methodShort(s.method))}${s.feed ? ' · SHSAT feeder' : ''}<br>${dem} Grade 6 proficient, 2026: ELA ${LZ.pct(s.g6E)}, math ${LZ.pct(s.g6M)}. <a href="index.html#${s.dbn}">Full profile →</a>`;
+}
+// tap: nearest dot within 14 screen px
+svg.addEventListener('click', e => {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse());
+  const sc = svg.getScreenCTM().a, lim = 14 / sc; let best = null, bd = lim;
+  M.forEach(s => { const c = svg.querySelector(`circle[data-dbn="${s.dbn}"]`); if(c.classList.contains('dim')) return; const d = Math.hypot(s.x - q.x, s.y - q.y); if(d < bd){ bd = d; best = s; } });
+  show(best);
+});
+function filt(){
+  const q = $('q').value, g = $('grp').value; let hits = [];
+  M.forEach(s => { const ok = match(s, q) && (!g || (g === 'feed' ? s.feed : s.grp === g)); svg.querySelector(`circle[data-dbn="${s.dbn}"]`).classList.toggle('dim', !ok); if(ok) hits.push(s); });
+  if(q && hits.length >= 1) show(hits.sort((a, b) => (a.ork || 999) - (b.ork || 999))[0]);
+}
+$('q').addEventListener('input', filt); $('grp').addEventListener('input', filt);
+const fromHash = () => { const k = decodeURIComponent(location.hash.slice(1)).toUpperCase(); if(BY[k]){ show(BY[k]); $('zoom').value = BY[k].boro; $('zoom').dispatchEvent(new Event('input')); } };
+fromHash(); window.addEventListener('hashchange', fromHash);
+// ranking table
+const rows = S.filter(s => s.ork).sort((a, b) => a.ork - b.ork).concat(S.filter(s => s.own).sort((a, b) => b.oapps - a.oapps));
+searchTable($('tbl'), rows, [
+  {h: '#', f: s => s.own ? '—' : s.ork, n: 1},
+  {h: 'School', f: s => `<a href="index.html#${s.dbn}">${esc(s.name)}</a><br><small class="note">${s.dbn} · D${s.dist} · ${esc(methodShort(s.method))}${s.feed ? ' · feeder' : ''}</small>`},
+  {h: 'Outside per open seat', f: s => s.own ? 'own students' : f2(s.oaps), n: 1},
+  {h: 'Outside apps / open seats', f: s => `${f0(s.oapps)} / ${f0(s.oseats)}`, n: 1, cls: 'hide-s'},
+  {h: 'All apps per seat', f: s => f2(s.aps), n: 1, cls: 'hide-s'}], {limit: 25});
+})();
+</script>
+</body>
+</html>

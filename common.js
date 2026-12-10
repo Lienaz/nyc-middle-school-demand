@@ -1,0 +1,106 @@
+/* Shared helpers: formatting, search, school card. Data: data/schools.js (window.SCHOOLS), data/head.js (window.HEAD). */
+(function(){
+const S = window.SCHOOLS || [];
+const BY = {}; S.forEach(s => BY[s.dbn] = s);
+const has = v => v !== undefined && v !== null;
+const f0 = v => has(v) ? Math.round(v).toLocaleString('en-US') : 'n/a';
+const f2 = v => has(v) ? v.toFixed(2) : 'n/a';
+const pct = v => has(v) ? Math.round(v) + '%' : 'n/a';
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GROUP = {hi:'More applicants than seats', lo:'Fewer applicants than seats', own:'Mostly own students'};
+const norm = t => String(t).toLowerCase().replace(/[.,'’\-\/()&]/g,' ').replace(/\b0+(\d)/g,'$1').replace(/\s+/g,' ').trim();
+S.forEach(s => s._q = norm(s.name + ' ' + s.dbn + ' ' + s.boro + ' ' + s.method));
+
+/* Search: name, DBN, borough, or district ("d3", "district 3", "3"). */
+function match(s, q){
+  q = norm(q); if(!q) return true;
+  const m = q.match(/^(?:d|dist|district|csd)\s*(\d{1,2})$/) || q.match(/^(\d{1,2})$/);
+  if(m) return s.dist === +m[1];
+  return q.split(' ').every(w => s._q.includes(w));
+}
+
+function methodShort(m){ return m.replace(/ \(any label\)/g,'').replace('Open (lottery)','Lottery'); }
+
+function demandLine(s){
+  if(s.own) return {v:'Own students', i:'75%+ of seats go to its own 5th graders'};
+  return {v: f2(s.aps) + ' per seat', i: has(s.cont) ? f2(s.oaps) + ' outside per open seat' : f0(s.apps) + ' for ' + f0(s.ge) + ' seats'};
+}
+
+function chips(s){
+  let c = '';
+  if(s.feed) c += '<span class="chip feed">SHSAT feeder</span>';
+  if(s.own) c += '<span class="chip own">Mostly own students</span>';
+  if(s.newg) c += '<span class="chip">New, adding grades</span>';
+  if(s.k6) c += '<span class="chip">Ends after 6th grade (K-6)</span>';
+  return c;
+}
+
+function row(s, maxv){
+  const d = demandLine(s), w = Math.min(100, 100 * (s.aps || 0) / maxv), one = 100 / maxv;
+  return `<button class="row" data-dbn="${s.dbn}" aria-expanded="false"><span class="nm"><span class="dot g-${s.grp}"></span>${esc(s.name)}</span>
+<span class="val">${d.v}<i>${d.i}</i></span><span class="sub">${s.dbn} · District ${s.dist}, ${s.boro} · ${esc(methodShort(s.method))}</span>
+<span class="bar"><span class="g-${s.grp}" style="width:${w.toFixed(1)}%"></span><span class="one" style="left:${one.toFixed(1)}%"></span></span></button>`;
+}
+
+const tr = (k, v, sm, na) => `<tr${na ? ' class="na"' : ''}><td>${k}${sm ? `<small>${sm}</small>` : ''}</td><td>${v}</td></tr>`;
+
+function card(s){
+  const H = window.HEAD || {};
+  let dem = `<p class="lead">${f2(s.aps)} <small>applicants per general-education seat</small></p>
+<p>${f0(s.apps)} applicants for ${f0(s.ge)} general-ed seats. Rank ${s.rk} of ${H.schools} (median school: ${f2(H.median_aps)}).</p>`;
+  dem += `<p class="note new26"><b>Newer round (Sept. 2026 entry):</b> ` + (has(s.a26) ? `${f0(s.a26)} applicants for ${f0(s.ge26)} general-ed seats, ${f2(s.aps26)} per seat, per MySchools.` :
+    s.m26x === 'nocount' ? 'MySchools lists this school’s programs but no applicant counts.' : 'This school is not listed on MySchools.') + ` <a href="about.html#covered">Why two rounds</a></p>`;
+  if(has(s.cont)){
+    dem += `<table class="kv">${tr('Continuing students (own 5th graders who stayed)', '~' + f0(s.cont), 'DOE rounds to tens')}
+${tr('Outside applicants', f0(s.oapps))}${tr('Open seats left after continuing students', f0(s.oseats))}
+${s.own ? tr('Outside applicants per open seat', 'not ranked', 'continuing students take ' + pct(100 * s.csh) + ' of seats') :
+  tr('Outside applicants per open seat', f2(s.oaps), 'rank ' + s.ork + ' of ' + H.ranked_outside + ' (median ' + f2(H.median_oaps) + ')')}
+${has(s.stay) ? tr('Share of its own 5th graders who stayed', pct(100 * s.stay), 'continuing students ÷ 5th graders, 2024-25') : ''}</table>`;
+  } else dem += `<p class="note">No continuing students: every applicant comes from outside the school.</p>`;
+  const seats = `<table class="kv">${tr('6th-grade seats, all programs', f0(s.seats), 'incl. special-education and other programs')}
+${tr('6th graders enrolled, Oct. 2025', f0(s.g6))}${tr('Empty 6th-grade seats', f0(s.empty), pct(s.pfill) + ' of seats filled')}</table>`;
+  let inc;
+  if(has(s.incE) || has(s.incM)) inc = tr('Incoming 5th-grade proficiency (DOE scale 1.00–4.50; 3 = proficient)', 'ELA ' + f2(s.incE) + ' · math ' + f2(s.incM), 'School Quality Report 2024-25');
+  else inc = tr('Incoming proficiency: DOE reports none. Own 5th graders proficient, spring 2025', 'ELA ' + pct(s.g5E) + ' · math ' + pct(s.g5M), 'fallback; see About, note 4', !has(s.g5E) && !has(s.g5M));
+  const alg = has(s.m8t) && s.m8t < 50 ? (s.m8t === 0 ? 'no 8th graders took the state math test (Algebra I Regents instead)' : 'only ' + pct(s.m8t) + ' of 8th graders took the state math test; most took Algebra I Regents') : 'excludes 8th graders who took Algebra I Regents';
+  const scores = `<table class="kv">${inc}
+${tr('Grade 6 % proficient, spring 2026', 'ELA ' + pct(s.g6E) + ' · math ' + pct(s.g6M), 'the class that entered Sept. 2025')}
+${tr('Grade 8 % proficient, spring 2026', 'ELA ' + pct(s.g8E) + ' · math ' + pct(s.g8M), alg)}</table>`;
+  const doe = `<table class="kv">${tr('Impact score', f2(s.imp), 'results vs. similar students; city median 0.50')}${tr('Performance score', f2(s.perf), 'raw results vs. city; median 0.50')}
+${tr('Instruction and Performance', s.rI || 'n/a', '', !s.rI)}${tr('Safety and School Climate', s.rS || 'n/a', '', !s.rS)}${tr('Relationships with Families', s.rF || 'n/a', '', !s.rF)}</table>`;
+  const shv = s.sh === '0-5' ? '0–5' : has(s.sh) ? f0(s.sh) : 'not listed';
+  const sh = `<table class="kv">${tr('Specialized high school offers, fall 2026', shv, s.sh === '0-5' ? 'DOE suppresses counts of 0–5' : has(s.sh) ? '' : 'school not on DOE’s sending-school list', !has(s.sh))}
+${has(s.sh100) ? tr('Offers per 100 8th graders', f0(s.sh100)) : ''}${tr('SHSAT feeder (25+ offers)', s.feed ? 'Yes' : 'No', s.feed25 ? 'also a feeder in fall 2025' : '')}</table>`;
+  const dm = has(s.enr) ? `<table class="kv">${tr('Students, whole school, 2025-26', f0(s.enr), 'K-8 and 6-12 schools include other grades')}
+${tr('Asian · Black · Hispanic · White', [s.asian, s.black, s.hisp, s.white].map(pct).join(' · '))}${tr('Multiracial', pct(s.multi))}
+${tr('Low-income (DOE poverty measure)', s.pov95 ? 'Above 95%' : pct(s.pov))}${tr('Students with disabilities', pct(s.swd))}${tr('English learners', pct(s.ell))}
+${tr('Economic Need Index', s.eni95 ? 'Above 0.95' : f2(s.eni), '0–1; higher = more need')}</table>` : '<p class="note">Not in DOE’s Demographic Snapshot.</p>';
+  return `<div class="sc" id="c-${s.dbn}"><button class="btn close" data-close="${s.dbn}" aria-label="Close">Close</button>
+<h3>${esc(s.name)}</h3><p class="meta">${s.dbn} · District ${s.dist}, ${s.boro} · Admission: ${esc(methodShort(s.method))} · <span class="dot g-${s.grp}"></span>${GROUP[s.grp]}</p>${chips(s)}
+<div class="grid"><div class="blk"><h4>Demand, Sept. 2025 entry</h4>${dem}</div>
+<div class="blk"><h4>Seats vs. 6th graders</h4>${seats}</div>
+<div class="blk"><h4>Test scores</h4>${scores}</div>
+<div class="blk"><h4>DOE School Quality Report 2024-25</h4>${doe}</div>
+<div class="blk"><h4>Specialized high schools (SHSAT)</h4>${sh}</div>
+<div class="blk"><h4>Who attends</h4>${dm}</div></div>
+<p class="links"><a href="map.html#${s.dbn}">See it on the map</a> · <a href="about.html">How to read these numbers</a></p></div>`;
+}
+
+/* Searchable table: el = container; rows = data; cols = [{h, f(row), n:numeric, cls}]; opts.limit rows shown until "Show all". */
+function searchTable(el, rows, cols, opts){
+  opts = opts || {}; const lim = opts.limit || 15; let all = false;
+  el.innerHTML = `<input class="search" type="search" placeholder="${opts.placeholder || 'Search by school name, DBN or district'}" aria-label="Search this list">
+<p class="count"></p><div class="tblwrap"><table class="tbl"><thead><tr>${cols.map(c => `<th class="${(c.n ? 'n ' : '') + (c.cls || '')}">${c.h}</th>`).join('')}</tr></thead><tbody></tbody></table></div>
+<button class="btn more" hidden>Show all</button>`;
+  const inp = el.querySelector('input'), tb = el.querySelector('tbody'), cnt = el.querySelector('.count'), more = el.querySelector('.more');
+  function draw(){
+    const q = inp.value, hit = rows.filter(r => match(r._s || r, q)), show = (all || q) ? hit : hit.slice(0, lim);
+    tb.innerHTML = show.map(r => `<tr>${cols.map(c => `<td class="${(c.n ? 'n ' : '') + (c.cls || '')}">${c.f(r)}</td>`).join('')}</tr>`).join('');
+    cnt.textContent = q ? `${hit.length} of ${rows.length} match` : `${show.length} of ${rows.length} shown`;
+    more.hidden = all || q || hit.length <= lim;
+  }
+  inp.addEventListener('input', draw); more.addEventListener('click', () => { all = true; draw(); }); draw();
+}
+
+window.LZ = {S, BY, has, f0, f2, pct, esc, GROUP, norm, match, methodShort, row, card, chips, searchTable, demandLine};
+})();
