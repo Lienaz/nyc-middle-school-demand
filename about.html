@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About the data · NYC Middle Schools, Ranked by Demand</title>
+<title>About the data · NYC’s Most In-Demand Middle Schools</title>
 <meta name="description" content="How the NYC middle school demand numbers were built: DOE definitions, continuing students, test scores, sources and caveats. By Liena Zagare.">
-<meta property="og:title" content="About the data · NYC Middle Schools, Ranked by Demand">
+<meta property="og:title" content="About the data · NYC’s Most In-Demand Middle Schools">
 <meta property="og:description" content="How the NYC middle school demand numbers were built: DOE definitions, continuing students, test scores, sources and caveats. By Liena Zagare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lienaz.github.io/nyc-middle-school-demand/about.html">
-<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=8fdf90fd">
+<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=060fc779">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NYC Middle Schools, Ranked by Demand: 281 of 451 schools had fewer applicants than seats for 6th grade in fall 2025; 36% of outside applicants went to the top 42 schools.">
+<meta property="og:image:alt" content="NYC’s Most In-Demand Middle Schools: look up any of 451 schools. Applicants per seat for 6th grade, Sept. 2025 entry, from NYC Public Schools data.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/about.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=f2d67294">
+<link rel="stylesheet" href="site.css?v=80c58393">
 </head>
 <body>
 <div class="wrap">
 <header>
 <div class="brandbar"><p class="kicker">NYC middle schools</p></div>
-<nav class="tabs"><a href="index.html">Look up a school</a><a href="map.html">Map</a><a href="charts.html">Charts</a><a href="about.html" aria-current="page">About the data</a></nav>
+<nav class="tabs"><a href="index.html"><span class="xs">Schools</span><span class="xl">Look up a school</span></a><a href="charts.html">Charts</a><a href="map.html">Map</a><a href="about.html" aria-current="page">About<span class="xl">&nbsp;the data</span></a></nav>
 </header>
 <div class="prose">
 <h1>About the data</h1>
@@ -30,7 +30,7 @@
 
 <h2 id="covered">What’s covered</h2>
 <p><span data-h="schools"></span> DOE district middle schools with 25 or more general-education 6th-grade seats, in the Sept. 2025 entry round (families applied in fall 2024 and got offers in spring 2025). That is the round reported in DOE’s newest downloadable directory file, “Fall 2026 Middle School Data.”</p>
-<p><b>Why a school’s numbers here may not match MySchools.</b> This site uses the newest data DOE has posted as a download: the Sept. 2025 entry round, for children who applied in fall 2024. <a href="https://www.myschools.nyc/en/schools/middle-school/">MySchools</a>, where families apply, shows the next round: applicants and seats for children who started 6th grade in Sept. 2026. DOE has not posted that round as a file, so the rankings, map and charts here use the earlier one.</p>
+<p><b>Why a school’s numbers here may not match MySchools.</b> DOE publishes application counts in two places, and they are a round apart. Its downloadable directory file, the newest one, covers families who applied in fall 2024 for 6th grade in Sept. 2025. <a href="https://www.myschools.nyc/en/schools/middle-school/">MySchools</a>, the site where families apply, already shows the next round, Sept. 2026, but it has no download and gives only rounded counts (“about 20”) for a school’s own 5th graders, which our outside-applicant measures need. So the rankings, map and charts use the file. Only the demand counts lag: the test scores are from spring 2026 and the specialized high school offers from fall 2026.</p>
 <p>To close the gap, each school’s card also shows the newer MySchools numbers, saved Dec. 8, 2026, and counted the same way as the rest of the site (the same programs left out; see the list below). 447 of the 451 schools have them. Three schools are not listed on MySchools, and one lists its programs without counts.</p>
 <p><b>The picture held from one round to the next.</b> All 54 schools with two or more applicants per seat in the earlier round still had more applicants than seats in the newer one. Among the 447 schools in both rounds, 169 had at least as many applicants as general-education seats in the earlier round and 170 in the newer one, but not the same schools: 24 moved above that line and 23 fell below it, and 40 of those 47 had between 0.7 and 1.4 applicants per seat to begin with. At those 447 schools, the newer round had 59,696 applicants for 50,527 general-education seats; the earlier round had 63,580 for 52,091.</p>
 <p><b>If you’re applying:</b> in the one year we can compare, schools far above or far below one applicant per seat stayed there. For a school near one, look at both numbers on its card.</p>
@@ -85,5 +85,6 @@
 </div>
 <script src="data/head.js?v=13f9d535"></script>
 <script>document.querySelectorAll('[data-h]').forEach(e => e.textContent = HEAD[e.dataset.h]);</script>
+<script src="cards.js?v=0c0045aa"></script>
 </body>
 </html>

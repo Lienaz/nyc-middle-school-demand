@@ -3,51 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NYC Middle Schools, Ranked by Demand</title>
+<title>NYC’s Most In-Demand Middle Schools</title>
 <meta name="description" content="Look up any of 451 NYC public middle schools: applicants per seat, empty seats, test scores, DOE ratings and specialized high school offers. By Liena Zagare.">
-<meta property="og:title" content="NYC Middle Schools, Ranked by Demand">
+<meta property="og:title" content="NYC’s Most In-Demand Middle Schools">
 <meta property="og:description" content="Look up any of 451 NYC public middle schools: applicants per seat, empty seats, test scores, DOE ratings and specialized high school offers. By Liena Zagare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lienaz.github.io/nyc-middle-school-demand/">
-<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=8fdf90fd">
+<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=060fc779">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NYC Middle Schools, Ranked by Demand: 281 of 451 schools had fewer applicants than seats for 6th grade in fall 2025; 36% of outside applicants went to the top 42 schools.">
+<meta property="og:image:alt" content="NYC’s Most In-Demand Middle Schools: look up any of 451 schools. Applicants per seat for 6th grade, Sept. 2025 entry, from NYC Public Schools data.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=f2d67294">
+<link rel="stylesheet" href="site.css?v=80c58393">
 </head>
 <body>
 <div class="wrap">
 <header>
 <div class="brandbar"><p class="kicker">NYC middle schools</p></div>
-<nav class="tabs"><a href="index.html" aria-current="page">Look up a school</a><a href="map.html">Map</a><a href="charts.html">Charts</a><a href="about.html">About the data</a></nav>
+<nav class="tabs"><a href="index.html" aria-current="page"><span class="xs">Schools</span><span class="xl">Look up a school</span></a><a href="charts.html">Charts</a><a href="map.html">Map</a><a href="about.html">About<span class="xl">&nbsp;the data</span></a></nav>
 </header>
 
-<h1>NYC Middle Schools, Ranked by Demand</h1>
-<p class="dek">About 60 of New York City’s 451 ranked district middle schools draw half the applicants. Most 6th-grade seats are in schools with fewer applicants than seats. Look up any school below.</p>
-<p class="stamp"><b>Data: the Sept. 2025 entry round</b> (families applied in fall 2024), from DOE’s newest downloadable directory file. MySchools now shows the next round’s counts (Sept. 2026 entry), which DOE has not posted as a file; each school’s card shows both (<a href="about.html#covered">see About</a>). The application for fall 2027 closes <b>Fri., Dec. 11, 2026</b> (<a href="https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/middle-school">DOE</a>). Updated Dec. 8, 2026.</p>
+<h1>NYC’s Most <span style="white-space:nowrap">In-Demand</span> Middle Schools</h1>
+<p class="dek">Every fall, New York City families rank the public middle schools they want for 6th grade. This site counts how many children applied for each seat at all 451 district middle schools, so you can see which schools families compete for and which have room.</p>
+<p class="dataline">Data: families who applied in fall 2024 for 6th grade in Sept. 2025, from DOE’s newest file. <a href="about.html#covered">How we count →</a></p>
 
+
+<div class="qfind" role="search"><label for="qq" class="qlab">Look up a school</label><input id="qq" type="search" placeholder="School name, DBN or district" autocomplete="off" aria-controls="qqres"><ul id="qqres" class="qres" hidden></ul></div>
 <div class="cards" id="cards"></div>
 
 <section class="sec" id="lookup">
-<h2>Look up a school</h2>
-<p class="sec-dek">Search by name, DBN (like 03M334) or district (“D20”). Tap a school for its demand, seats, scores, DOE ratings, specialized high school offers and students. <span class="dot g-hi"></span>more applicants than seats · <span class="dot g-lo"></span>fewer · <span class="dot g-own"></span>its own 5th graders fill 75%+ of seats.</p>
+<h2>Browse all <span id="nAll">451</span> schools</h2>
+<p class="sec-dek">Search at the top by name, DBN (like 03M334) or district (“D20”). Tap a school for its demand, seats, scores, DOE ratings, specialized high school offers and students. <span class="dot g-hi"></span>more applicants than seats · <span class="dot g-lo"></span>fewer · <span class="dot g-own"></span>its own 5th graders fill 75%+ of seats.</p>
 <div class="ctl">
-<label class="full wide">Search<input id="q" type="search" placeholder="School name, DBN or district" autocomplete="off"></label>
+<label class="full wide qhide">Search<input id="q" type="search" placeholder="School name, DBN or district" autocomplete="off"></label>
 <label>Sort<select id="sort">
-<option value="aps">Most applicants per seat</option><option value="oaps">Most outside applicants per open seat</option>
-<option value="empty">Most empty seats</option><option value="g6">Highest grade 6 scores</option><option value="name">Name, A–Z</option></select></label>
-<label>Demand<select id="grp"><option value="">All schools</option><option value="hi">More applicants than seats</option><option value="lo">Fewer applicants than seats</option><option value="own">Own 5th graders fill 75%+ of seats</option></select></label>
+<option value="aps">High demand first</option><option value="least">Low demand first</option><option value="oaps">Most outside applicants per open seat</option>
+<option value="g6">Highest grade 6 scores</option><option value="name">Name, A–Z</option></select></label>
+
 </div>
-<details class="filters" id="more"><summary>More filters</summary>
+<details class="filters" id="more"><summary><span>More filters</span><span id="nf" class="nf" hidden></span><span class="caret" aria-hidden="true"></span></summary>
+<div class="fpanel">
 <div class="ctl">
+<label hidden>Demand group<select id="grp"><option value="">All schools</option><option value="hi">More applicants than seats</option><option value="lo">Fewer applicants than seats</option><option value="own">Own 5th graders fill 75%+ of seats</option></select></label>
 <label>Borough<select id="boro"><option value="">All</option></select></label>
 <label>District<select id="dist"><option value="">All</option></select></label>
 <label>Admission<select id="meth"><option value="">Any method</option><option value="Screened">Screened (any)</option><option value="Open">Lottery (any)</option><option value="Zoned">Zoned (any)</option><option value="Audition">Audition/talent (any)</option></select></label>
 </div>
 <div class="checks"><label><input type="checkbox" id="fFeed">SHSAT feeders</label><label><input type="checkbox" id="fNew">New, adding grades</label><label><input type="checkbox" id="fK6">Ends after 6th grade</label><label><input type="checkbox" id="fCont">Has continuing students</label></div>
+<button type="button" class="btn done" id="fdone">Show schools</button>
+</div>
 </details>
 <p class="count" id="count" aria-live="polite"></p>
 <div class="list" id="list"></div>
@@ -56,24 +62,32 @@
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=a23244a3"></script><script src="data/head.js?v=13f9d535"></script><script src="common.js?v=c9044c6b"></script>
+<script src="data/schools.js?v=a23244a3"></script><script src="data/head.js?v=13f9d535"></script><script src="data/charts.js?v=34e8ecf5"></script><script src="common.js?v=9f90f8fd"></script>
 <script>
 (function(){
 const {S, BY, f0, esc, match, row, card} = LZ, H = HEAD, $ = id => document.getElementById(id);
 // key numbers (all audited in build/audit.py)
-const pc = (a, b) => Math.round(100 * a / b);
+const pc = (a, b) => Math.round(100 * a / b), G19 = ((window.CHARTS || {}).c19g) || [];
+// four plain-English takeaways for parents, computed from the same data (check figures in STATUS.md)
+const byApps = S.slice().sort((a, b) => b.apps - a.apps), totApps = S.reduce((t, s) => t + s.apps, 0);
+let half = 0, acc = 0; for(const s of byApps){ acc += s.apps; half++; if(acc >= totApps / 2) break; }
+const halfSeats = pc(byApps.slice(0, half).reduce((t, s) => t + s.ge, 0), H.ge_total);
+const FEED = S.filter(s => s.feed), feedOffers = FEED.reduce((t, s) => t + (typeof s.sh === 'number' ? s.sh : 0), 0);
+const noFeed = [...new Set(S.map(s => s.boro))].filter(b => !FEED.some(s => s.boro === b));
 $('cards').innerHTML = [
-  [`${H.lo_schools} <small>of ${H.schools} schools</small>`, `had fewer applicants than general-education seats. They hold ${f0(H.lo_ge)} of ${f0(H.ge_total)} seats (${pc(H.lo_ge, H.ge_total)}%).`, 'charts.html#c16', 'Seats vs. 6th graders'],
-  [`${H.top10_out_pct}% <small>of outside applicants</small>`, `went to the top ${H.top10_n} schools (10%), which hold ${H.top10_open_pct}% of open seats.`, 'charts.html#c15b', 'The long tail'],
-  [`${f0(H.empty_lo)} <small>empty 6th-grade seats</small>`, `sit in ${H.empty_lo_schools} low-demand schools; ${H.empty_half_n} of them hold half.`, 'charts.html#c18', 'Empty seats'],
-  [`${H.feeders_hi} <small>of ${H.feeders} feeders</small>`, `of the specialized high schools (25+ offers) had more applicants than seats.`, 'charts.html#c20', 'SHSAT feeders'],
+  [`${half}`, `<b>schools get half of all applicants.</b> They have ${halfSeats}% of the seats.`, 'map.html', 'See them on the map'],
+  [`${H.hi_schools}`, `<b>of ${H.schools} schools had more applicants than seats.</b> The other ${H.lo_schools} had room.`, 'charts.html#c16', 'Seats vs. kids'],
+  ...(G19.length ? [[`${Math.round(G19[3].med / G19[0].med)}×`, `<b>the applicants per seat</b> where at least 3 in 4 sixth graders are proficient on state tests, compared with where fewer than 1 in 4 are (${G19[3].med.toFixed(1)} vs. ${G19[0].med.toFixed(1)}).`, 'charts.html#c19b', 'Test scores']] : []),
+  [`${FEED.length}`, `<b>of ${H.schools} middle schools got 25 or more specialized high school offers</b>, ${f0(feedOffers)} in all.${noFeed.length ? ` None is in ${noFeed.map(b => b === 'Bronx' ? 'the Bronx' : b).join(' or ')}.` : ''}`, 'charts.html#c20', 'SHSAT feeders'],
 ].map(c => `<div class="card"><p class="big">${c[0]}</p><p>${c[1]}</p><a class="go" href="${c[2]}">${c[3]} →</a></div>`).join('');
 // filters
 [...new Set(S.map(s => s.boro))].sort().forEach(b => $('boro').insertAdjacentHTML('beforeend', `<option>${b}</option>`));
 [...new Set(S.map(s => s.dist))].sort((a, b) => a - b).forEach(d => $('dist').insertAdjacentHTML('beforeend', `<option value="${d}">District ${d}</option>`));
 const maxv = Math.max(...S.map(s => s.aps));
-let limit = 30, open = null;
-const SORT = {aps: (a, b) => b.aps - a.aps, oaps: (a, b) => (b.oaps ?? -1) - (a.oaps ?? -1) || b.aps - a.aps, empty: (a, b) => b.empty - a.empty,
+const STEP = 10; let limit = STEP, open = null;   // 10 schools at a time, then Show more
+// schools whose own 5th graders fill most seats are not ranked, so they sort after the others
+const own = (a, b) => (a.own ? 1 : 0) - (b.own ? 1 : 0);
+const SORT = {aps: (a, b) => own(a, b) || b.aps - a.aps, least: (a, b) => own(a, b) || a.aps - b.aps || a.apps - b.apps, oaps: (a, b) => (b.oaps ?? -1) - (a.oaps ?? -1) || b.aps - a.aps, empty: (a, b) => b.empty - a.empty,
   g6: (a, b) => ((b.g6E ?? -1) + (b.g6M ?? -1)) - ((a.g6E ?? -1) + (a.g6M ?? -1)), name: (a, b) => a.name.localeCompare(b.name)};
 function filtered(){
   const q = $('q').value, g = $('grp').value, bo = $('boro').value, di = $('dist').value, me = $('meth').value;
@@ -85,10 +99,11 @@ function draw(){
   $('count').textContent = `${L.length} of ${S.length} schools` + (L.length > show.length ? `, showing ${show.length}` : '');
   $('list').innerHTML = show.map(s => row(s, maxv) + (s.dbn === open ? card(s) : '')).join('') || '<p class="note">No school matches. Try part of the name, a DBN, or “D” plus a district number.</p>';
   $('showmore').hidden = L.length <= limit;
+  $('showmore').textContent = `Show ${Math.min(STEP, L.length - limit)} more (${L.length - limit} left)`;
   const r = open && $('list').querySelector(`.row[data-dbn="${open}"]`); if(r) r.setAttribute('aria-expanded', 'true');
 }
-['q', 'sort', 'grp', 'boro', 'dist', 'meth', 'fFeed', 'fNew', 'fK6', 'fCont'].forEach(id => $(id).addEventListener('input', () => { limit = 30; draw(); }));
-$('showmore').addEventListener('click', () => { limit += 60; draw(); });
+['q', 'sort', 'grp', 'boro', 'dist', 'meth', 'fFeed', 'fNew', 'fK6', 'fCont'].forEach(id => $(id).addEventListener('input', () => { limit = STEP; draw(); }));
+$('showmore').addEventListener('click', () => { limit += STEP; draw(); });
 $('list').addEventListener('click', e => {
   const c = e.target.closest('[data-close]'); if(c){ open = null; history.replaceState(null, '', ' '); draw(); return; }
   const r = e.target.closest('.row'); if(!r) return;
@@ -97,10 +112,32 @@ $('list').addEventListener('click', e => {
 });
 function fromHash(){
   const k = decodeURIComponent(location.hash.slice(1)).toUpperCase();
-  if(BY[k]){ open = k; $('q').value = k; draw(); document.getElementById('c-' + k).scrollIntoView(); }
+  if(BY[k]){ open = k; $('q').value = k; if($('qq')) $('qq').value = k; draw(); document.getElementById('c-' + k).scrollIntoView(); }
 }
 draw(); fromHash(); window.addEventListener('hashchange', fromHash);
+// More filters works as a dropdown: count of active filters on the button, closes on "Show schools" or a tap outside
+{ const more = $('more'), nf = $('nf'), ids = ['grp', 'boro', 'dist', 'meth'], cks = ['fFeed', 'fNew', 'fK6', 'fCont'];
+  const count = () => { const n = ids.filter(i => $(i) && $(i).value).length + cks.filter(i => $(i) && $(i).checked).length; nf.textContent = n; nf.hidden = !n; };
+  more.addEventListener('input', count); more.addEventListener('change', count); count();
+  $('fdone').addEventListener('click', () => { more.open = false; $('count').scrollIntoView({block: 'nearest'}); });
+  document.addEventListener('click', e => { if(more.open && !e.target.closest('#more')) more.open = false; });
+}
+// quick search at the top: up to 6 matches as you type; tap one to open its card, Enter to see all matches in the list
+{ const qq = $('qq'), res = $('qqres');
+  const sync = () => { $('q').value = qq.value; $('q').dispatchEvent(new Event('input', {bubbles: true})); };
+  const show = () => { sync(); const v = qq.value.trim(); if(!v){ res.hidden = true; return; }
+    const m = S.filter(s => match(s, v)).sort((a, b) => (b.apps || 0) - (a.apps || 0));
+    res.innerHTML = m.slice(0, 6).map(s => `<li><a href="#${s.dbn}"><b>${esc(s.name)}</b><span>${s.dbn} · ${esc(s.boro)} · ${s.own ? 'own 5th graders fill most seats' : (s.aps != null ? LZ.f2(s.aps) + ' applicants per seat' : '')}</span></a></li>`).join('')
+      + (m.length > 6 ? `<li class="all"><a href="#lookup" data-all>See all ${m.length} matches →</a></li>` : '') + (m.length ? '' : '<li class="none">No school matches.</li>');
+    res.hidden = false; };
+  const all = () => { sync(); res.hidden = true; $('lookup').scrollIntoView(); };
+  qq.addEventListener('input', show);
+  qq.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); all(); } });
+  res.addEventListener('click', e => { const a = e.target.closest('a'); if(!a) return; if(a.hasAttribute('data-all')){ e.preventDefault(); all(); return; } res.hidden = true; qq.blur(); if(location.hash === a.getAttribute('href')){ e.preventDefault(); fromHash(); } });
+  document.addEventListener('click', e => { if(!e.target.closest('.qfind')) res.hidden = true; });
+}
 })();
 </script>
+<script src="cards.js?v=0c0045aa"></script>
 </body>
 </html>

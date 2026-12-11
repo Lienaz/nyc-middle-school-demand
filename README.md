@@ -1,7 +1,7 @@
-# NYC Middle Schools, Ranked by Demand
+# NYC’s Most In-Demand Middle Schools
 
 A static site: every NYC public middle school with 25+ general-education 6th-grade seats (451 schools), ranked
-by applicants per seat in DOE's Sept. 2025 entry round, with a map, nine charts and tables, and a card per
+by applicants per seat in DOE's Sept. 2025 entry round, with a map, seven charts and tables, and a card per
 school (demand, seats vs. 6th graders, test scores, DOE ratings, SHSAT offers, demographics, and the newer
 Sept. 2026 round from MySchools).
 
@@ -14,7 +14,7 @@ Claude).
 ## Files
 - `index.html` look up a school, `map.html` map, `charts.html` charts, `about.html` sources and notes
 - `data/` prebuilt data (schools.js, head.js, charts.js, geo.js); no live queries from readers' browsers
-- `common.js`, `site.css`, `fonts/` (bundled, no Google calls), `brand/share.png` (link-preview image; no logos or favicons)
+- `common.js`, `cards.js` (chart-card layout), `site.css`, `fonts/` (bundled, no Google calls), `brand/share.png` (link-preview image; no logos or favicons)
 
 ## Updating
 The working folder (not published) is `admissions-lottery/demand-site/`: `build/build_data.py` writes `site/data/`,

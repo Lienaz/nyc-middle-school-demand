@@ -1,13 +1,13 @@
 /* NYC Middle Schools, Ranked by Demand: shared styles.
    MI colors, no logo or brand marks (her call, Dec. 10, 2026): MI Blue #2c48dc accent, Slate Black #20222e text,
    Sky Blue panels, MI Grey #aeb0b7; MI Aqua #0ba39a (data color) for the third group. Fonts bundled in fonts/.
-   Demand colors: more applicants than seats = MI Blue (--hi); fewer = MI Grey (--lo); own 5th graders fill 75%+ = Aqua (--own).
+   Demand colors: more applicants than seats = MI Blue (--hi); fewer = MI Grey (--lo); own 5th graders fill 75%+ = MI Orange (--own fill, --own-ink for text on white, 4.8:1).
    Map/tier ramp q0..q4 = pale -> dark blue (dark mode: dim -> bright). */
 :root{
   --paper:#FFFFFF; --panel:#F0F3FF; --panel-2:#F7F9FF;
   --ink:#20222E; --muted:#5C5F6E; --line:#D3D7E6; --rule:#E1E6FA; --track:#E8ECFC;
   --sig:#2C48DC; --sig-dark:#1F38BC;
-  --hi:#2C48DC; --hi-soft:#AAB6F2; --lo:#AEB0B7; --lo-dark:#3D404E; --own:#0BA39A;
+  --hi:#2C48DC; --hi-soft:#AAB6F2; --lo:#AEB0B7; --lo-dark:#3D404E; --own:#FF8000; --own-ink:#B35900;
   --q0:#7F93F2; --q1:#5A72E6; --q2:#2C48DC; --q3:#1F38BC; --q4:#14256F;
   --serif:"Newsreader",Georgia,serif;
   --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
@@ -19,7 +19,7 @@
     --paper:#16171F; --panel:#20222E; --panel-2:#1B1D27;
     --ink:#ECEDF3; --muted:#A7AAB8; --line:#3A3D4C; --rule:#2B2E3B; --track:#2B2E3B;
     --sig:#8EA0FF; --sig-dark:#B5C1FF;
-    --hi:#7189FF; --hi-soft:#2F3B78; --lo:#6C6F7B; --lo-dark:#BCBFCA; --own:#35C7BC;
+    --hi:#7189FF; --hi-soft:#2F3B78; --lo:#6C6F7B; --lo-dark:#BCBFCA; --own:#FF8F1F; --own-ink:#FFA24D;
     --q0:#3F55BE; --q1:#5A70DA; --q2:#8C9EFF; --q3:#AAB8FF; --q4:#D0D8FF;
   }
   .on-light{display:none!important}
@@ -92,7 +92,7 @@ details.filters>summary{font:700 var(--fs-meta) var(--sans);cursor:pointer;min-h
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 .g-hi{background:var(--hi)} .g-lo{background:var(--lo)} .g-own{background:var(--own)}
 .chip{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--line);border-radius:999px;margin:0 4px 4px 0;color:var(--ink);white-space:nowrap}
-.chip.feed{border-color:var(--ink)} .chip.own{border-color:var(--own);color:var(--own)} .chip.hi{border-color:var(--hi);color:var(--hi)}
+.chip.feed{border-color:var(--ink)} .chip.own{border-color:var(--own);color:var(--own-ink)} .chip.hi{border-color:var(--hi);color:var(--hi)}
 .more{margin:12px 0}
 
 /* school card */
@@ -156,3 +156,118 @@ footer .lz{height:16px;width:auto;vertical-align:-3px;margin-right:6px}
 
 .sc .sub2{font:var(--fs-meta)/1.4 var(--sans);margin:10px 0 2px}
 .kv.progs{margin-bottom:8px}
+
+/* ===== v2 (Dec. 11, 2026 prototype): Semafor-style cards, chips, folds, Up next ===== */
+.tag{font:800 var(--fs-micro)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sig);margin:0 0 8px;display:inline-block;border-bottom:3px solid var(--sig);padding-bottom:4px}
+.v2card h2{margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 18px;margin:8px 0 14px;padding:10px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:800 30px/1.05 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.02em}
+.stats span{font:var(--fs-meta)/1.35 var(--sans);color:var(--muted)}
+details.fold{border-top:1px solid var(--rule);margin-top:10px}
+details.fold>summary{list-style:none;cursor:pointer;font:700 var(--fs-micro)/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding:12px 0;display:flex;justify-content:space-between;align-items:center}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:'+';font:700 20px/1 var(--sans);color:var(--sig)}
+details.fold[open]>summary::after{content:'–'}
+details.fold.small>summary{text-transform:none;letter-spacing:0;font-size:var(--fs-meta);color:var(--muted);padding:8px 0}
+.fold-body{padding-bottom:6px}
+.fold-body .oldhead{font:700 var(--fs-meta)/1.4 var(--sans);margin:0 0 6px}
+.v2chips{display:grid;gap:8px;margin:12px 0 4px}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chiprow::-webkit-scrollbar{display:none}
+.chiplab{flex:none;font:700 var(--fs-micro) var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:62px}
+.pill{flex:none;font:600 14px/1 var(--sans);padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+a.upnext{display:block;margin:40px 0 0;padding:20px 18px;background:var(--panel);border-top:4px solid var(--sig);text-decoration:none;color:var(--ink)}
+a.upnext b{display:block;font:800 var(--fs-h2)/1.15 var(--sans);margin:4px 0 6px;color:var(--sig)}
+a.upnext span:last-child{font:var(--fs-meta)/1.45 var(--sans);color:var(--muted)}
+details.blk>summary{list-style:none;cursor:pointer}
+details.blk>summary::-webkit-details-marker{display:none}
+details.blk>summary h4{display:flex;justify-content:space-between}
+details.blk>summary h4::after{content:'+';font-size:16px;letter-spacing:0}
+details.blk[open]>summary h4::after{content:'–'}
+@media (min-width:600px){
+  .v2chips{display:none}
+  details.fold.know>summary,details.fold.list>summary{border-bottom:0}
+}
+@media (max-width:599px){
+  /* chips replace the sort / demand dropdowns; borough chips replace the borough dropdown */
+  #lookup > .ctl label:not(.full){display:none}
+  #more label:has(#boro){display:none}
+  /* no sideways scrolling anywhere: key-number boxes in a 2 x 2 grid, tabs in four equal columns */
+  .cards{grid-template-columns:1fr 1fr;gap:14px 12px}
+  .cards .card p{font-size:14px;line-height:1.35}
+  .cards .card .big{font-size:26px}
+  .cards .card .go{font-size:13px}
+  nav.tabs{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0;overflow:visible}
+  nav.tabs a{padding:10px 6px}
+  nav.tabs .xl{display:none}
+  .v2card .fig-sub{display:none}
+  .v2card .fold .fig-sub{display:block}
+  .sec{margin-top:28px}
+}
+
+.xs{display:none}
+@media (max-width:599px){ .xs{display:inline} }
+.chiplab{min-width:0;margin-right:2px}
+
+/* big numbers: own line, proportional digits (tabular digits spaced '14 , 739' oddly) */
+.card .big,.stats b,.stats .n,.blk .lead,.row .val{font-variant-numeric:proportional-nums}
+.card p b{font-weight:700}
+
+/* quick search under the title */
+.qfind{position:relative;margin:4px 0 22px}
+.qlab{display:block;font:800 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sig);margin:0 0 8px}
+.qfind input{width:100%;box-sizing:border-box;font:400 17px var(--sans);padding:13px 14px 13px 42px;border:2px solid var(--ink);border-radius:8px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2320222E' stroke-width='2.2'%3E%3Ccircle cx='7.5' cy='7.5' r='6'/%3E%3Cpath d='M12 12l5 5'/%3E%3C/svg%3E") no-repeat 14px 50%;color:var(--ink)}
+.qres{list-style:none;margin:4px 0 0;padding:0;position:absolute;left:0;right:0;z-index:20;background:var(--paper);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);overflow:hidden}
+.qres li a{display:block;padding:10px 14px;text-decoration:none;color:var(--ink);border-top:1px solid var(--rule)}
+.qres li:first-child a{border-top:0}
+.qres li a:hover,.qres li a:focus{background:var(--panel-2)}
+.qres b{display:block;font:700 15px/1.3 var(--sans)}
+.qres span{display:block;font:13px/1.35 var(--sans);color:var(--muted)}
+.qres .all a{font:700 14px var(--sans);color:var(--sig)}
+.qres .none{padding:10px 14px;font:14px var(--sans);color:var(--muted)}
+
+/* one search box: the top one drives the list; the list's own box is hidden */
+#lookup label.qhide{display:none}
+
+/* ---- Dec. 11: fewer type sizes. Three sizes on phones (24 headline/number, 17 body, 14 everything else) + 12 caps labels; weights 800/700/400 ---- */
+.tag,details.fold>summary,.chiplab,.qlab,a.upnext .tag{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.qlab{color:var(--sig)}
+.credit{font:12px/1.4 var(--sans);color:var(--muted);margin:6px 0 0}
+.credit span{color:var(--ink);font-weight:700}
+.legend,.info,.src,.note,.fold-body,.stats span,.card p,.qres span,.count{font-size:14px}
+.fig .lab,.fig .lab-b{font-size:12px}
+@media (max-width:599px){
+  h2,.stats b,.card .big,.blk .lead{font-size:24px;line-height:1.1}
+  .stats{gap:4px 16px}
+  .stats span{font-size:14px;line-height:1.35}
+  .info.idle{display:none}
+  .fold-body .oldhead{font-size:14px}
+}
+
+.dataline{font:14px/1.45 var(--sans);color:var(--muted);margin:0 0 2px}
+.dataline a{font-weight:700}
+.dfold{margin:0 0 14px}
+
+/* More filters as a dropdown */
+details.filters{position:relative;margin:4px 0 6px}
+details.filters>summary{list-style:none;display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font:700 14px var(--sans);color:var(--ink);background:var(--paper)}
+details.filters>summary::-webkit-details-marker{display:none}
+details.filters[open]>summary{border-color:var(--ink)}
+details.filters .caret{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+details.filters[open] .caret{transform:translateY(2px) rotate(-135deg)}
+details.filters .nf{background:var(--sig);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.fpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.16);padding:14px}
+.fpanel .ctl{margin:0}
+.fpanel .btn.done{width:100%;margin-top:12px;background:var(--sig);color:#fff;border:0;border-radius:8px;min-height:44px;font:700 15px var(--sans);cursor:pointer}
+@media (min-width:600px){ .fpanel{right:auto;width:min(560px,100%)} }
+
+/* Browse all schools as a dropdown */
+details.browse>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 10px}
+details.browse>summary::-webkit-details-marker{display:none}
+details.browse>summary h2{margin:0}
+details.browse .caret{flex:none;width:12px;height:12px;border-right:3px solid var(--sig);border-bottom:3px solid var(--sig);transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+details.browse[open] .caret{transform:translateY(3px) rotate(-135deg)}
+
+.cdek{font:15px/1.45 var(--sans);color:var(--ink);margin:2px 0 8px}

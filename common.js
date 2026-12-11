@@ -28,7 +28,6 @@ function demandLine(s){
 
 function chips(s){
   let c = '';
-  if(s.feed) c += '<span class="chip feed">SHSAT feeder</span>';
   if(s.own) c += '<span class="chip own">Own 5th graders fill 75%+ of seats</span>';
   if(s.newg) c += '<span class="chip">New, adding grades</span>';
   if(s.k6) c += '<span class="chip">Ends after 6th grade (K-6)</span>';
@@ -56,6 +55,10 @@ function card(s){
   if(s.progs) dem += `<p class="sub2"><b>${s.progs.length} programs.</b> Each is a separate choice on the application, so one child can count at more than one. Applicants for general-ed seats, Sept. 2025 entry:</p><table class="kv progs">${s.progs.map(p_ => tr(esc(p_.n), f2(p_.a / p_.s) + ' per seat', esc(p_.m) + ' · ' + f0(p_.a) + ' applicants for ' + f0(p_.s) + ' seats')).join('')}</table>`;
   if(s.g6 > s.apps) dem += `<p class="note">More 6th graders enrolled than applied. The applicant count covers only general-education applicants in DOE’s main round, and only children for whom this school was the best match they got. Children in special-education programs or placed after the main round are not in it.</p>`;
   if(s.rgrp === 'lo') dem += `<p class="note">Fewer applicants than seats doesn’t mean families turned the school down: a child who listed it as a backup and got a school they ranked higher isn’t counted here (<a href="about.html#n2">note 2</a>).</p>`;
+  if(matchMedia('(max-width:599px)').matches){ // phone: the two long caveats fold away
+    const nn = dem.match(/<p class="note">(?:More 6th graders enrolled|Fewer applicants than seats)[\s\S]*?<\/p>/g);
+    if(nn){ nn.forEach(n => dem = dem.replace(n, '')); dem += `<details class="fold small"><summary>Why the applicant count can be low</summary><div class="fold-body">${nn.join('')}</div></details>`; }
+  }
   dem += `<p class="note new26"><b>Newer round (Sept. 2026 entry):</b> ` + (has(s.a26) ? `${f0(s.a26)} applicants for ${f0(s.ge26)} general-ed seats, ${f2(s.aps26)} per seat, per MySchools.` :
     s.m26x === 'nocount' ? 'MySchools lists this school’s programs but no applicant counts.' : 'This school is not listed on MySchools.') + ` <a href="about.html#covered">Why two rounds</a></p>`;
   if(has(s.cont)){
@@ -92,11 +95,7 @@ ${tr('Economic Need Index', s.eni95 ? 'Above 0.95' : f2(s.eni), '0–1; higher =
 <h3>${esc(s.name)}</h3><p class="meta">${s.dbn} · District ${s.dist}, ${s.boro} · Admission: ${esc(methodShort(s.method))} · <span class="dot g-${s.grp}"></span>${s.grp === 'hi' && s.oapps === s.oseats ? 'As many applicants as seats' : GROUP[s.grp]} · <a href="https://www.schools.nyc.gov/schools/${s.dbn.slice(2)}" target="_blank" rel="noopener">DOE school page ↗</a></p>${chips(s)}
 ${summary(s) ? `<p class="sum">${summary(s)}</p>` : ''}
 <div class="grid"><div class="blk"><h4>Demand, Sept. 2025 entry</h4>${dem}</div>
-<div class="blk"><h4>Seats vs. 6th graders</h4>${seats}</div>
-<div class="blk"><h4>Test scores</h4>${scores}</div>
-<div class="blk"><h4>DOE School Quality Report 2024-25</h4>${doe}</div>
-<div class="blk"><h4>Specialized high schools (SHSAT)</h4>${sh}</div>
-<div class="blk"><h4>Who attends</h4>${dm}</div></div>
+${[["Seats vs. 6th graders", seats], ["Test scores", scores], ["DOE School Quality Report 2024-25", doe], ["Specialized high schools (SHSAT)", sh], ["Who attends", dm]].map(b => `<details class="blk"${matchMedia("(max-width:599px)").matches ? "" : " open"}><summary><h4>${b[0]}</h4></summary>${b[1]}</details>`).join("")}</div>
 <p class="links"><a href="map.html#${s.dbn}">See it on the map</a> · <a href="https://www.schools.nyc.gov/schools/${s.dbn.slice(2)}" target="_blank" rel="noopener">Official DOE school page ↗</a> · <a href="about.html">How to read these numbers</a></p></div>`;
 }
 
@@ -113,14 +112,20 @@ function summary(s){
     const back = s.mgY === '2017-18' && has(s.g6B) && s.g6B > 0 && Math.abs(s.g6s - s.g6B) / s.g6B >= .25 ? `, ${s.g6s < s.g6B ? 'down' : 'up'} from ${f0(s.g6B)} in 2017–18` : '';
     out.push(`Its 6th grade had ${f0(s.g6s)} students in Oct. 2025${back}, in ${f0(s.seats)} seats offered (${s.pfill > 100 ? 'more students than seats' : pct(s.pfill) + ' full'}).`);
   }
-  if(s.newg) out.push('It is new and still adding grades.');
-  if(s.k6) out.push('It ends after 6th grade.');
+  // specialized high school offers, said in words (was an "SHSAT feeder" chip)
+  const NF = (window.HEAD || {}).feeders;
+  if(typeof s.sh === 'number') out.push(`Its 8th graders got ${f0(s.sh)} offers to the specialized high schools for fall 2026${has(s.sh100) ? ` (${f0(s.sh100)} per 100 8th graders)` : ''}${s.feed && NF ? `, making it one of ${NF} middle schools with 25 or more` : ''}.`);
+  else if(s.sh === '0-5') out.push('Its 8th graders got 5 or fewer offers to the specialized high schools for fall 2026.');
+  const noSH = s.sh == null;   // only schools without an 8th grade: new schools and K-6
+  if(s.newg) out.push(noSH ? 'It is new and still adding grades; DOE lists no specialized high school offers for it yet.' : 'It is new and still adding grades.');
+  if(s.k6) out.push(noSH ? 'It ends after 6th grade, so it has no specialized high school offers.' : 'It ends after 6th grade.');
+  if(noSH && !s.newg && !s.k6) out.push('DOE lists no specialized high school offers for it.');
   return out.join(' ');
 }
 
 /* Searchable table: el = container; rows = data; cols = [{h, f(row), n:numeric, cls}]; opts.limit rows shown until "Show all". */
 function searchTable(el, rows, cols, opts){
-  opts = opts || {}; const lim = opts.limit || 15; let all = false;
+  opts = opts || {}; const lim = matchMedia('(max-width:599px)').matches ? 5 : (opts.limit || 15); let all = false;
   el.innerHTML = `<input class="search" type="search" placeholder="${opts.placeholder || 'Search by school name, DBN or district'}" aria-label="Search this list">
 <p class="count"></p><div class="tblwrap"><table class="tbl"><thead><tr>${cols.map(c => `<th class="${(c.n ? 'n ' : '') + (c.cls || '')}">${c.h}</th>`).join('')}</tr></thead><tbody></tbody></table></div>
 <button class="btn more" hidden>Show all</button>`;

@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Map · NYC Middle Schools, Ranked by Demand</title>
+<title>Map · NYC’s Most In-Demand Middle Schools</title>
 <meta name="description" content="Map of 451 NYC public middle schools by outside applicants per open seat, Sept. 2025 entry. By Liena Zagare.">
-<meta property="og:title" content="Map · NYC Middle Schools, Ranked by Demand">
+<meta property="og:title" content="Map · NYC’s Most In-Demand Middle Schools">
 <meta property="og:description" content="Map of 451 NYC public middle schools by outside applicants per open seat, Sept. 2025 entry. By Liena Zagare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lienaz.github.io/nyc-middle-school-demand/map.html">
-<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=8fdf90fd">
+<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=060fc779">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NYC Middle Schools, Ranked by Demand: 281 of 451 schools had fewer applicants than seats for 6th grade in fall 2025; 36% of outside applicants went to the top 42 schools.">
+<meta property="og:image:alt" content="NYC’s Most In-Demand Middle Schools: look up any of 451 schools. Applicants per seat for 6th grade, Sept. 2025 entry, from NYC Public Schools data.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/map.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=f2d67294">
+<link rel="stylesheet" href="site.css?v=80c58393">
 </head>
 <body>
 <div class="wrap">
 <header>
 <div class="brandbar"><p class="kicker">NYC middle schools</p></div>
-<nav class="tabs"><a href="index.html">Look up a school</a><a href="map.html" aria-current="page">Map</a><a href="charts.html">Charts</a><a href="about.html">About the data</a></nav>
+<nav class="tabs"><a href="index.html"><span class="xs">Schools</span><span class="xl">Look up a school</span></a><a href="charts.html">Charts</a><a href="map.html" aria-current="page">Map</a><a href="about.html">About<span class="xl">&nbsp;the data</span></a></nav>
 </header>
 
 <h1>Where the most-wanted middle schools are</h1>
@@ -47,7 +47,7 @@
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=a23244a3"></script><script src="data/head.js?v=13f9d535"></script><script src="data/geo.js?v=9bd55d45"></script><script src="common.js?v=c9044c6b"></script>
+<script src="data/schools.js?v=a23244a3"></script><script src="data/head.js?v=13f9d535"></script><script src="data/geo.js?v=9bd55d45"></script><script src="common.js?v=9f90f8fd"></script>
 <script>
 (function(){
 const {S, BY, f0, f2, esc, match, methodShort, searchTable} = LZ, H = HEAD, G = GEO, $ = id => document.getElementById(id);
@@ -119,5 +119,6 @@ searchTable($('tbl'), rows, [
   {h: 'All apps per seat', f: s => f2(s.aps), n: 1, cls: 'hide-s'}], {limit: 25});
 })();
 </script>
+<script src="cards.js?v=0c0045aa"></script>
 </body>
 </html>
