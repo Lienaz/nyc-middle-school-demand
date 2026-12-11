@@ -69,13 +69,10 @@ const {S, BY, f0, esc, match, row, card} = LZ, H = HEAD, $ = id => document.getE
 // key numbers (all audited in build/audit.py)
 const pc = (a, b) => Math.round(100 * a / b), G19 = ((window.CHARTS || {}).c19g) || [];
 // four plain-English takeaways for parents, computed from the same data (check figures in STATUS.md)
-const byApps = S.slice().sort((a, b) => b.apps - a.apps), totApps = S.reduce((t, s) => t + s.apps, 0);
-let half = 0, acc = 0; for(const s of byApps){ acc += s.apps; half++; if(acc >= totApps / 2) break; }
-const halfSeats = pc(byApps.slice(0, half).reduce((t, s) => t + s.ge, 0), H.ge_total);
 const FEED = S.filter(s => s.feed), feedOffers = FEED.reduce((t, s) => t + (typeof s.sh === 'number' ? s.sh : 0), 0);
 const noFeed = [...new Set(S.map(s => s.boro))].filter(b => !FEED.some(s => s.boro === b));
 $('cards').innerHTML = [
-  [`${half}`, `<b>schools get half of all applications.</b> They have ${halfSeats}% of the seats.`, 'map.html', 'See them on the map'],
+  [`${H.top10_n}`, `<b>schools draw more than a third of applications for open seats.</b> They have ${H.top10_open_pct}% of those seats. Open seats are what’s left after a school’s own 5th graders.`, 'map.html', 'See them on the map'],
   [`${H.hi_schools}`, `<b>of ${H.schools} schools had at least as many applicants as seats.</b> The other ${H.lo_schools} had more seats than applicants.`, 'charts.html#c16', 'Seats vs. kids'],
   ...(G19.length ? [[`${Math.round(G19[3].med / G19[0].med)}×`, `<b>the applicants per seat</b> at the median school where at least 3 in 4 sixth graders are proficient on state tests (ELA and math averaged), compared with where fewer than 1 in 4 are (${G19[3].med.toFixed(1)} vs. ${G19[0].med.toFixed(1)}).`, 'charts.html#c19b', 'Test scores']] : []),
   [`${FEED.length}`, `<b>of ${H.schools} middle schools got 25 or more specialized high school offers</b>, ${f0(feedOffers)} in all.${noFeed.length ? ` None is in ${noFeed.map(b => b === 'Bronx' ? 'the Bronx' : b).join(' or ')}.` : ''}`, 'charts.html#c20', 'SHSAT feeders'],
