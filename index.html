@@ -26,7 +26,7 @@
 </header>
 
 <h1>NYC’s Most <span style="white-space:nowrap">In-Demand</span> Middle Schools</h1>
-<p class="dek">Every fall, New York City families rank the public middle schools they want for 6th grade. This site counts how many children applied for each seat at all 451 district middle schools, so you can see which schools families compete for and which have room.</p>
+<p class="dek">Every fall, New York City families rank the public middle schools they want for 6th grade. This site counts how many applicants there were for each seat at 451 district middle schools, so you can see which schools families compete for and which have room.</p>
 <p class="dataline">Data: families who applied in fall 2024 for 6th grade in Sept. 2025, from DOE’s newest file. <a href="about.html#covered">How we count →</a></p>
 
 
@@ -35,7 +35,7 @@
 
 <section class="sec" id="lookup">
 <h2>Browse all <span id="nAll">451</span> schools</h2>
-<p class="sec-dek">Search at the top by name, DBN (like 03M334) or district (“D20”). Tap a school for its demand, seats, scores, DOE ratings, specialized high school offers and students. <span class="dot g-hi"></span>more applicants than seats · <span class="dot g-lo"></span>fewer · <span class="dot g-own"></span>its own 5th graders fill 75%+ of seats.</p>
+<p class="sec-dek">Search at the top by name, DBN (like 03M334) or district (“D20”). Tap a school for its demand, seats, scores, DOE ratings, specialized high school offers and students. <span class="dot g-hi"></span>at least as many applicants as seats · <span class="dot g-lo"></span>fewer · <span class="dot g-own"></span>its own 5th graders fill 75%+ of seats.</p>
 <div class="ctl">
 <label class="full wide qhide">Search<input id="q" type="search" placeholder="School name, DBN or district" autocomplete="off"></label>
 <label>Sort<select id="sort">
@@ -75,8 +75,8 @@ const halfSeats = pc(byApps.slice(0, half).reduce((t, s) => t + s.ge, 0), H.ge_t
 const FEED = S.filter(s => s.feed), feedOffers = FEED.reduce((t, s) => t + (typeof s.sh === 'number' ? s.sh : 0), 0);
 const noFeed = [...new Set(S.map(s => s.boro))].filter(b => !FEED.some(s => s.boro === b));
 $('cards').innerHTML = [
-  [`${half}`, `<b>schools get half of all applicants.</b> They have ${halfSeats}% of the seats.`, 'map.html', 'See them on the map'],
-  [`${H.hi_schools}`, `<b>of ${H.schools} schools had more applicants than seats.</b> The other ${H.lo_schools} had room.`, 'charts.html#c16', 'Seats vs. kids'],
+  [`${half}`, `<b>schools get half of all applications.</b> They have ${halfSeats}% of the seats.`, 'map.html', 'See them on the map'],
+  [`${H.hi_schools}`, `<b>of ${H.schools} schools had at least as many applicants as seats.</b> The other ${H.lo_schools} had room.`, 'charts.html#c16', 'Seats vs. kids'],
   ...(G19.length ? [[`${Math.round(G19[3].med / G19[0].med)}×`, `<b>the applicants per seat</b> where at least 3 in 4 sixth graders are proficient on state tests, compared with where fewer than 1 in 4 are (${G19[3].med.toFixed(1)} vs. ${G19[0].med.toFixed(1)}).`, 'charts.html#c19b', 'Test scores']] : []),
   [`${FEED.length}`, `<b>of ${H.schools} middle schools got 25 or more specialized high school offers</b>, ${f0(feedOffers)} in all.${noFeed.length ? ` None is in ${noFeed.map(b => b === 'Bronx' ? 'the Bronx' : b).join(' or ')}.` : ''}`, 'charts.html#c20', 'SHSAT feeders'],
 ].map(c => `<div class="card"><p class="big">${c[0]}</p><p>${c[1]}</p><a class="go" href="${c[2]}">${c[3]} →</a></div>`).join('');
@@ -138,6 +138,6 @@ draw(); fromHash(); window.addEventListener('hashchange', fromHash);
 }
 })();
 </script>
-<script src="cards.js?v=0c0045aa"></script>
+<script src="cards.js?v=733b097f"></script>
 </body>
 </html>

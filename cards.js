@@ -38,7 +38,7 @@ if(page === 'charts.html'){
       [['~' + f0(Math.round(c7.apps / 100) * 100), 'applications from other districts'], ['~' + f0(Math.round(c7.offers / 100) * 100), 'offers'],
        [`${c7.progs_offering} of ${c7.programs_open}`, 'programs made outsiders any offer']],
       'Sept. 2025 was the first year most middle schools took applications from children in other districts. Children from the school’s own district still came first.'],
-    c20: ['SHSAT feeders', 'Schools with 50+ specialized high school offers draw four times the applicants per seat',
+    c20: ['SHSAT feeders', 'Schools with 50+ specialized high school offers draw four times as many applicants per seat as schools with few offers',
       (() => { const SS = window.SCHOOLS || [], FF = SS.filter(x => x.feed), sum = (a, k) => a.reduce((t, x) => t + (x[k] || 0), 0);
         const room = FF.filter(x => x.rgrp === 'lo').length;
         return [[pc(sum(FF, 'apps'), sum(SS, 'apps')) + '%', `of applicants went to the ${FF.length} feeders, which hold ${pc(sum(FF, 'ge'), sum(SS, 'ge'))}% of seats`],
