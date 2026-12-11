@@ -271,3 +271,5 @@ details.browse .caret{flex:none;width:12px;height:12px;border-right:3px solid va
 details.browse[open] .caret{transform:translateY(3px) rotate(-135deg)}
 
 .cdek{font:15px/1.45 var(--sans);color:var(--ink);margin:2px 0 8px}
+
+.fnote{margin:-4px 0 12px}

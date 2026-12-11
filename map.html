@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/map.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=80c58393">
+<link rel="stylesheet" href="site.css?v=fd659f27">
 </head>
 <body>
 <div class="wrap">
@@ -64,7 +64,7 @@ const top = S.filter(s => s.ork && s.ork <= H.top10_n), lows = S.filter(s => s.g
 $('dek').textContent = `Of the ${H.top10_n} middle schools with the most outside applicants per open seat (the top 10%), ${byB(top)}. Of the ${lows.length} with fewer outside applicants than open seats, ${byB(lows)}.`;
 const cnt = k => M.filter(s => tier(s) === k).length;
 $('legend').innerHTML = TIER.map(t => `<span><svg width="16" height="16"><circle cx="8" cy="8" r="${t[3]}" fill="${t[2]}"/></svg>${t[1]} (${cnt(t[0])})</span>`).join('')
-  + '<span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Ring = SHSAT feeder</span>';
+  + '<span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Ring = SHSAT feeder (25+ offers to the specialized high schools)</span>';
 const svg = $('map');
 svg.setAttribute('viewBox', `0 0 ${G.w} ${G.h}`);
 let h = '';
