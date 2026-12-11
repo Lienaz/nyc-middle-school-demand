@@ -147,9 +147,12 @@ function searchTable(el, rows, cols, opts){
   const seen = new Set(), pool = rows.filter(r => r.dbn && r.name && !seen.has(r.dbn) && seen.add(r.dbn))   // one entry per school, even when the table lists programs
     .map(r => ({dbn: r.dbn, name: r.name, boro: r.boro || '', dist: (r._s || r).dist, _q: (r._s || r)._q}));
   inp.addEventListener('input', () => { if(picked && inp.value !== picked.name) picked = null; draw(); });
-  if(pool.length) lookup(inp, {pool, pick: s => { picked = s; inp.value = s.name; draw(); }, sub: s => `${s.dbn}${s.boro ? ' · ' + esc(s.boro) : ' · District ' + s.dist}`});
+  const isDist = q => /^(?:d|dist|district|csd)\s*\d{1,2}$|^\d{1,2}$/.test(norm(q));   // a district search filters the table; no name list over it
+  if(pool.length) lookup(inp, {pool, skip: isDist, pick: s => { picked = s; inp.value = s.name; draw(); }, sub: s => `${s.dbn}${s.boro ? ' · ' + esc(s.boro) : ' · District ' + s.dist}`});
   more.addEventListener('click', () => { all = true; draw(); }); draw();
-  return {set: q => { picked = null; inp.value = q; draw(); }};   // lets a chart filter its table (e.g. 'district 26')
+  // text put in the box by a chart link is selected when the reader taps the box, so typing replaces it
+  let preset = false; inp.addEventListener('focus', () => { if(preset){ preset = false; setTimeout(() => inp.select(), 0); } });
+  return {set: q => { picked = null; inp.value = q; preset = true; draw(); }};   // lets a chart filter its table (e.g. 'district 26')
 }
 
 /* Lookup with a name dropdown, the same on every page: as you type (or when the empty box gets focus) every matching school
@@ -169,7 +172,7 @@ function lookup(inp, opts){
     return (a, b) => { const pa = norm(a.name).replace(/^(the|a|an) /, '').startsWith(n) || a.dbn.toLowerCase() === n ? 0 : 1, pb = norm(b.name).replace(/^(the|a|an) /, '').startsWith(n) || b.dbn.toLowerCase() === n ? 0 : 1;
       return pa - pb || norm(a.name).replace(/^(the|a|an) /, '').localeCompare(norm(b.name).replace(/^(the|a|an) /, '')); }; };
   const close = () => { res.hidden = true; cur = -1; inp.setAttribute('aria-expanded', 'false'); };
-  const open = () => { const q = inp.value.trim(); hits = opts.pool.filter(s => match(s, q)).sort(order(q)); cur = -1;
+  const open = () => { const q = inp.value.trim(); if(opts.skip && opts.skip(q)) { hits = []; close(); return; } hits = opts.pool.filter(s => match(s, q)).sort(order(q)); cur = -1;
     res.innerHTML = `<li class="cnt">${q ? `${hits.length} of ${opts.pool.length} schools match` : `All ${opts.pool.length} schools, A–Z`}</li>`
       + hits.map((s, i) => `<li><a href="#${s.dbn}" data-i="${i}"><b>${esc(s.name)}</b><span>${sub(s)}</span></a></li>`).join('')
       + (hits.length ? '' : '<li class="none">No school matches. Check the spelling, or try the DBN (like 20K686).</li>');
@@ -182,7 +185,7 @@ function lookup(inp, opts){
     if(e.key === 'ArrowDown'){ e.preventDefault(); if(res.hidden) open(); hl(cur + 1); }
     else if(e.key === 'ArrowUp'){ e.preventDefault(); hl(cur - 1); }
     else if(e.key === 'Escape'){ close(); }
-    else if(e.key === 'Enter'){ e.preventDefault(); if(cur >= 0) choose(cur); else if(opts.enter) { close(); opts.enter(); } else choose(0); } });
+    else if(e.key === 'Enter'){ e.preventDefault(); if(opts.skip && opts.skip(inp.value.trim())) { close(); inp.blur(); return; } if(cur >= 0) choose(cur); else if(opts.enter) { close(); opts.enter(); } else choose(0); } });
   res.addEventListener('mousedown', e => e.preventDefault());   // keep focus in the box while tapping a name
   res.addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if(!a) return; e.preventDefault(); choose(+a.dataset.i); inp.blur(); });
   document.addEventListener('click', e => { if(!box.contains(e.target)) close(); });

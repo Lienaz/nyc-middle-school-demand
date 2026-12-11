@@ -106,18 +106,20 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=1d0e42ac"></script><script src="data/charts.js?v=5c6feea3"></script><script src="common.js?v=7dca45f4"></script>
+<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=1d0e42ac"></script><script src="data/charts.js?v=5c6feea3"></script><script src="common.js?v=22797b28"></script>
 <script>
 (function(){
 const {S, f0, f2, pct, esc, match, norm, methodShort, searchTable} = LZ, H = HEAD, C = CHARTS, $ = id => document.getElementById(id);
 const pc = (a, b) => Math.round(100 * a / b);
 /* Charts draw at the container's real width (so 12px labels stay 12px on phones) and redraw when the width changes. */
 function fresh(id){ const o = $(id), g = o.cloneNode(false); o.replaceWith(g); return g; }
+/* Sticky clicks: hover previews; a click or tap keeps that choice until the next click, so moving to the text doesn't change it. */
+function stick(el, f){ let kept = false; el.addEventListener('pointermove', e => { if(!kept) f(e); }); el.addEventListener('click', e => { kept = true; f(e); }); }
 const vw = g => Math.max(300, Math.round(g.parentNode.getBoundingClientRect().width));
 function hover(svg, n, x0, w, cb){
   const f = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse());
     const i = Math.floor((q.x - x0) / w); if(i >= 0 && i < n) cb(i); };
-  svg.addEventListener('pointermove', f); svg.addEventListener('click', f);
+  stick(svg, f);
 }
 
 /* 15b: long tail by outside applications per open seat */
@@ -174,7 +176,7 @@ function draw19(){
   g.innerHTML = h;
   const f = e => { const r = e.target.closest('rect[data-i]'); if(!r) return; const d = D19[+r.dataset.i];
     $('i19b').innerHTML = `<b>${d.lab} of 6th graders proficient:</b> ${d.n} schools. The median school had ${d.med.toFixed(2)} applications per general-education seat; ${d.nhi} of ${d.n} (${Math.round(100 * d.nhi / d.n)}%) had at least as many applications as seats.`; };
-  g.addEventListener('pointermove', f); g.addEventListener('click', f);
+  stick(g, f);
 }
 
 /* 16: seats vs 6th graders */
@@ -218,7 +220,7 @@ function draw20(){
   g.innerHTML = h;
   const f = e => { const r = e.target.closest('rect[data-i]'); if(!r) return; const d = D20[+r.dataset.i];
     $('i20').innerHTML = `<b>${d.lab} specialized high school offers:</b> ${d.n} schools. The median school had ${d.med.toFixed(2)} applications per general-education seat; ${d.nhi} of ${d.n} (${Math.round(100 * d.nhi / d.n)}%) had at least as many applications as seats.`; };
-  g.addEventListener('pointermove', f); g.addEventListener('click', f);
+  stick(g, f);
 }
 
 // the list: every school whose 8th graders got 6 or more offers (DOE prints any count from 0 to 5 as "0-5", so 6 is the smallest number it shows)
@@ -253,7 +255,7 @@ function draw11(){
   g.innerHTML = h;
   const f = e => { const r = e.target.closest('g.row'); if(!r) return; g.querySelectorAll('g.row').forEach(z => z.classList.toggle('on', z === r)); const [k, lab] = M11[+r.dataset.i], ge = k === 'pov' ? 'at least ' : '';
     $('i11').innerHTML = `<b>${lab}</b>: ` + T11.map(([t, tl]) => `${tl} ${ge}<b>${p0(D11[t][k])}</b>`).join('; ') + `; all ${D11.all.n} schools ${ge}${p0(D11.all[k])}. Schools whose own 5th graders fill 75%+ of seats (${D11.own.n}): ${ge}${p0(D11.own[k])}.`; };
-  g.addEventListener('pointermove', f); g.addEventListener('click', f);
+  stick(g, f);
 }
 
 /* 12: DOE's instruction and safety ratings vs outside demand (family rating dropped Dec. 11: 91% of schools rated Excellent or Good, so it barely separates schools) */
@@ -275,7 +277,7 @@ function draw12(){
   g.innerHTML = h;
   const f = e => { const t = e.target.closest('rect[data-p]'); if(!t) return; const P = D12[+t.dataset.p], r = P.rows[+t.dataset.i];
     $('i12').innerHTML = `<b>${P.lab}: ${r.r}</b>. ${r.hi} of ${r.n} school${r.n === 1 ? '' : 's'} (${sh(r)}%) had at least as many outside applications as open seats. Median grade 6 math proficiency: ${r.mm}%.`; };
-  g.addEventListener('pointermove', f); g.addEventListener('click', f);
+  stick(g, f);
 }
 
 function draw12s(){
@@ -295,7 +297,7 @@ function draw12s(){
   g.innerHTML = h;
   const f = e => { const t = e.target.closest('rect[data-p]'); if(!t) return; const P = D12[+t.dataset.p], r = P.rows[+t.dataset.i];
     $('i12').innerHTML = `<b>${P.lab}: ${r.r}</b>. ${r.hi} of ${r.n} school${r.n === 1 ? '' : 's'} (${sh(r)}%) had at least as many outside applications as open seats. Median grade 6 math proficiency: ${r.mm}%.`; };
-  g.addEventListener('pointermove', f); g.addEventListener('click', f);
+  stick(g, f);
 }
 
 /* 7: citywide choice, first round */
@@ -317,12 +319,16 @@ function draw7(){
   g.innerHTML = h;
   const f = e => { const r = e.target.closest('g.row'); if(!r) return; g.querySelectorAll('g.row').forEach(z => z.classList.toggle('on', z === r)); const d = R7[+r.dataset.i];
     $('i7').innerHTML = `<b>District ${d.d}</b> schools: about <b>${f0(d.a)}</b> out-of-district applications and <b>${f0(d.o)}</b> offers to out-of-district children (${pc(d.o, d.a)}%), across ${d.np} program${d.np === 1 ? '' : 's'} that drew any. District ${d.d} is in ${DN[d.d].b}: ${DN[d.d].nh.slice(0, 4).join(', ')}${DN[d.d].nh.length > 4 ? ' and more' : ''}.<br><a href="#t7l" data-d7="${d.d}">See its ${d.np} program${d.np === 1 ? '' : 's'} ↓</a> · <a href="map.html#d${d.d}">District ${d.d} on the map →</a>`; };
-  g.addEventListener('pointermove', f); g.addEventListener('click', f);
+  // hover previews; a click picks the district and keeps it, so moving down to its links doesn't switch districts
+  g.addEventListener('pointermove', e => { if(pick7 == null) f(e); });
+  g.addEventListener('click', e => { const r = e.target.closest('g.row'); if(!r) return; pick7 = R7[+r.dataset.i].d; f(e); });
+  if(pick7 != null){ const i = RR.findIndex(d => d.d === pick7); if(i >= 0) f({target: g.querySelector(`g.row[data-i="${i}"] rect`)}); }
 }
-const P7 = C7.prog.map(p => ({...p, _s: {dist: p.d, _q: norm(`${p.name} ${p.dbn} ${p.code} ${p.m}`)}})).sort((a, b) => b.a - a.a || b.o - a.o);
+let pick7 = null;
+const P7 = C7.prog.map(p => ({...p, _s: {dist: p.d, _q: norm(`${p.name} ${p.dbn} ${p.code} ${p.m} ${DN[p.d].b} ${DN[p.d].nh.join(' ')}`)}})).sort((a, b) => b.a - a.a || b.o - a.o);
 const T7 = searchTable($('t7l'), P7, [
   {h: 'School', f: p => `${LZ.BY[p.dbn] ? `<a href="index.html#${p.dbn}">${esc(p.name)}</a>` : esc(p.name)}<br><small class="note">${p.dbn} · program ${p.code} · ${esc(methodShort(p.m))}</small>`},
-  {h: 'District', f: p => p.d, n: 1, cls: 'hide-s'}, {h: 'Out-of-district applications (≈)', f: p => f0(p.a), n: 1}, {h: 'Offers (≈)', f: p => f0(p.o), n: 1}], {limit: 10});
+  {h: 'District', f: p => p.d, n: 1, cls: 'hide-s'}, {h: 'Out-of-district applications (≈)', f: p => f0(p.a), n: 1}, {h: 'Offers (≈)', f: p => f0(p.o), n: 1}], {limit: 10, placeholder: 'Search by school, district or neighborhood'});
 // "See its programs": filter the table to that district, open its fold on phones, scroll to it
 $('i7').addEventListener('click', e => { const a = e.target.closest('[data-d7]'); if(!a) return; e.preventDefault();
   T7.set('district ' + a.dataset.d7); const det = $('t7l').closest('details'); if(det) det.open = true; $('t7l').scrollIntoView({behavior: 'smooth', block: 'start'}); });
