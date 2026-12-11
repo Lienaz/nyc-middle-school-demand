@@ -1,7 +1,7 @@
 # NYC’s Most In-Demand Middle Schools
 
 A static site: every NYC public middle school with 25+ general-education 6th-grade seats (451 schools), ranked
-by applicants per seat in DOE's Sept. 2025 entry round, with a map, seven charts and tables, and a card per
+by applications per seat in DOE's Sept. 2025 entry round, with a map, seven charts and tables, and a card per
 school (demand, seats vs. 6th graders, test scores, DOE ratings, SHSAT offers, demographics, and the newer
 Sept. 2026 round from MySchools).
 

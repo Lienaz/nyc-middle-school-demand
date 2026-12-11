@@ -7,7 +7,7 @@ const f0 = v => has(v) ? Math.round(v).toLocaleString('en-US') : 'n/a';
 const f2 = v => has(v) ? v.toFixed(2) : 'n/a';
 const pct = v => has(v) ? Math.round(v) + '%' : 'n/a';
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const GROUP = {hi:'At least as many applicants as seats', lo:'Fewer applicants than seats', own:'Own 5th graders fill 75%+ of seats'};
+const GROUP = {hi:'At least as many applications as seats', lo:'Fewer applications than seats', own:'Own 5th graders fill 75%+ of seats'};
 const norm = t => String(t).toLowerCase().replace(/[.,'’\-\/()&]/g,' ').replace(/\b0+(\d)/g,'$1').replace(/\s+/g,' ').trim();
 S.forEach(s => s._q = norm(s.name + ' ' + s.dbn + ' ' + s.boro + ' ' + s.method));
 
@@ -46,28 +46,28 @@ function row(s, maxv){
 const tr = (k, v, sm, na) => `<tr${na ? ' class="na"' : ''}><td>${k}${sm ? `<small>${sm}</small>` : ''}</td><td>${v}</td></tr>`;
 
 const r10 = n => n < 10 ? 'fewer than 10' : 'about ' + f0(n);
-const extLine = e => e.a === 0 ? 'DOE counted no applicants from outside the school.' :
+const extLine = e => e.a === 0 ? 'DOE counted no applications from outside the school.' :
   `From outside the school, DOE counted ${e.alt && e.a < 10 ? 'fewer than 10' : r10(e.a)} applicants; ${e.o === 0 ? 'none' : e.o >= e.a ? 'all' : e.olt && e.o < 10 ? 'fewer than 10' : r10(e.o)} got offers.`;
 
 function card(s){
   const H = window.HEAD || {};
-  let dem = `<p class="lead">${f2(s.aps)} <small>applicants per general-education seat</small></p>
+  let dem = `<p class="lead">${f2(s.aps)} <small>applications per general-education seat</small></p>
 <p>${f0(s.apps)} applicants for ${f0(s.ge)} general-ed seats${s.own ? ` (median of all ${H.schools} schools: ${f2(H.median_aps)}). Not ranked: its own 5th graders get first priority and took ${s.csh >= .95 ? 'nearly all' : 'about ' + pct(100 * s.csh) + ' of'} the seats.` : `. Rank ${s.rk2} of ${H.ranked_aps} (median of the ${H.ranked_aps}: ${f2(H.median_aps_ranked)}).`}</p>`;
   if(s.own && s.ext) dem += `<p class="sub2"><b>${extLine(s.ext)}</b> These are DOE’s rounded counts for every group except the school’s own students${s.ext.alt || s.ext.olt ? ', added up (“less than 10” counted as 5)' : ''}.</p>`;
-  if(s.progs) dem += `<p class="sub2"><b>${s.progs.length} programs.</b> Each is a separate choice on the application, so one child can count at more than one. Applicants for general-ed seats, Sept. 2025 entry:</p><table class="kv progs">${s.progs.map(p_ => tr(esc(p_.n), f2(p_.a / p_.s) + ' per seat', esc(p_.m) + ' · ' + f0(p_.a) + ' applicants for ' + f0(p_.s) + ' seats')).join('')}</table>`;
-  if(s.g6 > s.apps) dem += `<p class="note">More 6th graders enrolled than applied. The applicant count covers only general-education applicants in DOE’s main round, and only children for whom this school was the best match they got. Children in special-education programs or placed after the main round are not in it.</p>`;
-  if(s.rgrp === 'lo') dem += `<p class="note">Fewer applicants than seats doesn’t mean families turned the school down: a child who listed it as a backup and got a school they ranked higher isn’t counted here (<a href="about.html#n2">note 2</a>).</p>`;
+  if(s.progs) dem += `<p class="sub2"><b>${s.progs.length} programs.</b> Each is a separate choice on the application, so one child can count at more than one. Applications for general-ed seats, Sept. 2025 entry:</p><table class="kv progs">${s.progs.map(p_ => tr(esc(p_.n), f2(p_.a / p_.s) + ' per seat', esc(p_.m) + ' · ' + f0(p_.a) + ' applicants for ' + f0(p_.s) + ' seats')).join('')}</table>`;
+  if(s.g6 > s.apps) dem += `<p class="note">More 6th graders enrolled than applied. The application count covers only general-education applications in DOE’s main round, and only children for whom this school was the best match they got. Children in special-education programs or placed after the main round are not in it.</p>`;
+  if(s.rgrp === 'lo') dem += `<p class="note">Fewer applications than seats doesn’t mean families turned the school down: a child who listed it as a backup and got a school they ranked higher isn’t counted here (<a href="about.html#n2">note 2</a>).</p>`;
   if(matchMedia('(max-width:599px)').matches){ // phone: the two long caveats fold away
-    const nn = dem.match(/<p class="note">(?:More 6th graders enrolled|Fewer applicants than seats)[\s\S]*?<\/p>/g);
-    if(nn){ nn.forEach(n => dem = dem.replace(n, '')); dem += `<details class="fold small"><summary>Why the applicant count can be low</summary><div class="fold-body">${nn.join('')}</div></details>`; }
+    const nn = dem.match(/<p class="note">(?:More 6th graders enrolled|Fewer applications than seats)[\s\S]*?<\/p>/g);
+    if(nn){ nn.forEach(n => dem = dem.replace(n, '')); dem += `<details class="fold small"><summary>Why the application count can be low</summary><div class="fold-body">${nn.join('')}</div></details>`; }
   }
-  dem += `<p class="note new26"><b>Newer round (Sept. 2026 entry):</b> ` + (has(s.a26) ? `${f0(s.a26)} applicants for ${f0(s.ge26)} general-ed seats, ${f2(s.aps26)} per seat, per MySchools.` :
-    s.m26x === 'nocount' ? 'MySchools lists this school’s programs but no applicant counts.' : 'This school is not listed on MySchools.') + ` <a href="about.html#covered">Why two rounds</a></p>`;
+  dem += `<p class="note new26"><b>Newer round (Sept. 2026 entry):</b> ` + (has(s.a26) ? `${f0(s.a26)} applications for ${f0(s.ge26)} general-ed seats, ${f2(s.aps26)} per seat, per MySchools.` :
+    s.m26x === 'nocount' ? 'MySchools lists this school’s programs but no application counts.' : 'This school is not listed on MySchools.') + ` <a href="about.html#covered">Why two rounds</a></p>`;
   if(has(s.cont)){
     dem += `<table class="kv">${tr('Continuing students (own 5th graders offered a seat)', '~' + f0(s.cont), 'DOE rounds to tens')}
-${s.own ? '' : tr('Outside applicants', s.oapps === 0 && s.cont >= s.apps ? 'fewer than 10' : f0(s.oapps), s.oapps === 0 && s.cont >= s.apps ? 'DOE’s rounded continuing count is at least the total; see About, note 3' : '') + tr('Open seats left after continuing students', f0(s.oseats))}
-${s.own ? tr('Outside applicants per open seat', 'not ranked', s.csh >= 1 ? 'DOE’s rounded continuing count equals or exceeds the general-ed seats' : 'continuing students take ' + pct(100 * s.csh) + ' of seats') :
-  tr('Outside applicants per open seat', f2(s.oaps), 'rank ' + s.ork + ' of ' + H.ranked_outside + ' (median ' + f2(H.median_oaps) + ')')}
+${s.own ? '' : tr('Outside applications', s.oapps === 0 && s.cont >= s.apps ? 'fewer than 10' : f0(s.oapps), s.oapps === 0 && s.cont >= s.apps ? 'DOE’s rounded continuing count is at least the total; see About, note 3' : '') + tr('Open seats left after continuing students', f0(s.oseats))}
+${s.own ? tr('Outside applications per open seat', 'not ranked', s.csh >= 1 ? 'DOE’s rounded continuing count equals or exceeds the general-ed seats' : 'continuing students take ' + pct(100 * s.csh) + ' of seats') :
+  tr('Outside applications per open seat', f2(s.oaps), 'rank ' + s.ork + ' of ' + H.ranked_outside + ' (median ' + f2(H.median_oaps) + ')')}
 ${has(s.stay) ? tr('Continuing students as a share of its own 5th graders', s.stay >= 1 ? 'about all' : pct(100 * s.stay), 'DOE’s rounded continuing count ÷ 5th graders, 2024-25') : ''}</table>`;
   } else dem += `<p class="note">No continuing-student priority: DOE lists no priority group for the school’s own students, so all applicants compete together.</p>`;
   const seats = `<table class="kv">${tr('6th-grade seats, all programs', f0(s.seats), 'incl. special-education and other programs; District 75 not included')}
@@ -92,11 +92,11 @@ ${tr('Instruction and Performance', s.rI || 'n/a', '', !s.rI)}${tr('Safety and S
 ${has(s.sh100) ? tr('Offers per 100 8th graders', f0(s.sh100)) : ''}${tr('SHSAT feeder (25+ offers)', s.feed ? 'Yes' : typeof s.sh === 'number' ? 'No, but more than 5' : 'No',
      s.feed25 ? (s.feed ? 'also a feeder in fall 2025' : 'was a feeder in fall 2025') : '')}</table>`;
   const dm = has(s.enr) ? `<table class="kv">${tr('Students, whole school, 2025-26', f0(s.enr), 'K-8 and 6-12 schools include other grades')}
-${tr('Asian · Black · Hispanic · White', [s.asian, s.black, s.hisp, s.white].map(pct).join(' · '))}${tr('Multiracial', pct(s.multi))}
+${tr('Asian and Pacific Islander · Black · Hispanic · White', [s.asian, s.black, s.hisp, s.white].map(pct).join(' · '))}${tr('Multiracial', pct(s.multi))}
 ${tr('Low-income (DOE poverty measure)', s.pov95 ? 'Above 95%' : pct(s.pov))}${tr('Students with disabilities', pct(s.swd))}${tr('English learners', pct(s.ell))}
 ${tr('Economic Need Index', s.eni95 ? 'Above 0.95' : f2(s.eni), '0–1; higher = more need')}</table>` : '<p class="note">Not in DOE’s Demographic Snapshot.</p>';
   return `<div class="sc" id="c-${s.dbn}"><button class="btn close" data-close="${s.dbn}" aria-label="Close">Close</button>
-<h3>${esc(s.name)}</h3><p class="meta">${s.dbn} · District ${s.dist}, ${s.boro} · Admission: ${esc(methodShort(s.method))} · <span class="dot g-${s.grp}"></span>${s.grp === 'hi' && s.oapps === s.oseats ? 'As many applicants as seats' : GROUP[s.grp]} · <a href="https://www.schools.nyc.gov/schools/${s.dbn.slice(2)}" target="_blank" rel="noopener">DOE school page ↗</a></p>${chips(s)}
+<h3>${esc(s.name)}</h3><p class="meta">${s.dbn} · District ${s.dist}, ${s.boro} · Admission: ${esc(methodShort(s.method))} · <span class="dot g-${s.grp}"></span>${s.grp === 'hi' && s.oapps === s.oseats ? 'As many applications as seats' : GROUP[s.grp]} · <a href="https://www.schools.nyc.gov/schools/${s.dbn.slice(2)}" target="_blank" rel="noopener">DOE school page ↗</a></p>${chips(s)}
 ${summary(s) ? `<p class="sum">${summary(s)}</p>` : ''}
 <div class="grid"><div class="blk"><h4>Demand, Sept. 2025 entry</h4>${dem}</div>
 ${[["Seats vs. 6th graders", seats], ["Test scores", scores], ["DOE School Quality Report 2024-25", doe], ["Specialized high schools (SHSAT)", sh], ["Who attends", dm]].map(b => `<details class="blk"${matchMedia("(max-width:599px)").matches ? "" : " open"}><summary><h4>${b[0]}</h4></summary>${b[1]}</details>`).join("")}</div>

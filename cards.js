@@ -22,14 +22,14 @@ if(page === 'charts.html'){
   const CFG = {
     c15b: ['The long tail', `${H.top10_n} schools drew more than a third of outside applications`,
       [[H.top10_out_pct + '%', `of outside applications to the ${H.ranked_outside} ranked schools were for the top ${H.top10_n}`], [H.top10_open_pct + '%', 'of open seats are at those schools'],
-       [`${H.lo_out_schools} of ${H.ranked_outside}`, 'schools had fewer outside applicants than open seats']]],
+       [`${H.lo_out_schools} of ${H.ranked_outside}`, 'schools had fewer outside applications than open seats']]],
     c11: ['Who goes there', 'In-demand schools enroll more Asian and white students, and fewer poor ones',
-      c11.t25 && c11.all ? (phone ? [] : [[Math.round(c11.t25.asian) + '%', `Asian at the top 25, vs. ${Math.round(c11.all.asian)}% at all 451`]]).concat(
+      c11.t25 && c11.all ? (phone ? [] : [[Math.round(c11.t25.asian) + '%', `Asian and Pacific Islander at the top 25, vs. ${Math.round(c11.all.asian)}% at all 451`]]).concat(
        [[Math.round(c11.t25.pov) + '%', 'low-income at the top 25, vs. at least 75% at all 451']]) : []],
-    c19b: ['Test scores', null, g19.length ? [[g19[0].med.toFixed(1), 'applicants per seat at the median school where under 25% are proficient'],
+    c19b: ['Test scores', null, g19.length ? [[g19[0].med.toFixed(1), 'applications per seat at the median school where under 25% are proficient'],
        [g19[3].med.toFixed(1), 'where 75% or more are proficient']] : []],
     c12: ['DOE ratings', 'Schools DOE rates well for instruction and safety are more often oversubscribed',
-      r12.length ? [[pc(r12[0].hi, r12[0].n) + '%', 'of schools rated “Excellent” for instruction had at least as many outside applicants as open seats'], [pc(r12[3].hi, r12[3].n) + '%', 'of those rated “Needs Improvement”']] : []],
+      r12.length ? [[pc(r12[0].hi, r12[0].n) + '%', 'of schools rated “Excellent” for instruction had at least as many outside applications as open seats'], [pc(r12[3].hi, r12[3].n) + '%', 'of those rated “Needs Improvement”']] : []],
     c16: ['Seats vs. kids', null, c16.Seats ? [[pc(c16.Seats.lo, c16.Seats.lo + c16.Seats.hi) + '%', 'of 6th-grade seats are in low-demand schools'],
        [pc(c16['6th graders'].lo, c16['6th graders'].lo + c16['6th graders'].hi) + '%', 'of 6th graders attend them']] : []],
     c18: ['Empty seats', null, [[f0(H.empty_lo), 'empty 6th-grade seats at low-demand schools'], [f0(H.empty_hi), 'at high-demand schools']]],
@@ -38,11 +38,11 @@ if(page === 'charts.html'){
       [['~' + f0(Math.round(c7.apps / 100) * 100), 'applications from other districts, at programs with a district or borough priority'], ['~' + f0(Math.round(c7.offers / 100) * 100), 'offers'],
        [`${c7.progs_offering} of ${c7.programs_open}`, 'programs made outsiders any offer']],
       'Sept. 2025 was the first year most middle schools took applications from children in other districts. At most schools, children from the school’s own district still came first.'],
-    c20: ['SHSAT feeders', 'Schools with 50+ specialized high school offers draw four times as many applicants per seat as schools with few offers',
+    c20: ['SHSAT feeders', 'Schools with 50+ specialized high school offers draw four times as many applications per seat as schools with few offers',
       (() => { const SS = window.SCHOOLS || [], FF = SS.filter(x => x.feed), sum = (a, k) => a.reduce((t, x) => t + (x[k] || 0), 0);
         const room = FF.filter(x => x.rgrp === 'lo').length;
         return [[pc(sum(FF, 'apps'), sum(SS, 'apps')) + '%', `of applications were to the ${FF.length} feeders, which hold ${pc(sum(FF, 'ge'), sum(SS, 'ge'))}% of general-education seats`],
-                [`${room} of ${FF.length}`, 'feeders had more seats than applicants']]; })()],
+                [`${room} of ${FF.length}`, 'feeders had more seats than applications']]; })()],
   };
   document.querySelectorAll('section.sec').forEach(sec => {
     const cfg = CFG[sec.id]; if(!cfg) return;
