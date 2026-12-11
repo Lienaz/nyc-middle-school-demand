@@ -16,7 +16,9 @@ function match(s, q){
   q = norm(q); if(!q) return true;
   const m = q.match(/^(?:d|dist|district|csd)\s*(\d{1,2})$/) || q.match(/^(\d{1,2})$/);
   if(m) return s.dist === +m[1];
-  return q.split(' ').every(w => s._q.includes(w));
+  const ws = q.split(' '), skip = new Set(['the', 'a', 'an', 'and']);   // filler words don't have to match: DOE writes "Brooklyn School of Inquiry", readers type "the brooklyn school of inquiry"
+  const key = ws.filter(w => !skip.has(w));
+  return (key.length ? key : ws).every(w => s._q.includes(w));
 }
 
 function methodShort(m){ return m.replace(/ \(any label\)/g,'').replace('Open (lottery)','Lottery'); }

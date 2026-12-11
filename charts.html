@@ -41,9 +41,9 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <section class="sec" id="c15b">
 <h2 id="t15b"></h2>
 <p class="fig-sub" id="s15b"></p>
-<input class="search" id="q15" type="search" placeholder="Find a school in the chart" autocomplete="off" aria-label="Find a school in the chart">
 <div class="fig"><div class="legend"><span><span class="dot g-hi"></span>At least as many outside applicants as open seats</span><span><span class="dot g-lo"></span>Fewer</span><span>- - - 1 applicant per open seat</span></div>
 <svg id="g15b" viewBox="0 0 900 330" role="img" aria-label="Bar chart of 420 schools by outside applicants per open seat"></svg></div>
+<input class="search" id="q15" type="search" placeholder="Find a school in the chart" autocomplete="off" aria-label="Find a school in the chart">
 <div class="info" id="i15b">Tap or hover a bar to see the school.</div>
 <p class="src">“Outside applicants” = applicants minus the school’s continuing students; “open seats” = general-education seats minus continuing students. Continuing counts are DOE’s, rounded to tens. Source: NYC Public Schools, Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
 <h3 style="margin-top:24px">The <span id="nOwn"></span> schools left out: their own 5th graders fill 75% or more of seats</h3>
@@ -104,7 +104,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=aef9c391"></script><script src="common.js?v=ff520695"></script>
+<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=aef9c391"></script><script src="common.js?v=7af3e996"></script>
 <script>
 (function(){
 const {S, f0, f2, pct, esc, match, norm, methodShort, searchTable} = LZ, H = HEAD, C = CHARTS, $ = id => document.getElementById(id);
@@ -121,7 +121,7 @@ function hover(svg, n, x0, w, cb){
 /* 15b: long tail by outside applicants per open seat */
 const R = S.filter(s => s.ork).sort((a, b) => a.ork - b.ork), n = R.length;
 $('t15b').textContent = `${H.lo_out_schools} of ${n} schools had fewer outside applicants than open seats`;
-$('s15b').textContent = `Outside applicants per open general-education seat, Sept. 2025 entry, all ${n} ranked middle schools. Those ${H.lo_out_schools} schools hold ${f0(H.lo_out_open)} of ${f0(H.open_total)} open seats (${pc(H.lo_out_open, H.open_total)}%). The top ${H.top10_n} (10%) hold ${H.top10_open_pct}% of open seats and draw ${H.top10_out_pct}% of outside applicants. Median school: ${f2(H.median_oaps)}.`;
+$('s15b').textContent = `Outside applicants per open general-education seat, Sept. 2025 entry, all ${n} ranked middle schools. Those ${H.lo_out_schools} schools hold ${f0(H.lo_out_open)} of ${f0(H.open_total)} open seats (${pc(H.lo_out_open, H.open_total)}%). The top ${H.top10_n} (10%) hold ${H.top10_open_pct}% of open seats and draw ${H.top10_out_pct}% of outside applications. Median school: ${f2(H.median_oaps)}.`;
 let show15 = () => {};
 function draw15(){
   const g = fresh('g15b'), VW = vw(g), sm = VW < 600, x0 = 34, W = VW - x0 - 8, top = 24, ht = sm ? 210 : 260, ymax = Math.ceil(R[0].oaps), bw = W / n, y = v => top + ht - ht * v / ymax;
@@ -132,7 +132,7 @@ function draw15(){
   h += `<line class="one" x1="${x0}" x2="${x0 + W}" y1="${y(1)}" y2="${y(1)}"/>`;
   R.slice(0, 3).forEach((s, i) => h += `<a href="index.html#${s.dbn}"><text class="lab-b" x="${x0 + 8 + i * 4}" y="${y(s.oaps) + 4 + i * 14}">${esc(s.name.replace(/^The /, '').replace(/ School\/I\.S\. 187/, '').slice(0, sm ? 26 : 40))} ${f2(s.oaps)}</text></a>`);
   const b10 = x0 + H.top10_n * bw, nlo = R.findIndex(s => s.oaps < 1);
-  h += `<line class="ax" x1="${b10}" x2="${b10}" y1="${top}" y2="${top + ht}" style="stroke:var(--muted);stroke-dasharray:2 3"/><text class="lab" x="${b10 + 6}" y="${y(4.4)}">Top ${H.top10_n}: ${H.top10_out_pct}% of outside</text><text class="lab" x="${b10 + 6}" y="${y(4.4) + 14}">applicants, ${H.top10_open_pct}% of open seats</text>`;
+  h += `<line class="ax" x1="${b10}" x2="${b10}" y1="${top}" y2="${top + ht}" style="stroke:var(--muted);stroke-dasharray:2 3"/><text class="lab" x="${b10 + 6}" y="${y(4.4)}">Top ${H.top10_n}: ${H.top10_out_pct}% of outside</text><text class="lab" x="${b10 + 6}" y="${y(4.4) + 14}">applications, ${H.top10_open_pct}% of open seats</text>`;
   h += `<text class="lab" x="${x0 + nlo * bw + 6}" y="${y(1) - 8}">${n - nlo} schools under 1 →</text>`;
   h += `<text class="lab" x="${x0}" y="${top + ht + 16}">Highest demand</text><text class="lab" x="${x0 + W}" y="${top + ht + 16}" text-anchor="end">Lowest demand</text><text class="lab" x="0" y="10">Per open seat</text>`;
   h += `<path id="m15" class="mk" d="" />`;
@@ -141,8 +141,12 @@ function draw15(){
     $('i15b').innerHTML = `<b>#${s.ork} <a href="index.html#${s.dbn}">${esc(s.name)}</a></b> (${s.dbn}, D${s.dist}, ${esc(methodShort(s.method))}): <b>${f2(s.oaps)}</b> outside applicants per open seat, ${f0(s.oapps)} for ${f0(s.oseats)}.${s.cont != null ? ` About ${f0(s.cont)} continuing students.` : ''} <a href="index.html#${s.dbn}">Profile →</a>`; };
   hover(g, n, x0, bw, i => show15(i));
 }
-$('q15').addEventListener('input', () => { const q = $('q15').value; if(!q) return; const i = R.findIndex(s => match(s, q)); if(i >= 0) show15(i); else $('i15b').textContent = 'No ranked school matches. It may be one of the schools listed below, whose own 5th graders fill most seats, or check the spelling.'; });
 const OWN = S.filter(s => s.own).sort((a, b) => b.oapps - a.oapps);
+$('q15').addEventListener('input', () => { const q = $('q15').value; if(!q) return; const i = R.findIndex(s => match(s, q)); if(i >= 0) return show15(i);
+  $('m15').setAttribute('d', '');   // no bar for this school: clear the marker so it doesn't point at the last one
+  const o = OWN.find(s => match(s, q));
+  $('i15b').innerHTML = o ? `<b><a href="index.html#${o.dbn}">${esc(o.name)}</a></b> (${o.dbn}, D${o.dist}) is not in this chart: about ${f0(o.cont)} of its ${f0(o.ge)} general-education seats go to its own 5th graders, so it has almost no open seats to rank. It is in the table below. <a href="index.html#${o.dbn}">Profile →</a>`
+    : 'No school matches. Check the spelling, or try the DBN (like 20K686).'; });
 $('nOwn').textContent = OWN.length;
 searchTable($('tOwn'), OWN, [
   {h: 'School', f: s => `<a href="index.html#${s.dbn}">${esc(s.name)}</a><br><small class="note">${s.dbn} · ${s.boro}, D${s.dist}</small>`},
@@ -315,6 +319,6 @@ drawAll();
 let lastW = innerWidth, tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if(Math.abs(innerWidth - lastW) > 30){ lastW = innerWidth; drawAll(); } }, 150); });
 })();
 </script>
-<script src="cards.js?v=3b3ac578"></script>
+<script src="cards.js?v=5ea5af74"></script>
 </body>
 </html>
