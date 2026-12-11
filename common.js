@@ -117,7 +117,7 @@ function summary(s){
   }
   // specialized high school offers, said in words (was an "SHSAT feeder" chip)
   const NF = (window.HEAD || {}).feeders;
-  if(typeof s.sh === 'number') out.push(`Its 8th graders got ${f0(s.sh)} offers to the specialized high schools for fall 2026${has(s.sh100) ? ` (${f0(s.sh100)} per 100 8th graders)` : ''}${s.feed && NF ? `, making it one of ${NF} schools on this site with 25 or more (${(window.HEAD || {}).feeders_city} citywide, counting schools not on this site)` : ''}.`);
+  if(typeof s.sh === 'number') out.push(`Its 8th graders got ${f0(s.sh)} offers to the specialized high schools for fall 2026${has(s.sh100) ? ` (${f0(s.sh100)} per 100 8th graders)` : ''}${s.feed && NF ? `, making it one of ${NF} schools on this site with 25 or more (${(window.HEAD || {}).feeders_city} citywide; see <a href="about.html#n8">About, note 8</a> for the three not here)` : ''}.`);
   else if(s.sh === '0-5') out.push('Its 8th graders got 5 or fewer offers to the specialized high schools for fall 2026.');
   const noSH = s.sh == null;   // only schools without an 8th grade: new schools and K-6
   if(s.newg) out.push(noSH ? 'Its middle grades are new and it has no 8th grade yet, so DOE lists no specialized high school offers for it.' : 'Its middle grades are new and it has no 8th grade yet.');
