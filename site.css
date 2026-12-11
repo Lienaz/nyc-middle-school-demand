@@ -280,3 +280,4 @@ details.browse[open] .caret{transform:translateY(3px) rotate(-135deg)}
 .qfind.qin{margin:0 0 10px}
 .ctl .qfind.qin{margin:0;font-weight:400}
 @media (max-width:767px){ .ctl .wide{grid-column:1/-1} }
+.cnote{margin:12px 0 0}

@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/charts.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=69251b80">
+<link rel="stylesheet" href="site.css?v=6831604d">
 <style>
 .hatch{fill:url(#hatch)}
 svg .ax{stroke:var(--rule);stroke-width:1}
@@ -100,6 +100,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <h2>Low-demand schools: 59% of 6th-grade seats, 48% of 6th&nbsp;graders</h2>
 <p class="fig-sub">6th-grade seats (all programs) and 6th graders enrolled in Oct. 2025, by demand for the school’s general-education seats, drawn to the same scale</p>
 <div class="fig"><div class="legend" id="l16"></div><svg id="g16" viewBox="0 0 900 170" role="img" aria-label="Stacked bars: seats vs. 6th graders"></svg></div>
+<p class="note cnote" id="n16"></p>
 <p class="src">Seats include general-education, special-education and other program seats (District 75 excluded). High demand = 1 or more applicants per general-education seat. Source: NYC Public Schools, Fall 2026 Middle School Data; Demographic Snapshot 2025-26. Chart: Liena Zagare.</p>
 </section>
 
@@ -179,6 +180,8 @@ function draw19(){
 /* 16: seats vs 6th graders */
 const D16 = Object.fromEntries(C.c16.map(r => [r.m, r])), sch = D16['Schools'];
 $('l16').innerHTML = `<span><span class="dot g-hi"></span>High-demand schools (${sch.hi}, ${pc(sch.hi, sch.hi + sch.lo)}%)</span><span><span class="dot g-lo"></span>Low-demand schools (${sch.lo}, ${pc(sch.lo, sch.hi + sch.lo)}%)</span><span><svg width="14" height="14"><rect width="14" height="14" class="hatch" stroke="var(--lo)"/></svg>Seats with no 6th grader</span>`;
+{ const H16 = S.filter(s => s.rgrp === 'hi'), OV = H16.filter(s => s.g6 > s.seats), ex = G => G.reduce((a, s) => a + s.g6 - s.seats, 0), zx = ex(OV.filter(s => /Zoned/.test(s.method)));
+  $('n16').innerHTML = `<b>High-demand schools are full:</b> ${f0(D16['6th graders'].hi)} 6th graders in ${f0(D16['Seats'].hi)} listed seats. Seats are what DOE listed for the Sept. 2025 admissions round; enrollment counts every child in October, including those who enrolled after the round. ${OV.length} high-demand schools enrolled more 6th graders than they listed (${f0(ex(OV))} more in all); zoned schools, which take children from their zone, account for ${f0(zx)} of them.`; }
 function draw16(){
   const g = fresh('g16'), VW = vw(g), sm = VW < 600, x0 = sm ? 80 : 110, W = VW - x0 - 6, max = D16['Seats'].hi + D16['Seats'].lo, sx = v => W * v / max;
   g.setAttribute('viewBox', `0 0 ${VW} 170`);
@@ -326,6 +329,6 @@ drawAll();
 let lastW = innerWidth, tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if(Math.abs(innerWidth - lastW) > 30){ lastW = innerWidth; drawAll(); } }, 150); });
 })();
 </script>
-<script src="cards.js?v=7cc94e49"></script>
+<script src="cards.js?v=aef17b7f"></script>
 </body>
 </html>

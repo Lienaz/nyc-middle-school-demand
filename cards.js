@@ -53,7 +53,7 @@ if(page === 'charts.html'){
     if(cfg[3]) h2.after(el('p', 'cdek', cfg[3]));
     if(cfg[2].length) (sec.querySelector(':scope > .cdek') || h2).after(el('div', 'stats', cfg[2].slice(0, 2).map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')));
     // everything that is not the headline, numbers, search box, chart or tooltip goes into Know more / See the list
-    const keep = n => n.matches('.tag,h2,.cdek,.stats,input.search,.qfind,.fig,.info');
+    const keep = n => n.matches('.tag,h2,.cdek,.stats,input.search,.qfind,.fig,.cnote,.info');
     const know = [], lists = [];
     let pendingH3 = null;
     [...sec.children].forEach(n => {
@@ -67,7 +67,7 @@ if(page === 'charts.html'){
     if(old !== h2.textContent) know.unshift(el('p', 'oldhead', old));   // the original headline stays on the page, in Know more
     const CREDIT = {c19b: 'state tests, spring 2026', c20: 'specialized high school offers, fall 2026', c12: 'School Quality Reports 2024-25', c11: 'enrollment, Oct. 2025', c16: 'enrollment, Oct. 2025'};   // every source a screenshot needs
     // a credit line inside every card, so a phone screenshot carries the source and the site
-    const last = sec.querySelector('.info') || sec.querySelector('.fig') || sec.querySelector('.stats');
+    const last = sec.querySelector('.cnote') || sec.querySelector('.info') || sec.querySelector('.fig') || sec.querySelector('.stats');
     if(last) last.after(el('p', 'credit', `Source: NYC Public Schools, Sept. 2025 entry${CREDIT[sec.id] ? '; ' + CREDIT[sec.id] : ''} · <span>lienaz.github.io/nyc-middle-school-demand</span>`));
     // phone: the chart's find-a-school box goes with the list; the "Tap or hover" prompt shows only once something is tapped
     if(phone){
