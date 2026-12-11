@@ -87,7 +87,8 @@ ${algRow}</table>`;
 ${tr('Instruction and Performance', s.rI || 'n/a', '', !s.rI)}${tr('Safety and School Climate', s.rS || 'n/a', '', !s.rS)}${tr('Relationships with Families', s.rF || 'n/a', '', !s.rF)}</table>`;
   const shv = s.sh === '0-5' ? '0–5' : has(s.sh) ? f0(s.sh) : 'not listed';
   const sh = `<table class="kv">${tr('Specialized high school offers, fall 2026', shv, s.sh === '0-5' ? 'DOE suppresses counts of 0–5' : has(s.sh) ? '' : 'school not on DOE’s sending-school list', !has(s.sh))}
-${has(s.sh100) ? tr('Offers per 100 8th graders', f0(s.sh100)) : ''}${tr('SHSAT feeder (25+ offers)', s.feed ? 'Yes' : 'No', s.feed25 ? (s.feed ? 'also a feeder in fall 2025' : 'was a feeder in fall 2025') : '')}</table>`;
+${has(s.sh100) ? tr('Offers per 100 8th graders', f0(s.sh100)) : ''}${tr('SHSAT feeder (25+ offers)', s.feed ? 'Yes' : typeof s.sh === 'number' ? 'No, but more than 5' : 'No',
+     s.feed25 ? (s.feed ? 'also a feeder in fall 2025' : 'was a feeder in fall 2025') : '')}</table>`;
   const dm = has(s.enr) ? `<table class="kv">${tr('Students, whole school, 2025-26', f0(s.enr), 'K-8 and 6-12 schools include other grades')}
 ${tr('Asian · Black · Hispanic · White', [s.asian, s.black, s.hisp, s.white].map(pct).join(' · '))}${tr('Multiracial', pct(s.multi))}
 ${tr('Low-income (DOE poverty measure)', s.pov95 ? 'Above 95%' : pct(s.pov))}${tr('Students with disabilities', pct(s.swd))}${tr('English learners', pct(s.ell))}
