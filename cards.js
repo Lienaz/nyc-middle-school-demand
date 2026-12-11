@@ -110,7 +110,7 @@ if(page === 'map.html' && phone){
 const NEXT = {   // Schools → Charts → Map → About → Schools (tab order)
   'index.html': ['charts.html', 'The charts', 'Test scores, specialized high schools, citywide choice, DOE ratings and who attends, in seven charts.'],
   'charts.html': ['map.html', 'The map', `The ${H.top10_n} schools that draw ${H.top10_out_pct}% of outside applications, and where they are.`],
-  'map.html': ['about.html', 'About the data', 'Where every number comes from, what DOE counts as an applicant, and what we left out.'],
+  'map.html': ['about.html', 'About the data', 'Where every number comes from, what DOE counts as an application, and what we left out.'],
   'about.html': ['index.html', 'Look up a school', `Demand, seats, scores and students for all ${H.schools} schools.`],
 };
 const nx = NEXT[page], foot = document.querySelector('footer');

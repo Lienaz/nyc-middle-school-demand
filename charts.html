@@ -75,7 +75,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <p class="fig-sub" id="s7"></p>
 <div class="fig"><div class="legend"><span><span class="dot ood"></span>Out-of-district applications</span><span><span class="dot g-hi"></span>Offers to out-of-district children</span></div><svg id="g7" viewBox="0 0 900 640" role="img" aria-label="Bars by district: out-of-district applications and offers"></svg></div>
 <div class="info" id="i7">Tap or hover a district.</div>
-<p class="src">District = where the school is. Counts come from DOE’s rounded text for each program’s out-of-district priority group (“about 20 applicants”; “less than 10” counted as 5; “almost all received offers” as 90%), summed over programs. DOE counts a child as an applicant at every program ranked up to the one they were matched to, so one child can count at several programs: these are applications, not children. DOE has published no count of children. Left out: <span id="n7left"></span> Source: NYC Public Schools, Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
+<p class="src">District = where the school is. Counts come from DOE’s rounded text for each program’s out-of-district priority group (“about 20 applicants”; “less than 10” counted as 5; “almost all received offers” as 90%), summed over programs. DOE counts a child at every program they ranked, down to the one they were matched to, so one child can count at several programs: these are applications, not children. DOE has published no count of children. Left out: <span id="n7left"></span> Source: NYC Public Schools, Fall 2026 Middle School Data. Chart: Liena Zagare.</p>
 <h3 style="margin-top:24px">By program</h3>
 <div id="t7l"></div>
 </section>
@@ -106,7 +106,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=1d0e42ac"></script><script src="data/charts.js?v=5c6feea3"></script><script src="common.js?v=22797b28"></script>
+<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=1d0e42ac"></script><script src="data/charts.js?v=5c6feea3"></script><script src="common.js?v=63549ec5"></script>
 <script>
 (function(){
 const {S, f0, f2, pct, esc, match, norm, methodShort, searchTable} = LZ, H = HEAD, C = CHARTS, $ = id => document.getElementById(id);
@@ -341,6 +341,6 @@ drawAll();
 let lastW = innerWidth, tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if(Math.abs(innerWidth - lastW) > 30){ lastW = innerWidth; drawAll(); } }, 150); });
 })();
 </script>
-<script src="cards.js?v=b3b23e86"></script>
+<script src="cards.js?v=4efb0759"></script>
 </body>
 </html>

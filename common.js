@@ -47,15 +47,15 @@ const tr = (k, v, sm, na) => `<tr${na ? ' class="na"' : ''}><td>${k}${sm ? `<sma
 
 const r10 = n => n < 10 ? 'fewer than 10' : 'about ' + f0(n);
 const extLine = e => e.a === 0 ? 'DOE counted no applications from outside the school.' :
-  `From outside the school, DOE counted ${e.alt && e.a < 10 ? 'fewer than 10' : r10(e.a)} applicants; ${e.o === 0 ? 'none' : e.o >= e.a ? 'all' : e.olt && e.o < 10 ? 'fewer than 10' : r10(e.o)} got offers.`;
+  `From outside the school, DOE counted ${e.alt && e.a < 10 ? 'fewer than 10' : r10(e.a)} applications; ${e.o === 0 ? 'none' : e.o >= e.a ? 'all' : e.olt && e.o < 10 ? 'fewer than 10' : r10(e.o)} got offers.`;
 
 function card(s){
   const H = window.HEAD || {};
   let dem = `<p class="lead">${f2(s.aps)} <small>applications per general-education seat</small></p>
-<p>${f0(s.apps)} applicants for ${f0(s.ge)} general-ed seats${s.own ? ` (median of all ${H.schools} schools: ${f2(H.median_aps)}). Not ranked: its own 5th graders get first priority and took ${s.csh >= .95 ? 'nearly all' : 'about ' + pct(100 * s.csh) + ' of'} the seats.` : `. Rank ${s.rk2} of ${H.ranked_aps} (median of the ${H.ranked_aps}: ${f2(H.median_aps_ranked)}).`}</p>`;
+<p>${f0(s.apps)} applications for ${f0(s.ge)} general-ed seats${s.own ? ` (median of all ${H.schools} schools: ${f2(H.median_aps)}). Not ranked: its own 5th graders get first priority and took ${s.csh >= .95 ? 'nearly all' : 'about ' + pct(100 * s.csh) + ' of'} the seats.` : `. Rank ${s.rk2} of ${H.ranked_aps} (median of the ${H.ranked_aps}: ${f2(H.median_aps_ranked)}).`}</p>`;
   if(s.own && s.ext) dem += `<p class="sub2"><b>${extLine(s.ext)}</b> These are DOE’s rounded counts for every group except the school’s own students${s.ext.alt || s.ext.olt ? ', added up (“less than 10” counted as 5)' : ''}.</p>`;
-  if(s.progs) dem += `<p class="sub2"><b>${s.progs.length} programs.</b> Each is a separate choice on the application, so one child can count at more than one. Applications for general-ed seats, Sept. 2025 entry:</p><table class="kv progs">${s.progs.map(p_ => tr(esc(p_.n), f2(p_.a / p_.s) + ' per seat', esc(p_.m) + ' · ' + f0(p_.a) + ' applicants for ' + f0(p_.s) + ' seats')).join('')}</table>`;
-  if(s.g6 > s.apps) dem += `<p class="note">More 6th graders enrolled than applied. The application count covers only general-education applications in DOE’s main round, and only children for whom this school was the best match they got. Children in special-education programs or placed after the main round are not in it.</p>`;
+  if(s.progs) dem += `<p class="sub2"><b>${s.progs.length} programs.</b> Each is a separate choice on the application, so one child can count at more than one. Applications for general-ed seats, Sept. 2025 entry:</p><table class="kv progs">${s.progs.map(p_ => tr(esc(p_.n), f2(p_.a / p_.s) + ' per seat', esc(p_.m) + ' · ' + f0(p_.a) + ' applications for ' + f0(p_.s) + ' seats')).join('')}</table>`;
+  if(s.g6 > s.apps) dem += `<p class="note">More 6th graders enrolled than DOE counted applications. The count covers only general-education applications in DOE’s main round, and leaves out every child who got a school they ranked higher. Children in special-education programs or placed after the main round are not in it.</p>`;
   if(s.rgrp === 'lo') dem += `<p class="note">Fewer applications than seats doesn’t mean families turned the school down: a child who listed it as a backup and got a school they ranked higher isn’t counted here (<a href="about.html#n2">note 2</a>).</p>`;
   if(matchMedia('(max-width:599px)').matches){ // phone: the two long caveats fold away
     const nn = dem.match(/<p class="note">(?:More 6th graders enrolled|Fewer applications than seats)[\s\S]*?<\/p>/g);
@@ -69,7 +69,7 @@ ${s.own ? '' : tr('Outside applications', s.oapps === 0 && s.cont >= s.apps ? 'f
 ${s.own ? tr('Outside applications per open seat', 'not ranked', s.csh >= 1 ? 'DOE’s rounded continuing count equals or exceeds the general-ed seats' : 'continuing students take ' + pct(100 * s.csh) + ' of seats') :
   tr('Outside applications per open seat', f2(s.oaps), 'rank ' + s.ork + ' of ' + H.ranked_outside + ' (median ' + f2(H.median_oaps) + ')')}
 ${has(s.stay) ? tr('Continuing students as a share of its own 5th graders', s.stay >= 1 ? 'about all' : pct(100 * s.stay), 'DOE’s rounded continuing count ÷ 5th graders, 2024-25') : ''}</table>`;
-  } else dem += `<p class="note">No continuing-student priority: DOE lists no priority group for the school’s own students, so all applicants compete together.</p>`;
+  } else dem += `<p class="note">No continuing-student priority: DOE lists no priority group for the school’s own students, so all students who apply compete together.</p>`;
   const seats = `<table class="kv">${tr('6th-grade seats, all programs', f0(s.seats), 'incl. special-education and other programs; District 75 not included')}
 ${tr('6th graders enrolled, Oct. 2025', f0(s.g6))}${tr('Empty 6th-grade seats', f0(s.empty), pct(s.pfill) + ' of seats filled')}</table>`;
   let inc;
