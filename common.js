@@ -88,7 +88,7 @@ ${algRow}</table>`;
   const doe = `<table class="kv">${tr('Impact score', f2(s.imp), 'results vs. similar students; city median 0.50')}${tr('Performance score', f2(s.perf), 'raw results vs. city; median 0.50')}
 ${tr('Instruction and Performance', s.rI || 'n/a', '', !s.rI)}${tr('Safety and School Climate', s.rS || 'n/a', '', !s.rS)}${tr('Relationships with Families', s.rF || 'n/a', '', !s.rF)}</table>`;
   const shv = s.sh === '0-5' ? '0–5' : has(s.sh) ? f0(s.sh) : 'not listed';
-  const sh = `<table class="kv">${tr('Specialized high school offers, fall 2026', shv, s.sh === '0-5' ? 'DOE suppresses counts of 0–5' : has(s.sh) ? '' : 'school not on DOE’s sending-school list', !has(s.sh))}
+  const sh = `<table class="kv">${tr('Specialized high school offers, fall 2026', shv, s.sh === '0-5' ? 'DOE groups 0 to 5, so this could be none' : has(s.sh) ? '' : 'school not on DOE’s sending-school list', !has(s.sh))}
 ${has(s.sh100) ? tr('Offers per 100 8th graders', f0(s.sh100)) : ''}${tr('SHSAT feeder (25+ offers)', s.feed ? 'Yes' : typeof s.sh === 'number' ? 'No, but more than 5' : 'No',
      s.feed25 ? (s.feed ? 'also a feeder in fall 2025' : 'was a feeder in fall 2025') : '')}</table>`;
   const dm = has(s.enr) ? `<table class="kv">${tr('Students, whole school, 2025-26', f0(s.enr), 'K-8 and 6-12 schools include other grades')}
@@ -121,7 +121,7 @@ function summary(s){
   // specialized high school offers, said in words (was an "SHSAT feeder" chip)
   const NF = (window.HEAD || {}).feeders;
   if(typeof s.sh === 'number') out.push(`Its 8th graders got ${f0(s.sh)} offers to the specialized high schools for fall 2026${has(s.sh100) ? ` (${f0(s.sh100)} per 100 8th graders)` : ''}${s.feed && NF ? `, making it one of ${NF} schools on this site with 25 or more (${(window.HEAD || {}).feeders_city} citywide; see <a href="about.html#n8">About, note 8</a> for the three not here)` : ''}.`);
-  else if(s.sh === '0-5') out.push('Its 8th graders got 5 or fewer offers to the specialized high schools for fall 2026.');
+  else if(s.sh === '0-5') out.push('Its 8th graders got 5 or fewer offers to the specialized high schools for fall 2026, possibly none: DOE shows any count from 0 to 5 as “0–5.”');
   const noSH = s.sh == null;   // only schools without an 8th grade: new schools and K-6
   if(s.newg) out.push(noSH ? 'Its middle grades are new and it has no 8th grade yet, so DOE lists no specialized high school offers for it.' : 'Its middle grades are new and it has no 8th grade yet.');
   if(s.k6) out.push(noSH ? 'It ends after 6th grade, so it has no specialized high school offers.' : 'It ends after 6th grade.');

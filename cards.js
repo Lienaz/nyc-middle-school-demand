@@ -53,7 +53,7 @@ if(page === 'charts.html'){
     if(cfg[3]) h2.after(el('p', 'cdek', cfg[3]));
     if(cfg[2].length) (sec.querySelector(':scope > .cdek') || h2).after(el('div', 'stats', cfg[2].slice(0, 2).map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')));
     // everything that is not the headline, numbers, search box, chart or tooltip goes into Know more / See the list
-    const keep = n => n.matches('.tag,h2,.cdek,.stats,input.search,.fig,.info');
+    const keep = n => n.matches('.tag,h2,.cdek,.stats,input.search,.qfind,.fig,.info');
     const know = [], lists = [];
     let pendingH3 = null;
     [...sec.children].forEach(n => {
@@ -71,7 +71,7 @@ if(page === 'charts.html'){
     if(last) last.after(el('p', 'credit', `Source: NYC Public Schools, Sept. 2025 entry${CREDIT[sec.id] ? '; ' + CREDIT[sec.id] : ''} · <span>lienaz.github.io/nyc-middle-school-demand</span>`));
     // phone: the chart's find-a-school box goes with the list; the "Tap or hover" prompt shows only once something is tapped
     if(phone){
-      const sb = sec.querySelector(':scope > input.search'); if(sb){ if(lists.length) lists[0][1].prepend(sb); else know.push(sb); }
+      const sb = sec.querySelector(':scope > input.search, :scope > .qfind'); if(sb){ if(lists.length) lists[0][1].prepend(sb); else know.push(sb); }
       const info = sec.querySelector(':scope > .info');
       if(info){ info.classList.add('idle'); new MutationObserver(() => info.classList.remove('idle')).observe(info, {childList: true, characterData: true, subtree: true}); }
     }

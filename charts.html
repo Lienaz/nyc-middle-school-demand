@@ -65,8 +65,9 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <div class="fig"><svg id="g20" viewBox="0 0 900 300" role="img" aria-label="Column chart: applicants per general-education seat at the median school, by number of specialized high school offers"></svg></div>
 <div class="info" id="i20">Tap or hover a column for the number of schools.</div>
 <p class="note" id="n20room"></p>
+<h3 id="h20l" style="margin-top:24px"></h3>
 <div id="t20l"></div>
-<p class="src">SHSAT = Specialized High Schools Admissions Test, the entrance exam for the eight specialized high schools. Feeder = 25 or more specialized high school offers, fall 2026 admissions (students tested in fall 2025). DOE suppresses counts of 0–5. Three schools with 25 or more offers are not on this site: two Success Academy charter schools (Hell’s Kitchen and Hudson Yards), which are not in DOE’s middle school directory, and Shuang Wen (01M184), whose only middle school program is dual-language. See About, note 8. Source: NYC Public Schools, Fall 2026 SHSAT and Discovery Summary, “Public Sending Offers” sheet. Columns: applicants per general-education seat (Sept. 2025 entry) at the median school, grouped by specialized high school offers for fall 2026 (students who entered 6th grade in fall 2023); it compares schools, not the same children. Offer counts favor big schools. The 31 schools whose own 5th graders fill most seats are left out.</p>
+<p class="src">SHSAT = Specialized High Schools Admissions Test, the entrance exam for the eight specialized high schools. Feeder = 25 or more specialized high school offers, fall 2026 admissions (students tested in fall 2025). DOE prints any count from 0 to 5 as “0–5,” so a school with no offers looks the same as one with five; 6 is the smallest count it shows. Three schools with 25 or more offers are not on this site: two Success Academy charter schools (Hell’s Kitchen and Hudson Yards), which are not in DOE’s middle school directory, and Shuang Wen (01M184), whose only middle school program is dual-language. See About, note 8. Source: NYC Public Schools, Fall 2026 SHSAT and Discovery Summary, “Public Sending Offers” sheet. Columns: applicants per general-education seat (Sept. 2025 entry) at the median school, grouped by specialized high school offers for fall 2026 (students who entered 6th grade in fall 2023); it compares schools, not the same children. Offer counts favor big schools. The 31 schools whose own 5th graders fill most seats are left out.</p>
 </section>
 
 <section class="sec" id="c7">
@@ -104,7 +105,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=aef9c391"></script><script src="common.js?v=9b4deb1b"></script>
+<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=aef9c391"></script><script src="common.js?v=97e0b844"></script>
 <script>
 (function(){
 const {S, f0, f2, pct, esc, match, norm, methodShort, searchTable} = LZ, H = HEAD, C = CHARTS, $ = id => document.getElementById(id);
@@ -217,8 +218,11 @@ function draw20(){
   g.addEventListener('pointermove', f); g.addEventListener('click', f);
 }
 
-searchTable($('t20l'), F, [
-  {h: 'School', f: s => `<a href="index.html#${s.dbn}">${esc(s.name)}</a><br><small class="note">${s.dbn} · ${s.boro}, D${s.dist}</small>`},
+// the list: every school whose 8th graders got 6 or more offers (DOE prints any count from 0 to 5 as "0-5", so 6 is the smallest number it shows)
+const F6 = S.filter(s => typeof s.sh === 'number').sort((a, b) => b.sh - a.sh || a.name.localeCompare(b.name));
+$('h20l').textContent = `All ${F6.length} schools with 6 or more offers: ${F.length} feeders (25+), ${F6.length - F.length} with 6–24`;
+searchTable($('t20l'), F6, [
+  {h: 'School', f: s => `<a href="index.html#${s.dbn}">${esc(s.name)}</a><br><small class="note">${s.dbn} · ${s.boro}, D${s.dist}${s.feed ? ' · <b>feeder</b>' : ''}</small>`},
   {h: 'Offers', f: s => f0(s.sh), n: 1}, {h: 'Per 100 8th graders', f: s => f0(s.sh100), n: 1},
   {h: 'Applicants per seat', f: s => `<span class="dot g-${s.rgrp}"></span>${f2(s.aps)}`, n: 1}], {limit: 15});
 
@@ -322,6 +326,6 @@ drawAll();
 let lastW = innerWidth, tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if(Math.abs(innerWidth - lastW) > 30){ lastW = innerWidth; drawAll(); } }, 150); });
 })();
 </script>
-<script src="cards.js?v=5ea5af74"></script>
+<script src="cards.js?v=7cc94e49"></script>
 </body>
 </html>
