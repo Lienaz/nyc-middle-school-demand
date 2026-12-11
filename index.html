@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYC’s Most In-Demand Middle Schools</title>
-<meta name="description" content="Look up any of 451 NYC public middle schools: applicants per seat, empty seats, test scores, DOE ratings and specialized high school offers. By Liena Zagare.">
+<meta name="description" content="Look up any of 451 NYC public middle schools: applicants per seat, seats vs. 6th graders, test scores, DOE ratings and specialized high school offers. By Liena Zagare.">
 <meta property="og:title" content="NYC’s Most In-Demand Middle Schools">
-<meta property="og:description" content="Look up any of 451 NYC public middle schools: applicants per seat, empty seats, test scores, DOE ratings and specialized high school offers. By Liena Zagare.">
+<meta property="og:description" content="Look up any of 451 NYC public middle schools: applicants per seat, seats vs. 6th graders, test scores, DOE ratings and specialized high school offers. By Liena Zagare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lienaz.github.io/nyc-middle-school-demand/">
 <meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=060fc779">
@@ -51,7 +51,7 @@
 <label>District<select id="dist"><option value="">All</option></select></label>
 <label>Admission<select id="meth"><option value="">Any method</option><option value="Screened">Screened (any)</option><option value="Open">Lottery (any)</option><option value="Zoned">Zoned (any)</option><option value="Audition">Audition/talent (any)</option></select></label>
 </div>
-<div class="checks"><label><input type="checkbox" id="fFeed">SHSAT feeders</label><label><input type="checkbox" id="fNew">New, adding grades</label><label><input type="checkbox" id="fK6">Ends after 6th grade</label><label><input type="checkbox" id="fCont">Has continuing students</label></div>
+<div class="checks"><label><input type="checkbox" id="fFeed">SHSAT feeders</label><label><input type="checkbox" id="fNew">New middle grades</label><label><input type="checkbox" id="fK6">Ends after 6th grade</label><label><input type="checkbox" id="fCont">Has continuing students</label></div>
 <button type="button" class="btn done" id="fdone">Show schools</button>
 </div>
 </details>
@@ -62,7 +62,7 @@
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=a23244a3"></script><script src="data/head.js?v=13f9d535"></script><script src="data/charts.js?v=34e8ecf5"></script><script src="common.js?v=9f90f8fd"></script>
+<script src="data/schools.js?v=0553219e"></script><script src="data/head.js?v=0a42e428"></script><script src="data/charts.js?v=9fd2463c"></script><script src="common.js?v=9cf473dc"></script>
 <script>
 (function(){
 const {S, BY, f0, esc, match, row, card} = LZ, H = HEAD, $ = id => document.getElementById(id);
@@ -76,8 +76,8 @@ const FEED = S.filter(s => s.feed), feedOffers = FEED.reduce((t, s) => t + (type
 const noFeed = [...new Set(S.map(s => s.boro))].filter(b => !FEED.some(s => s.boro === b));
 $('cards').innerHTML = [
   [`${half}`, `<b>schools get half of all applications.</b> They have ${halfSeats}% of the seats.`, 'map.html', 'See them on the map'],
-  [`${H.hi_schools}`, `<b>of ${H.schools} schools had at least as many applicants as seats.</b> The other ${H.lo_schools} had room.`, 'charts.html#c16', 'Seats vs. kids'],
-  ...(G19.length ? [[`${Math.round(G19[3].med / G19[0].med)}×`, `<b>the applicants per seat</b> where at least 3 in 4 sixth graders are proficient on state tests, compared with where fewer than 1 in 4 are (${G19[3].med.toFixed(1)} vs. ${G19[0].med.toFixed(1)}).`, 'charts.html#c19b', 'Test scores']] : []),
+  [`${H.hi_schools}`, `<b>of ${H.schools} schools had at least as many applicants as seats.</b> The other ${H.lo_schools} had more seats than applicants.`, 'charts.html#c16', 'Seats vs. kids'],
+  ...(G19.length ? [[`${Math.round(G19[3].med / G19[0].med)}×`, `<b>the applicants per seat</b> at the median school where at least 3 in 4 sixth graders are proficient on state tests (ELA and math averaged), compared with where fewer than 1 in 4 are (${G19[3].med.toFixed(1)} vs. ${G19[0].med.toFixed(1)}).`, 'charts.html#c19b', 'Test scores']] : []),
   [`${FEED.length}`, `<b>of ${H.schools} middle schools got 25 or more specialized high school offers</b>, ${f0(feedOffers)} in all.${noFeed.length ? ` None is in ${noFeed.map(b => b === 'Bronx' ? 'the Bronx' : b).join(' or ')}.` : ''}`, 'charts.html#c20', 'SHSAT feeders'],
 ].map(c => `<div class="card"><p class="big">${c[0]}</p><p>${c[1]}</p><a class="go" href="${c[2]}">${c[3]} →</a></div>`).join('');
 // filters
@@ -138,6 +138,6 @@ draw(); fromHash(); window.addEventListener('hashchange', fromHash);
 }
 })();
 </script>
-<script src="cards.js?v=733b097f"></script>
+<script src="cards.js?v=3b3ac578"></script>
 </body>
 </html>
