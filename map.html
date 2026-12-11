@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/map.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=6831604d">
+<link rel="stylesheet" href="site.css?v=adefcbdb">
 </head>
 <body>
 <div class="wrap">
@@ -27,7 +27,7 @@
 
 <h1>Where the most-wanted middle schools are</h1>
 <p class="dek" id="dek"></p>
-<p class="stamp">Demand = applicants from outside the school per general-education seat left after its own continuing 5th graders, Sept. 2025 entry. Grey district numbers are school districts.</p>
+<p class="stamp">Demand = applicants from outside the school per general-education seat left after its own continuing 5th graders, Sept. 2025 entry. Grey lines and labels (D1 to D32) are school districts; pick one under “Zoom to.”</p>
 
 <div class="ctl">
 <label class="wide">Find a school<input id="q" type="search" placeholder="School name, DBN or district" autocomplete="off"></label>
@@ -47,7 +47,7 @@
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/geo.js?v=9bd55d45"></script><script src="common.js?v=97e0b844"></script>
+<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/geo.js?v=055b4274"></script><script src="common.js?v=ae8ffae8"></script>
 <script>
 (function(){
 const {S, BY, f0, f2, esc, match, methodShort, searchTable} = LZ, H = HEAD, G = GEO, $ = id => document.getElementById(id);
@@ -68,24 +68,35 @@ $('legend').innerHTML = TIER.map(t => `<span><svg width="16" height="16"><circle
 const svg = $('map');
 svg.setAttribute('viewBox', `0 0 ${G.w} ${G.h}`);
 let h = '';
-G.districts.forEach(d => h += `<path d="${d.p}"/>`);
-G.districts.forEach(d => h += `<text class="dl" x="${d.lx}" y="${d.ly}">${d.d}</text>`);
+G.districts.forEach(d => h += `<path class="dp" d="${d.p}"/>`);
+h += '<path id="dsel" d=""/>';   // outline of the district picked under Zoom to
+const DP0 = {}; G.districts.forEach(d => (DP0[d.d] = DP0[d.d] || []).push(d));
+Object.values(DP0).forEach(ps => { const d = ps.slice().sort((a, b) => (b.bb[2] - b.bb[0]) * (b.bb[3] - b.bb[1]) - (a.bb[2] - a.bb[0]) * (a.bb[3] - a.bb[1]))[0];   // one label per district, on its largest piece
+  h += `<text class="dl" x="${d.lx}" y="${d.ly}">D${d.d}</text>`; });
 const order = M.slice().sort((a, b) => (b.own ? 999 : b.ork) - (a.own ? 999 : a.ork));
 order.forEach(s => { const t = T[tier(s)];
   h += `<circle class="s" data-dbn="${s.dbn}" cx="${s.x}" cy="${s.y}" r="${t[3]}" fill="${t[2]}"/>`;
   if(s.feed) h += `<circle cx="${s.x}" cy="${s.y}" r="${t[3] + 2.4}" fill="none" stroke="var(--ink)" stroke-width="1.4" pointer-events="none"/>`;
   if(tier(s) === 't25') h += `<text class="rk" x="${s.x + 7}" y="${s.y + 4}">${s.ork}</text>`; });
 svg.innerHTML = h;
-// zoom by borough: bounding box of that borough's schools
-const boros = [...new Set(M.map(s => s.boro))].sort();
-boros.forEach(b => $('zoom').insertAdjacentHTML('beforeend', `<option>${b}</option>`));
+// zoom by borough (bounding box of that borough's schools) or by school district (its outline)
+const boros = [...new Set(M.map(s => s.boro))].sort(), DI = G.dinfo, DP = {}; G.districts.forEach(d => (DP[d.d] = DP[d.d] || []).push(d));
+$('zoom').insertAdjacentHTML('beforeend', `<optgroup label="Borough">${boros.map(b => `<option>${b}</option>`).join('')}</optgroup><optgroup label="School district">${Object.keys(DI).map(n => `<option value="d${n}">District ${n} · ${DI[n].b}</option>`).join('')}</optgroup>`);
+// district numbers stay the same size on screen at any zoom
+const sizeLabels = () => { const m = svg.getScreenCTM(); if(m && m.a) svg.style.setProperty('--k', (1 / m.a).toFixed(3)); };
 $('zoom').addEventListener('input', () => {
-  const b = $('zoom').value; if(!b) return svg.setAttribute('viewBox', `0 0 ${G.w} ${G.h}`);
-  const P = M.filter(s => s.boro === b), xs = P.map(s => s.x), ys = P.map(s => s.y), pad = 20;
-  let x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+  const b = $('zoom').value, dm = b.match(/^d(\d+)$/);
+  $('dsel').setAttribute('d', dm ? DP[dm[1]].map(d => d.p).join('') : '');
+  if(!b){ svg.setAttribute('viewBox', `0 0 ${G.w} ${G.h}`); return sizeLabels(); }
+  let x0, x1, y0, y1;
+  if(dm){ const bb = DP[dm[1]].map(d => d.bb), pad = 12; x0 = Math.min(...bb.map(q => q[0])) - pad; y0 = Math.min(...bb.map(q => q[1])) - pad; x1 = Math.max(...bb.map(q => q[2])) + pad; y1 = Math.max(...bb.map(q => q[3])) + pad; }
+  else { const P = M.filter(s => s.boro === b), xs = P.map(s => s.x), ys = P.map(s => s.y), pad = 20;
+    x0 = Math.min(...xs) - pad; x1 = Math.max(...xs) + pad; y0 = Math.min(...ys) - pad; y1 = Math.max(...ys) + pad; }
   const ar = G.w / G.h; if((x1 - x0) / (y1 - y0) < ar){ const w = (y1 - y0) * ar, c = (x0 + x1) / 2; x0 = c - w / 2; x1 = c + w / 2; } else { const hh = (x1 - x0) / ar, c = (y0 + y1) / 2; y0 = c - hh / 2; y1 = c + hh / 2; }
   svg.setAttribute('viewBox', `${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}`);
+  sizeLabels();
 });
+sizeLabels(); addEventListener('resize', sizeLabels);
 function show(s){
   svg.querySelectorAll('circle.sel').forEach(c => c.classList.remove('sel'));
   if(!s){ $('info').textContent = 'Tap a dot, or search, to see a school.'; return; }
@@ -107,7 +118,9 @@ function filt(){
   if(q && hits.length >= 1) show(hits.sort((a, b) => (a.ork || 999) - (b.ork || 999))[0]);
 }
 $('q').addEventListener('input', filt); $('grp').addEventListener('input', filt);
-const fromHash = () => { const k = decodeURIComponent(location.hash.slice(1)).toUpperCase(); if(BY[k]){ show(BY[k]); $('zoom').value = BY[k].boro; $('zoom').dispatchEvent(new Event('input')); } };
+const fromHash = () => { const k = decodeURIComponent(location.hash.slice(1)).toUpperCase(), dm = k.match(/^D(\d{1,2})$/);
+  if(dm && DI[+dm[1]]){ $('zoom').value = 'd' + (+dm[1]); $('zoom').dispatchEvent(new Event('input')); return; }
+  if(BY[k]){ show(BY[k]); $('zoom').value = BY[k].boro; $('zoom').dispatchEvent(new Event('input')); } };
 fromHash(); window.addEventListener('hashchange', fromHash);
 // name dropdown on "Find a school", same as the other lookups; picking a name shows it and zooms to its borough
 LZ.lookup($('q'), {pool: M, pick: s => { $('q').value = s.name; filt(); if(location.hash === '#' + s.dbn) fromHash(); else location.hash = s.dbn; },

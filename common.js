@@ -149,6 +149,7 @@ function searchTable(el, rows, cols, opts){
   inp.addEventListener('input', () => { if(picked && inp.value !== picked.name) picked = null; draw(); });
   if(pool.length) lookup(inp, {pool, pick: s => { picked = s; inp.value = s.name; draw(); }, sub: s => `${s.dbn}${s.boro ? ' · ' + esc(s.boro) : ' · District ' + s.dist}`});
   more.addEventListener('click', () => { all = true; draw(); }); draw();
+  return {set: q => { picked = null; inp.value = q; draw(); }};   // lets a chart filter its table (e.g. 'district 26')
 }
 
 /* Lookup with a name dropdown, the same on every page: as you type (or when the empty box gets focus) every matching school

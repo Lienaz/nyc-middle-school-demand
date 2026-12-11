@@ -138,8 +138,9 @@ details.filters>summary{font:700 var(--fs-meta) var(--sans);cursor:pointer;min-h
 /* map */
 .mapwrap{position:relative}
 svg.map{display:block;width:100%;height:auto;touch-action:manipulation}
-svg.map path{fill:var(--panel);stroke:var(--paper);stroke-width:1.2}
-svg.map text.dl{font:10px var(--sans);fill:var(--muted);text-anchor:middle;pointer-events:none}
+svg.map path.dp{fill:var(--panel);stroke:#A3A7B8;stroke-width:1;vector-effect:non-scaling-stroke}
+svg.map #dsel{fill:none;stroke:var(--ink);stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none}
+svg.map text.dl{font-family:var(--sans);font-weight:700;font-size:calc(10px * var(--k,1));fill:#80849A;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--panel);stroke-width:calc(3px * var(--k,1));stroke-linejoin:round}
 svg.map text.rk{font:700 11px var(--sans);fill:var(--sig);paint-order:stroke;stroke:var(--paper);stroke-width:3px;pointer-events:none}
 svg.map circle.s{cursor:pointer;stroke:var(--paper);stroke-width:.6}
 svg.map circle.dim{opacity:.12}

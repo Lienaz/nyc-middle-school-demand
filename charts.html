@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/charts.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=6831604d">
+<link rel="stylesheet" href="site.css?v=adefcbdb">
 <style>
 .hatch{fill:url(#hatch)}
 svg .ax{stroke:var(--rule);stroke-width:1}
@@ -106,7 +106,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=aef9c391"></script><script src="common.js?v=97e0b844"></script>
+<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=5c6feea3"></script><script src="common.js?v=ae8ffae8"></script>
 <script>
 (function(){
 const {S, f0, f2, pct, esc, match, norm, methodShort, searchTable} = LZ, H = HEAD, C = CHARTS, $ = id => document.getElementById(id);
@@ -299,30 +299,33 @@ function draw12s(){
 }
 
 /* 7: citywide choice, first round */
-const C7 = C.c7, r100 = v => f0(Math.round(v / 100) * 100), DD = {};
+const C7 = C.c7, DN = C.dist, r100 = v => f0(Math.round(v / 100) * 100), DD = {};
 C7.prog.forEach(p => { const d = DD[p.d] || (DD[p.d] = {d: p.d, a: 0, o: 0, np: 0}); d.a += p.a; d.o += p.o; d.np++; });
 const R7 = Object.values(DD).sort((a, b) => b.a - a.a);
 $('t7').textContent = `About ${r100(C7.apps)} out-of-district applications, about ${r100(C7.offers)} offers`;
 $('n7left').textContent = `${C7.left_n} programs with no district or borough priority (only continuing students, siblings and all city residents), where DOE’s counts can’t separate children from the school’s own district (${f0(C7.left_apps)} applications, ${f0(C7.left_offers)} offers; among them Mark Twain, NEST+m and Anderson).`;
 $('s7').textContent = `Sept. 2025 entry, the first year most middle schools were open to children from other districts. At most schools, district children still came first, so most popular schools had few or no seats left for outsiders. ${C7.progs_offering} of ${C7.programs_open} programs open to out-of-district children made them any offer.`;
 function draw7(){
-  const g = fresh('g7'), VW = vw(g), sm = VW < 600, x0 = 44, W = VW - x0 - (sm ? 104 : 130), top = 8, rh = sm ? 18 : 19, mx = R7[0].a, x = v => x0 + W * v / mx, RR = sm ? R7.slice(0, 15) : R7;
+  const g = fresh('g7'), VW = vw(g), sm = VW < 600, x0 = 44, W = VW - x0 - (sm ? 150 : 200), top = 8, rh = sm ? 18 : 19, mx = R7[0].a, x = v => x0 + W * v / mx, RR = sm ? R7.slice(0, 15) : R7;
   g.setAttribute('viewBox', `0 0 ${VW} ${top + RR.length * rh + (sm ? 24 : 4)}`);
   let h = '';
   if(sm) h += `<text class="lab" x="0" y="${top + RR.length * rh + 18}">The 15 districts with the most; all ${R7.length} on a wider screen.</text>`;
   RR.forEach((d, i) => { const yy = top + i * rh;
     h += `<g class="row" data-i="${i}"><rect class="bg" x="0" y="${yy}" width="${VW}" height="${rh}" fill="transparent"/><text class="lab-b" x="${x0 - 8}" y="${yy + 13}" text-anchor="end">D${d.d}</text>
 <rect x="${x0}" y="${yy + 3}" width="${x(d.a) - x0}" height="${rh - 6}" fill="var(--hi-soft)"/><rect x="${x0}" y="${yy + 3}" width="${x(d.o) - x0}" height="${rh - 6}" fill="var(--hi)"/>
-<text class="lab" x="${x(d.a) + 5}" y="${yy + 13}">${f0(d.a)} · ${f0(d.o)} offers</text></g>`; });
+<text class="lab" x="${x(d.a) + 5}" y="${yy + 13}">${f0(d.a)} · ${f0(d.o)} offers · <tspan style="fill:var(--muted)">${DN[d.d].b}</tspan></text></g>`; });
   g.innerHTML = h;
   const f = e => { const r = e.target.closest('g.row'); if(!r) return; g.querySelectorAll('g.row').forEach(z => z.classList.toggle('on', z === r)); const d = R7[+r.dataset.i];
-    $('i7').innerHTML = `<b>District ${d.d}</b> schools: about <b>${f0(d.a)}</b> out-of-district applications and <b>${f0(d.o)}</b> offers to out-of-district children (${pc(d.o, d.a)}%), across ${d.np} program${d.np === 1 ? '' : 's'} that drew any. Search the table below for district ${d.d}.`; };
+    $('i7').innerHTML = `<b>District ${d.d}</b> schools: about <b>${f0(d.a)}</b> out-of-district applications and <b>${f0(d.o)}</b> offers to out-of-district children (${pc(d.o, d.a)}%), across ${d.np} program${d.np === 1 ? '' : 's'} that drew any. District ${d.d} is in ${DN[d.d].b}: ${DN[d.d].nh.slice(0, 4).join(', ')}${DN[d.d].nh.length > 4 ? ' and more' : ''}.<br><a href="#t7l" data-d7="${d.d}">See its ${d.np} program${d.np === 1 ? '' : 's'} ↓</a> · <a href="map.html#d${d.d}">District ${d.d} on the map →</a>`; };
   g.addEventListener('pointermove', f); g.addEventListener('click', f);
 }
 const P7 = C7.prog.map(p => ({...p, _s: {dist: p.d, _q: norm(`${p.name} ${p.dbn} ${p.code} ${p.m}`)}})).sort((a, b) => b.a - a.a || b.o - a.o);
-searchTable($('t7l'), P7, [
+const T7 = searchTable($('t7l'), P7, [
   {h: 'School', f: p => `${LZ.BY[p.dbn] ? `<a href="index.html#${p.dbn}">${esc(p.name)}</a>` : esc(p.name)}<br><small class="note">${p.dbn} · program ${p.code} · ${esc(methodShort(p.m))}</small>`},
   {h: 'District', f: p => p.d, n: 1, cls: 'hide-s'}, {h: 'Out-of-district applications (≈)', f: p => f0(p.a), n: 1}, {h: 'Offers (≈)', f: p => f0(p.o), n: 1}], {limit: 10});
+// "See its programs": filter the table to that district, open its fold on phones, scroll to it
+$('i7').addEventListener('click', e => { const a = e.target.closest('[data-d7]'); if(!a) return; e.preventDefault();
+  T7.set('district ' + a.dataset.d7); const det = $('t7l').closest('details'); if(det) det.open = true; $('t7l').scrollIntoView({behavior: 'smooth', block: 'start'}); });
 
 function drawAll(){ draw15(); draw11(); draw19(); draw12(); draw16(); draw7(); draw20(); }   // empty-seats (18) and screens (5) charts taken out Dec. 11
 drawAll();
