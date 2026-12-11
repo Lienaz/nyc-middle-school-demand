@@ -9,7 +9,7 @@ Created by Liena Zagare. Live at https://lienaz.github.io/nyc-middle-school-dema
 
 All figures come from NYC Public Schools (DOE) files; sources and method are on the About page. Every figure
 was checked by script against the source files before publishing. Built with the help of AI tools (Anthropic's
-Claude).
+Claude). Mistakes are still possible.
 
 ## Files
 - `index.html` look up a school, `map.html` map, `charts.html` charts, `about.html` sources and notes
