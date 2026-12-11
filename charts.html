@@ -99,7 +99,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 <section class="sec" id="c16">
 <h2>Low-demand schools: 59% of 6th-grade seats, 48% of 6th&nbsp;graders</h2>
 <p class="fig-sub">6th-grade seats (all programs) and 6th graders enrolled in Oct. 2025, by demand for the school’s general-education seats, drawn to the same scale</p>
-<div class="fig"><div class="legend" id="l16"></div><svg id="g16" viewBox="0 0 900 170" role="img" aria-label="Stacked bars: seats vs. 6th graders"></svg></div>
+<div class="fig"><div class="legend" id="l16"></div><svg id="g16" viewBox="0 0 900 170" role="img" aria-label="Bars: seats vs. 6th graders at high- and low-demand schools"></svg></div>
 <p class="note cnote" id="n16"></p>
 <p class="src">Seats include general-education, special-education and other program seats (District 75 excluded). High demand = 1 or more applications per general-education seat. Source: NYC Public Schools, Fall 2026 Middle School Data; Demographic Snapshot 2025-26. Chart: Liena Zagare.</p>
 </section>
@@ -181,18 +181,21 @@ function draw19(){
 
 /* 16: seats vs 6th graders */
 const D16 = Object.fromEntries(C.c16.map(r => [r.m, r])), sch = D16['Schools'];
-$('l16').innerHTML = `<span><span class="dot g-hi"></span>High-demand schools (${sch.hi}, ${pc(sch.hi, sch.hi + sch.lo)}%)</span><span><span class="dot g-lo"></span>Low-demand schools (${sch.lo}, ${pc(sch.lo, sch.hi + sch.lo)}%)</span><span><svg width="14" height="14"><rect width="14" height="14" class="hatch" stroke="var(--lo)"/></svg>Seats with no 6th grader</span>`;
+$('l16').innerHTML = `<span><span class="dot g-lo"></span>Seats</span><span><span class="dot g-hi"></span>6th graders</span><span><svg width="14" height="14"><rect width="14" height="14" class="hatch" stroke="var(--lo)"/></svg>More seats than 6th graders</span>`;
 { const H16 = S.filter(s => s.rgrp === 'hi'), OV = H16.filter(s => s.g6 > s.seats), ex = G => G.reduce((a, s) => a + s.g6 - s.seats, 0), zx = ex(OV.filter(s => /Zoned/.test(s.method)));
   $('n16').innerHTML = `<b>High-demand schools enroll about as many 6th graders as they list seats:</b> ${f0(D16['6th graders'].hi)} 6th graders in ${f0(D16['Seats'].hi)} listed seats. Seats are what DOE listed for the Sept. 2025 admissions round; enrollment counts every child in October, including those who enrolled after the round. ${OV.length} high-demand schools enrolled more 6th graders than they listed (${f0(ex(OV))} more in all); zoned schools, which take children from their zone, account for ${f0(zx)} of them.`; }
 function draw16(){
-  const g = fresh('g16'), VW = vw(g), sm = VW < 600, x0 = sm ? 80 : 110, W = VW - x0 - 6, max = D16['Seats'].hi + D16['Seats'].lo, sx = v => W * v / max;
-  g.setAttribute('viewBox', `0 0 ${VW} 170`);
+  /* Redrawn Dec. 11: each group's seats next to its own 6th graders, so the bars add up (the old stacked version put the all-school gap under low-demand schools) */
+  const g = fresh('g16'), VW = vw(g), sm = VW < 600, x0 = sm ? 80 : 100, W = VW - x0 - 6, se = D16['Seats'], k6 = D16['6th graders'], mx = Math.max(se.hi, se.lo, k6.hi, k6.lo), sx = v => W * v / mx, bh = 28;
+  g.setAttribute('viewBox', `0 0 ${VW} 214`);
   let h = '';
-  [['Seats', D16['Seats']], ['6th graders', D16['6th graders']]].forEach(([lab, r], i) => { const yy = 14 + i * 70, t = r.hi + r.lo;
-    h += `<text class="lab-b" x="${x0 - 8}" y="${yy + 25}" text-anchor="end">${lab}</text>
-<rect x="${x0}" y="${yy}" width="${sx(r.hi)}" height="40" fill="var(--hi)"/><rect x="${x0 + sx(r.hi)}" y="${yy}" width="${sx(r.lo)}" height="40" fill="var(--lo)"/>
-<text x="${x0 + 5}" y="${yy + 25}" style="fill:var(--paper);font-weight:700;font-size:12px">${f0(r.hi)} (${pc(r.hi, t)}%)</text><text x="${x0 + sx(r.hi) + 5}" y="${yy + 25}" style="fill:var(--ink);font-weight:700;font-size:12px">${f0(r.lo)} (${pc(r.lo, t)}%)</text>`;
-    if(lab === '6th graders'){ const gp = max - t; h += `<rect x="${x0 + sx(t)}" y="${yy}" width="${sx(gp)}" height="40" class="hatch" stroke="var(--lo)"/><text class="lab-b" x="${x0 + W}" y="${yy + 58}" text-anchor="end">${f0(gp)} more seats than 6th graders</text>`; } });
+  [['hi', 'High-demand schools'], ['lo', 'Low-demand schools']].forEach(([k, lab], i) => { const y0 = i * 104, s = se[k], c = k6[k];
+    h += `<text class="lab-b" x="0" y="${y0 + 14}">${lab} (${sch[k]})</text>`;
+    [['Seats', s, 'var(--lo)', 'var(--ink)', pc(s, se.hi + se.lo)], ['6th graders', c, 'var(--hi)', 'var(--paper)', pc(c, k6.hi + k6.lo)]].forEach(([l, v, fill, tc, p], j) => { const yy = y0 + 22 + j * (bh + 4);
+      h += `<text class="lab" x="${x0 - 8}" y="${yy + 18}" text-anchor="end">${l}</text><rect x="${x0}" y="${yy}" width="${sx(v)}" height="${bh}" fill="${fill}"/><text x="${x0 + 6}" y="${yy + 18}" style="fill:${tc};font-weight:700;font-size:12px">${f0(v)} (${p}% of all)</text>`; });
+    if(s > c){ const yy = y0 + 22 + bh + 4;
+      h += `<rect x="${x0 + sx(c)}" y="${yy}" width="${sx(s) - sx(c)}" height="${bh}" class="hatch" stroke="var(--lo)"/><text class="lab-b" x="${x0 + sx(s)}" y="${yy + bh + 16}" text-anchor="end">${f0(s - c)} more seats than 6th graders</text>`; }
+  });
   g.innerHTML = h;
 }
 
