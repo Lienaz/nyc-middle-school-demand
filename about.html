@@ -9,7 +9,7 @@
 <meta property="og:description" content="How the NYC middle school demand numbers were built: DOE definitions, continuing students, test scores, sources and caveats. By Liena Zagare.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lienaz.github.io/nyc-middle-school-demand/about.html">
-<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=060fc779">
+<meta property="og:image" content="https://lienaz.github.io/nyc-middle-school-demand/brand/share.png?v=b65f75d3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NYC’s Most In-Demand Middle Schools: look up any of 451 schools. Applicants per seat for 6th grade, Sept. 2025 entry, from NYC Public Schools data.">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,6 +61,21 @@
 <li id="n12"><b>Research.</b> The pattern matches a study of NYC high school choice by Abdulkadiroğlu, Pathak, Schellenberg and Walters, “Do Parents Value School Effectiveness?” (<a href="https://www.aeaweb.org/articles?id=10.1257/aer.20172040">American Economic Review, 2020</a>). They found that parents prefer schools that enroll high-achieving students, and that “preferences are unrelated to school effectiveness … after controlling for peer quality.” Their design is stronger than this site’s: the numbers here show association, not cause.</li>
 </ol>
 
+<h2 id="approx">Rounded, hidden and missing numbers: what we did and why</h2>
+<p>Where DOE rounds or hides a number, the site makes one of the choices below. The same rule is used everywhere on the site.</p>
+<ul class="notes">
+<li><b>“About 50,” “less than 10.”</b> DOE’s “Who Got Offers” text, the only source for continuing students, citywide-choice counts and the outside counts on some school cards, gives applicants and offers rounded to tens. The site uses “about 50” as 50 and counts “less than 10” as 5, the middle of 1 to 9, so errors don’t all lean one way. Continuing students are rounded at all 123 schools that have them; a “less than 10” enters the count at 7. Because the same number comes off applicants and seats, the rounding can’t move a school across one applicant per seat, but it can shift close outside-demand ranks.</li>
+<li><b>“Almost all received offers.”</b> Counted as 90% of that group’s applicants. DOE uses the phrase 10 times in the groups the site counts (9 in the citywide-choice chart, 1 on a school card).</li>
+<li><b>Outside applicants below zero.</b> At 5 schools the rounded continuing count is at least as large as all applicants, so outside applicants would come out negative. The site sets them to zero, and school cards say “fewer than 10.”</li>
+<li><b>Specialized high school offers of 0–5.</b> DOE prints these as “0–5” (343 schools here). The site shows “0–5” and does not count them in any total. No feeder (25 or more offers) is affected.</li>
+<li><b>Poverty “Above 95%.”</b> DOE hides the number of poor students at 70 very poor schools. In the who-attends chart they count as 95%, so low-income shares there are minimums.</li>
+<li><b>Small test groups.</b> Scores are shown only where 10 or more students were tested, using DOE’s own count of students at Levels 3 and 4. At most schools where most 8th graders took the Algebra I Regents, DOE reports no grade 8 math result; see note 6.</li>
+<li><b>No incoming score.</b> DOE reports no incoming proficiency for 124 schools, nearly all with their own 5th grade. For 123 of them, cards show the school’s own 5th graders’ spring 2025 results instead, labeled as such; the other, a new school, shows none. See note 4.</li>
+<li><b>Applications, not children.</b> At the 77 schools with more than one counted program, a child who listed two programs counts at each, as in DOE’s file.</li>
+<li><b>Ties.</b> Schools with exactly the same ratio share a rank.</li>
+<li><b>Map.</b> 442 schools are placed by their directory address (NYC Planning GeoSearch), 8 by DOE’s own coordinates from its high school directory or 2020 middle school directory, and one by hand from DOE’s school page. Five schools sit just outside their district’s lines; their dots are at their real addresses.</li>
+</ul>
+
 <h2>Sources</h2>
 <ul class="notes">
 <li>Applicants, seats, admission methods and continuing students: NYC Public Schools, <a href="https://infohub.nyced.org/reports/admissions-and-enrollment/directory-data">Directory Data</a>, “Fall 2026 Middle School Data.”</li>
@@ -77,13 +92,13 @@
 </ul>
 
 <h2>How it was built</h2>
-<p>The analysis scripts read the DOE files above and compute every measure; the site is built from their outputs. A separate audit script recomputes every figure on the site from the source files and checks it against what the site shows.</p>
+<p>One script reads DOE’s files above, every sheet and every row it uses, and computes every number on the site. A second script, written separately from the same rules, recounts them from the same files, and an audit checks that the two agree and that every page shows what they computed.</p>
 <p>This site was built with the help of AI tools (Anthropic’s Claude). Every figure comes from official city data and was checked by script against the source files.</p>
 <p>Created by Liena Zagare. Data as of Dec. 8, 2026.</p>
 </div>
 <footer><p>Created by Liena Zagare.</p></footer>
 </div>
-<script src="data/head.js?v=0a42e428"></script>
+<script src="data/head.js?v=cd4f0232"></script>
 <script>document.querySelectorAll('[data-h]').forEach(e => e.textContent = HEAD[e.dataset.h]);</script>
 <script src="cards.js?v=3b3ac578"></script>
 </body>

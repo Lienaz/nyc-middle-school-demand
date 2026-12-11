@@ -17,6 +17,6 @@ Claude).
 - `common.js`, `cards.js` (chart-card layout), `site.css`, `fonts/` (bundled, no Google calls), `brand/share.png` (link-preview image; no logos or favicons)
 
 ## Updating
-The working folder (not published) is `admissions-lottery/demand-site/`: `build/build_data.py` writes `site/data/`,
+The working folder (not published) is `admissions-lottery/demand-site/`: `build/build_from_raw.py` writes `site/data/` from the DOE files in `sources/raw/`,
 `build/audit.py` checks every figure, `build/make_publish.py --url https://lienaz.github.io/nyc-middle-school-demand/` rebuilds this folder. Then commit
 and push in GitHub Desktop.
