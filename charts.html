@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/charts.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=fd659f27">
+<link rel="stylesheet" href="site.css?v=69251b80">
 <style>
 .hatch{fill:url(#hatch)}
 svg .ax{stroke:var(--rule);stroke-width:1}
@@ -104,7 +104,7 @@ svg .row:hover rect.bg,svg .row.on rect.bg{fill:var(--panel-2)}
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=aef9c391"></script><script src="common.js?v=7af3e996"></script>
+<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=aef9c391"></script><script src="common.js?v=9b4deb1b"></script>
 <script>
 (function(){
 const {S, f0, f2, pct, esc, match, norm, methodShort, searchTable} = LZ, H = HEAD, C = CHARTS, $ = id => document.getElementById(id);
@@ -143,11 +143,13 @@ function draw15(){
   hover(g, n, x0, bw, i => show15(i));
 }
 const OWN = S.filter(s => s.own).sort((a, b) => b.oapps - a.oapps);
-$('q15').addEventListener('input', () => { const q = $('q15').value; if(!q) return; const i = R.findIndex(s => match(s, q)); if(i >= 0) return show15(i);
+const pick15 = o => { if(!o){ $('m15').setAttribute('d', ''); $('h15').setAttribute('width', 0); $('i15b').textContent = 'No school matches. Check the spelling, or try the DBN (like 20K686).'; return; }
+  if(o.ork) return show15(R.indexOf(o));
   $('m15').setAttribute('d', ''); $('h15').setAttribute('width', 0);   // no bar for this school: clear the marker so it doesn't point at the last one
-  const o = OWN.find(s => match(s, q));
-  $('i15b').innerHTML = o ? `<b><a href="index.html#${o.dbn}">${esc(o.name)}</a></b> (${o.dbn}, D${o.dist}) is not in this chart: about ${f0(o.cont)} of its ${f0(o.ge)} general-education seats go to its own 5th graders, so it has almost no open seats to rank. It is in the table below. <a href="index.html#${o.dbn}">Profile →</a>`
-    : 'No school matches. Check the spelling, or try the DBN (like 20K686).'; });
+  $('i15b').innerHTML = `<b><a href="index.html#${o.dbn}">${esc(o.name)}</a></b> (${o.dbn}, D${o.dist}) is not in this chart: about ${f0(o.cont)} of its ${f0(o.ge)} general-education seats go to its own 5th graders, so it has almost no open seats to rank. It is in the table below. <a href="index.html#${o.dbn}">Profile →</a>`; };
+LZ.lookup($('q15'), {pool: R.concat(OWN), pick: s => { $('q15').value = s.name; pick15(s); },
+  onType: q => { if(q) pick15(R.find(s => match(s, q)) || OWN.find(s => match(s, q))); },
+  sub: s => s.ork ? `#${s.ork} · ${f2(s.oaps)} per open seat` : 'own 5th graders fill most seats: not in the chart'});
 $('nOwn').textContent = OWN.length;
 searchTable($('tOwn'), OWN, [
   {h: 'School', f: s => `<a href="index.html#${s.dbn}">${esc(s.name)}</a><br><small class="note">${s.dbn} · ${s.boro}, D${s.dist}</small>`},

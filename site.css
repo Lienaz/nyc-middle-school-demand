@@ -273,3 +273,10 @@ details.browse[open] .caret{transform:translateY(3px) rotate(-135deg)}
 .cdek{font:15px/1.45 var(--sans);color:var(--ink);margin:2px 0 8px}
 
 .fnote{margin:-4px 0 12px}
+/* One lookup everywhere: the name list scrolls inside its own box */
+.qres{max-height:min(55vh,380px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.qres .cnt{padding:8px 14px;font:700 12px var(--sans);letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper)}
+.qres li a.on{background:var(--panel-2)}
+.qfind.qin{margin:0 0 10px}
+.ctl .qfind.qin{margin:0;font-weight:400}
+@media (max-width:767px){ .ctl .wide{grid-column:1/-1} }

@@ -137,13 +137,56 @@ function searchTable(el, rows, cols, opts){
 <button class="btn more" hidden>Show all</button>`;
   const inp = el.querySelector('input'), tb = el.querySelector('tbody'), cnt = el.querySelector('.count'), more = el.querySelector('.more');
   function draw(){
-    const q = inp.value, hit = rows.filter(r => match(r._s || r, q)), show = (all || q) ? hit : hit.slice(0, lim);
+    const q = inp.value, hit = picked && q === picked.name ? rows.filter(r => r.dbn === picked.dbn) : rows.filter(r => match(r._s || r, q)), show = (all || q) ? hit : hit.slice(0, lim);
     tb.innerHTML = show.map(r => `<tr>${cols.map(c => `<td class="${(c.n ? 'n ' : '') + (c.cls || '')}">${c.f(r)}</td>`).join('')}</tr>`).join('');
     cnt.textContent = q ? `${hit.length} of ${rows.length} match` : `${show.length} of ${rows.length} shown`;
     more.hidden = all || q || hit.length <= lim;
   }
-  inp.addEventListener('input', draw); more.addEventListener('click', () => { all = true; draw(); }); draw();
+  // name dropdown, same as the other lookups: picking a name shows just that row
+  let picked = null;
+  const seen = new Set(), pool = rows.filter(r => r.dbn && r.name && !seen.has(r.dbn) && seen.add(r.dbn))   // one entry per school, even when the table lists programs
+    .map(r => ({dbn: r.dbn, name: r.name, boro: r.boro || '', dist: (r._s || r).dist, _q: (r._s || r)._q}));
+  inp.addEventListener('input', () => { if(picked && inp.value !== picked.name) picked = null; draw(); });
+  if(pool.length) lookup(inp, {pool, pick: s => { picked = s; inp.value = s.name; draw(); }, sub: s => `${s.dbn}${s.boro ? ' · ' + esc(s.boro) : ' · District ' + s.dist}`});
+  more.addEventListener('click', () => { all = true; draw(); }); draw();
 }
 
-window.LZ = {S, BY, has, f0, f2, pct, esc, GROUP, norm, match, methodShort, row, card, chips, searchTable, demandLine, summary, extLine};
+/* Lookup with a name dropdown, the same on every page: as you type (or when the empty box gets focus) every matching school
+   is listed in a box that scrolls on its own; tap one, or arrow down + Enter, to pick it.
+   inp = the input; opts.pool = schools to list; opts.pick(s) = what picking does; opts.sub(s) = grey second line;
+   opts.enter() = what Enter does with nothing highlighted (default: pick the first match); opts.onType(q) = runs on every keystroke. */
+function lookup(inp, opts){
+  let box = inp.closest('.qfind');
+  if(!box){ box = document.createElement('div'); box.className = 'qfind qin'; inp.parentNode.insertBefore(box, inp); box.appendChild(inp); }
+  inp.classList.remove('search');
+  let res = box.querySelector('.qres');
+  if(!res){ res = document.createElement('ul'); res.className = 'qres'; res.hidden = true; box.appendChild(res); }
+  inp.setAttribute('autocomplete', 'off'); inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-expanded', 'false');
+  const sub = opts.sub || (s => `${s.dbn} · ${esc(s.boro)}`);
+  let hits = [], cur = -1;
+  const order = q => { const n = norm(q).replace(/^(the|a|an) /, '');
+    return (a, b) => { const pa = norm(a.name).replace(/^(the|a|an) /, '').startsWith(n) || a.dbn.toLowerCase() === n ? 0 : 1, pb = norm(b.name).replace(/^(the|a|an) /, '').startsWith(n) || b.dbn.toLowerCase() === n ? 0 : 1;
+      return pa - pb || norm(a.name).replace(/^(the|a|an) /, '').localeCompare(norm(b.name).replace(/^(the|a|an) /, '')); }; };
+  const close = () => { res.hidden = true; cur = -1; inp.setAttribute('aria-expanded', 'false'); };
+  const open = () => { const q = inp.value.trim(); hits = opts.pool.filter(s => match(s, q)).sort(order(q)); cur = -1;
+    res.innerHTML = `<li class="cnt">${q ? `${hits.length} of ${opts.pool.length} schools match` : `All ${opts.pool.length} schools, A–Z`}</li>`
+      + hits.map((s, i) => `<li><a href="#${s.dbn}" data-i="${i}"><b>${esc(s.name)}</b><span>${sub(s)}</span></a></li>`).join('')
+      + (hits.length ? '' : '<li class="none">No school matches. Check the spelling, or try the DBN (like 20K686).</li>');
+    res.hidden = false; res.scrollTop = 0; inp.setAttribute('aria-expanded', 'true'); };
+  const choose = i => { const s = hits[i]; if(!s) return; close(); opts.pick(s); };
+  const hl = i => { const a = res.querySelectorAll('a'); if(!a.length) return; cur = Math.max(0, Math.min(a.length - 1, i)); a.forEach((x, k) => x.classList.toggle('on', k === cur)); a[cur].scrollIntoView({block: 'nearest'}); };
+  inp.addEventListener('input', () => { if(opts.onType) opts.onType(inp.value); open(); });
+  inp.addEventListener('focus', open);
+  inp.addEventListener('keydown', e => {
+    if(e.key === 'ArrowDown'){ e.preventDefault(); if(res.hidden) open(); hl(cur + 1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); hl(cur - 1); }
+    else if(e.key === 'Escape'){ close(); }
+    else if(e.key === 'Enter'){ e.preventDefault(); if(cur >= 0) choose(cur); else if(opts.enter) { close(); opts.enter(); } else choose(0); } });
+  res.addEventListener('mousedown', e => e.preventDefault());   // keep focus in the box while tapping a name
+  res.addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if(!a) return; e.preventDefault(); choose(+a.dataset.i); inp.blur(); });
+  document.addEventListener('click', e => { if(!box.contains(e.target)) close(); });
+  return {close, open};
+}
+
+window.LZ = {S, BY, has, f0, f2, pct, esc, GROUP, norm, match, methodShort, row, card, chips, searchTable, demandLine, summary, extLine, lookup};
 })();

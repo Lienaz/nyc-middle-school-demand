@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/map.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=fd659f27">
+<link rel="stylesheet" href="site.css?v=69251b80">
 </head>
 <body>
 <div class="wrap">
@@ -47,7 +47,7 @@
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/geo.js?v=9bd55d45"></script><script src="common.js?v=7af3e996"></script>
+<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/geo.js?v=9bd55d45"></script><script src="common.js?v=9b4deb1b"></script>
 <script>
 (function(){
 const {S, BY, f0, f2, esc, match, methodShort, searchTable} = LZ, H = HEAD, G = GEO, $ = id => document.getElementById(id);
@@ -109,6 +109,9 @@ function filt(){
 $('q').addEventListener('input', filt); $('grp').addEventListener('input', filt);
 const fromHash = () => { const k = decodeURIComponent(location.hash.slice(1)).toUpperCase(); if(BY[k]){ show(BY[k]); $('zoom').value = BY[k].boro; $('zoom').dispatchEvent(new Event('input')); } };
 fromHash(); window.addEventListener('hashchange', fromHash);
+// name dropdown on "Find a school", same as the other lookups; picking a name shows it and zooms to its borough
+LZ.lookup($('q'), {pool: M, pick: s => { $('q').value = s.name; filt(); if(location.hash === '#' + s.dbn) fromHash(); else location.hash = s.dbn; },
+  sub: s => `${s.dbn} · ${s.boro}${s.own ? ' · own 5th graders fill most seats' : s.oaps != null ? ' · ' + LZ.f2(s.oaps) + ' per open seat' : ''}`});
 // ranking table
 const rows = S.filter(s => s.ork).sort((a, b) => a.ork - b.ork).concat(S.filter(s => s.own).sort((a, b) => b.oapps - a.oapps));
 searchTable($('tbl'), rows, [

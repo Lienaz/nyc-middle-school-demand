@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://lienaz.github.io/nyc-middle-school-demand/">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="fonts/fonts.css?v=3b49c468">
-<link rel="stylesheet" href="site.css?v=fd659f27">
+<link rel="stylesheet" href="site.css?v=69251b80">
 </head>
 <body>
 <div class="wrap">
@@ -63,7 +63,7 @@
 
 <footer><p>Created by Liena Zagare. Source: NYC Public Schools (DOE) data; see <a href="about.html">About the data</a>.</p></footer>
 </div>
-<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=aef9c391"></script><script src="common.js?v=7af3e996"></script>
+<script src="data/schools.js?v=88aa469e"></script><script src="data/head.js?v=cd4f0232"></script><script src="data/charts.js?v=aef9c391"></script><script src="common.js?v=9b4deb1b"></script>
 <script>
 (function(){
 const {S, BY, f0, esc, match, row, card} = LZ, H = HEAD, $ = id => document.getElementById(id);
@@ -120,19 +120,13 @@ draw(); fromHash(); window.addEventListener('hashchange', fromHash);
   $('fdone').addEventListener('click', () => { more.open = false; $('count').scrollIntoView({block: 'nearest'}); });
   document.addEventListener('click', e => { if(more.open && !e.target.closest('#more')) more.open = false; });
 }
-// quick search at the top: up to 6 matches as you type; tap one to open its card, Enter to see all matches in the list
-{ const qq = $('qq'), res = $('qqres');
+// quick search at the top: every match in a scrolling name list (all schools, A–Z, when the box is empty); tap one to open its card, Enter to see all matches in the list
+{ const qq = $('qq');
   const sync = () => { $('q').value = qq.value; $('q').dispatchEvent(new Event('input', {bubbles: true})); };
-  const show = () => { sync(); const v = qq.value.trim(); if(!v){ res.hidden = true; return; }
-    const m = S.filter(s => match(s, v)).sort((a, b) => (b.apps || 0) - (a.apps || 0));
-    res.innerHTML = m.slice(0, 6).map(s => `<li><a href="#${s.dbn}"><b>${esc(s.name)}</b><span>${s.dbn} · ${esc(s.boro)} · ${s.own ? 'own 5th graders fill most seats' : (s.aps != null ? LZ.f2(s.aps) + ' applicants per seat' : '')}</span></a></li>`).join('')
-      + (m.length > 6 ? `<li class="all"><a href="#lookup" data-all>See all ${m.length} matches →</a></li>` : '') + (m.length ? '' : '<li class="none">No school matches.</li>');
-    res.hidden = false; };
-  const all = () => { sync(); res.hidden = true; $('lookup').scrollIntoView(); };
-  qq.addEventListener('input', show);
-  qq.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); all(); } });
-  res.addEventListener('click', e => { const a = e.target.closest('a'); if(!a) return; if(a.hasAttribute('data-all')){ e.preventDefault(); all(); return; } res.hidden = true; qq.blur(); if(location.hash === a.getAttribute('href')){ e.preventDefault(); fromHash(); } });
-  document.addEventListener('click', e => { if(!e.target.closest('.qfind')) res.hidden = true; });
+  LZ.lookup(qq, {pool: S, onType: sync,
+    sub: s => `${s.dbn} · ${esc(s.boro)} · ${s.own ? 'own 5th graders fill most seats' : (s.aps != null ? LZ.f2(s.aps) + ' applicants per seat' : '')}`,
+    pick: s => { qq.value = s.name; if(location.hash === '#' + s.dbn) fromHash(); else location.hash = s.dbn; },
+    enter: () => { sync(); $('lookup').scrollIntoView(); }});
 }
 })();
 </script>
